@@ -27,7 +27,20 @@
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 <style>
-  .page-hero-banner img, .ref-bleed img {
+  .page-hero-banner {
+    /* Keep all 1440 columns and the bottom 918 of the source image's 1080 rows. */
+    position: relative;
+    aspect-ratio: 1440 / 918;
+    max-width: calc(min(72vh, 720px) * 1440 / 918);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .page-hero-banner img {
+    position: absolute;
+    inset: auto 0 0;
+    height: auto;
+  }
+  .ref-bleed img {
     height: auto;
     max-height: min(72vh, 720px);
     object-fit: contain;
@@ -71,13 +84,13 @@
     max-width: 100%;
     padding: 9px 18px;
     border-radius: 999px;
-    background: var(--accent-bright);
+    background: #C46627;
     color: var(--ink);
     font-size: 15px;
     line-height: 1.4;
   }
   @media (hover: hover) and (pointer: fine) {
-    .pu-hero-cta:hover { background: #efa263; }
+    .pu-hero-cta:hover { background: #CF7538; }
   }
   .ref-outro-lead-big .lead-emph { font-weight: 800; font-size: 1.08em; }
   @media (max-width: 560px) {
