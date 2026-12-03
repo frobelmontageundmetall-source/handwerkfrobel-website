@@ -103,16 +103,18 @@
     }
     .page-hero.has-banner {
       display: grid;
-      grid-template-rows: auto 1fr;
+      grid-template: auto 1fr / minmax(0, 1fr);
       align-items: center;
-      padding-block-end: 28px;
+      padding-block-end: 24px;
     }
-    .page-hero-banner { width: 100%; margin-block-end: 24px; }
-    .page-hero.on-dark .sub { margin-top: 12px; }
-    .page-hero .eyebrow, .pu-screen .eyebrow { margin-bottom: 12px; }
+    .page-hero-banner { width: 100%; max-width: 100%; margin-block-end: 20px; }
+    .page-hero.on-dark .sub { margin-block: 10px 16px; }
+    .eyebrow { white-space: normal; }
+    .page-hero .eyebrow, .pu-screen .eyebrow { margin-bottom: 10px; }
     .page-hero > .container, .pu-screen > .container { width: 100%; }
     .pu-screen {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       align-content: center;
       padding-block: 28px;
     }
@@ -129,7 +131,12 @@
       justify-content: center;
       padding-block: 28px;
     }
+    .pu-project-overview > .ref-story { width: 100%; }
     #pu-check { border-top: 1px solid var(--line-inv); }
+    #pu-check .ref-outro-cta { max-width: 100%; }
+    #pu-check .ref-benefits { gap: 8px; }
+    #pu-check .ref-benefits li { padding-block: 8px; }
+    #pu-check .ref-benefits li::before { top: 12px; }
     .pu-project-steps {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
@@ -139,11 +146,12 @@
     .pu-project-steps img { aspect-ratio: 4 / 3; }
     .pu-project-steps figure:last-child img { aspect-ratio: 16 / 9; }
     .pu-screen .section-head { margin-bottom: 16px; }
-    .pu-screen .features { gap: 12px; }
-    .pu-screen .feature { padding: 14px; }
+    .pu-screen .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .pu-screen .feature { padding: 12px; overflow-wrap: anywhere; }
   }
-  @media (min-width: 380px) and (max-width: 680px) and (orientation: portrait) {
-    .pu-screen .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 680px) and (max-height: 640px) and (orientation: portrait) {
+    .page-hero .eyebrow { display: none; }
+    .page-hero-banner { margin-block-end: 16px; }
   }
   @media (max-width: 560px) {
     .more-fugenlos-links { flex-direction: column; align-items: stretch; }
