@@ -321,6 +321,9 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 (function () {
   var form = document.getElementById('anfrage-form');
   if (!form) return;
+  if (new URLSearchParams(window.location.search).get('leistung') === 'pu') {
+    form.querySelector('input[name="leistung"][value="Fugenloser PU-Boden"]').checked = true;
+  }
   var status = document.getElementById('form-status');
   var btn = form.querySelector('button[type="submit"]');
   var started = false;

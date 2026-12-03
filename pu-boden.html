@@ -65,7 +65,20 @@
   .ref-outro-lead-big { margin-top: clamp(20px, 3.5vw, 36px); font-size: clamp(17px, 2.8vw, 20px); font-weight: 500; line-height: 1.55; }
   .ref-outro-title-from { display: block; margin-bottom: 4px; }
   .ref-outro-title-line1 { display: block; margin-bottom: 2px; }
-  .page-hero.on-dark .sub { color: var(--fg-inv); }
+  .page-hero.on-dark .sub { color: var(--fg-inv); margin-bottom: 20px; }
+  .pu-hero-cta {
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--accent-bright);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pu-hero-cta:hover { background: #efa263; }
+  }
   .ref-outro-lead-big .lead-emph { font-weight: 800; font-size: 1.08em; }
   @media (max-width: 560px) {
     .more-fugenlos-links { flex-direction: column; align-items: stretch; }
@@ -102,6 +115,7 @@
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
     <h1>Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
+    <a class="btn pu-hero-cta" href="kontakt.html?leistung=pu#anfrage-form">PU-Projekt prüfen lassen</a>
   </div>
 </section>
 
