@@ -37,7 +37,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;margin:0}
 
-.container{max-width:1140px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}
+.container{max-width:1140px;margin-inline:auto;padding-left:max(clamp(16px,4vw,32px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,4vw,32px),env(safe-area-inset-right,0px))}
 
 /* ---------- Navigation ---------- */
 .nav{
@@ -100,12 +100,14 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;marg
 .on-light-2{background:var(--stone-2);color:var(--fg);color-scheme:light}
 .on-ink-2{background:var(--ink-2)}
 .eyebrow{
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  font-family:var(--font-mono);font-size:clamp(10.5px,2.8vw,12px);letter-spacing:.24em;text-transform:uppercase;
   color:var(--accent);display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  white-space:nowrap;
 }
 .on-dark .eyebrow,.hero .eyebrow{color:var(--accent-bright)}
+.on-light .eyebrow,.on-light-2 .eyebrow{color:#A94E17;font-weight:500}
 .eyebrow::before{content:"";width:26px;height:2px;background:currentColor;flex:none}
-.h2{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.015em;margin-bottom:14px}
+.h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.02em;margin-bottom:14px}
 .lead{font-size:clamp(16.5px,2vw,19px);color:var(--muted);max-width:62ch;margin:0}
 .on-dark .lead{color:var(--muted-inv)}
 .section-head{margin-bottom:clamp(30px,5vw,52px)}
@@ -122,8 +124,8 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;marg
 .hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:800;letter-spacing:-.02em}
 .hero .sub{font-size:clamp(16.5px,2vw,19.5px);color:var(--muted-inv);max-width:52ch;margin:20px 0 30px}
 .rotator{display:inline-block;position:relative;color:var(--accent-bright);min-width:1ch;white-space:nowrap}
-.rotator .word{display:inline-block;animation:wordIn .5s cubic-bezier(.2,.7,.2,1)}
-@keyframes wordIn{from{opacity:.25;transform:translateY(.35em)}to{opacity:1;transform:none}}
+.rotator .word{display:inline-block;animation:wordIn .72s cubic-bezier(.23,1,.32,1)}
+@keyframes wordIn{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:13px}
 .hero-meta{
   display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line-inv);
@@ -148,6 +150,18 @@ h1,h2,h3{font-family:var(--font-display);line-height:1.12;text-wrap:balance;marg
 .page-hero .container{position:relative}
 .page-hero h1{font-size:clamp(30px,4.8vw,52px);font-weight:800;letter-spacing:-.02em}
 .page-hero .sub{font-size:clamp(16px,2vw,19px);color:var(--muted-inv);max-width:58ch;margin:16px 0 26px}
+
+/* Vollflächiges Bannerbild oben im Unterseiten-Hero: so hoch, dass Bild + Text eine Bildschirmhöhe ergeben */
+.page-hero.has-banner{padding-top:0;padding-bottom:clamp(32px,5vw,56px)}
+.page-hero-banner{margin:0 0 clamp(26px,4vw,42px)}
+.page-hero-banner img{
+  display:block;width:100%;
+  height:clamp(300px,42vw,480px);
+  object-fit:cover;object-position:center 60%;
+}
+@media (max-width:560px){
+  .page-hero-banner img{height:clamp(280px,44vh,440px)}
+}
 
 /* ---------- Leistungs-Bento ---------- */
 .bento{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -350,21 +364,46 @@ footer{background:var(--ink);border-top:1px solid var(--line-inv);padding-block:
 .split img{width:100%;height:100%;max-height:440px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
 .on-dark .split img{border-color:var(--line-inv)}
 
-/* Schwebender WhatsApp-Button — kompakt, Icon-only, damit er beim Scrollen keine Überschriften verdeckt */
+/* Referenz-Erzählung: full-bleed Bild direkt am Übergang, dann Ortsangabe, kurze Überschrift, kräftiger Text */
+.section.has-bleed{padding-top:0}
+.ref-bleed{margin:0 0 clamp(28px,4.5vw,44px)}
+.ref-bleed img{
+  display:block;width:100%;
+  height:clamp(300px,42vw,480px);
+  object-fit:cover;object-position:center 60%;
+}
+@media (max-width:560px){
+  .ref-bleed img{height:clamp(280px,44vh,440px)}
+}
+.ref-story{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(16px,2.2vw,26px)}
+.ref-story-wide{max-width:1040px}
+.ref-story-outro{margin-top:clamp(20px,3vw,32px);gap:clamp(12px,1.8vw,20px)}
+.ref-story .eyebrow{margin:0}
+.ref-story-title{margin:0;max-width:22ch}
+.ref-outro-title{margin:0}
+.ref-outro-cta{align-self:flex-start;margin-top:14px;padding:16px 26px;font-size:16.5px;font-weight:700}
+.ref-outro-cta-note{margin:-6px 0 0;font-size:13.5px;color:var(--muted-inv);max-width:52ch;line-height:1.5}
+.ref-story-body{display:flex;flex-direction:column;gap:10px;max-width:64ch}
+.ref-story-body .lead{margin:0}
+.on-light .ref-story-body .lead,.on-light-2 .ref-story-body .lead{color:#192338}
+.on-dark .ref-story-body .lead,.on-dark .ref-story-outro .lead{color:var(--fg-inv)}
+
+/* Schwebender WhatsApp-Knopf — klein, dezent, bei Antippen voll deckend */
 .wa-float{
-  position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;
+  position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;
   display:grid;place-items:center;
-  width:52px;height:52px;border-radius:50%;
+  width:44px;height:44px;border-radius:50%;
   background:#1FAD56;color:#fff;text-decoration:none;
-  box-shadow:0 10px 24px -8px rgba(0,0,0,.5);
-  transition:transform .18s,background .18s,box-shadow .18s;
+  opacity:.82;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.45);
+  transition:opacity .18s,transform .18s,background .18s,box-shadow .18s;
 }
 @media (hover:hover) and (pointer:fine){
-  .wa-float:hover{transform:translateY(-2px);background:#25C263;box-shadow:0 14px 28px -8px rgba(0,0,0,.55)}
+  .wa-float:hover{opacity:1;transform:translateY(-2px);background:#25C263;box-shadow:0 10px 20px -8px rgba(0,0,0,.5)}
 }
-.wa-float:active{transform:scale(.94);background:#25C263}
-.wa-float svg{width:24px;height:24px;flex:none}
-@media (max-width:560px){ .wa-float{width:48px;height:48px} .wa-float svg{width:22px;height:22px} }
+.wa-float:active{opacity:1;transform:scale(.94);background:#25C263}
+.wa-float svg{width:20px;height:20px;flex:none}
+.wa-float-label{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 
 :focus-visible{outline:2px solid var(--accent-bright);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){
@@ -373,7 +412,8 @@ footer{background:var(--ink);border-top:1px solid var(--line-inv);padding-block:
 }
 
 /* ---------- Mobil ---------- */
-@media (max-width:920px){
+/* Navigation: ab 1160px Breite als Menü (7 Einträge passen sonst nicht in eine Zeile) */
+@media (max-width:1160px){
   .nav .nav-call{
     display:inline-flex;align-items:center;gap:7px;margin-left:auto;
     padding:9px 12px;border-radius:9px;border:1px solid var(--line-inv);
@@ -390,8 +430,15 @@ footer{background:var(--ink);border-top:1px solid var(--line-inv);padding-block:
   .nav-links.open{display:flex}
   .nav-links a{padding:12px 14px;font-size:16px}
   .nav-cta{margin-left:0;margin-top:6px;justify-content:center}
+}
+@media (min-width:1161px){
+  .nav-links a{padding:9px 10px;font-size:14px}
+}
+@media (max-width:920px){
   .hero-grid,.check-cols,.split{grid-template-columns:1fr}
-  .hero-media{display:none}
+  .hero-grid{gap:clamp(24px,5vw,36px)}
+  .hero-media{order:2}
+  .hero-media img{height:clamp(220px,46vw,320px);border-radius:16px}
   .features{grid-template-columns:1fr 1fr}
   .refs,.gallery,.gallery.g4{grid-template-columns:1fr 1fr}
   .form-grid{grid-template-columns:1fr}
@@ -400,8 +447,19 @@ footer{background:var(--ink);border-top:1px solid var(--line-inv);padding-block:
 @media (max-width:560px){
   .bento,.features,.refs,.quotes,.choice-grid{grid-template-columns:1fr}
   .gallery{grid-template-columns:1fr 1fr}
-  .foot-grid{grid-template-columns:1fr}
-  .hero-media img{height:300px}
+  .hero-media img{height:clamp(200px,52vw,260px);border-radius:14px}
+  /* Compact footer on mobile */
+  footer{padding-block:28px 18px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:22px 24px;margin-bottom:22px}
+  .foot-grid > :first-child{grid-column:1 / -1}
+  .foot-grid > :first-child .brand{font-size:13px}
+  .foot-tag{display:none}
+  .foot-grid h4{margin:0 0 10px;font-size:10.5px}
+  .foot-grid ul{gap:7px}
+  .foot-grid a,.foot-grid .plain{font-size:14px}
+  .foot-grid .plain{line-height:1.55}
+  .foot-grid .plain br + br{display:none}
+  .foot-bottom{padding-top:14px;font-size:12px;gap:4px 18px}
 }
 @media (max-width:420px){
   .contact-row{flex-wrap:wrap}
@@ -446,31 +504,6 @@ footer{background:var(--ink);border-top:1px solid var(--line-inv);padding-block:
 }
 .consent-btn:active{border-color:var(--fg-inv)}
 
-/* Feste Kontaktleiste unten (nur Handy) */
-.mbar{display:none}
-@media (max-width:920px){
-  :root{--mbar-h:60px}
-  .mbar{
-    display:grid;grid-template-columns:1fr 1fr 1.25fr;
-    position:fixed;left:0;right:0;bottom:0;z-index:70;
-    height:calc(var(--mbar-h) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);
-    background:var(--ink-2);border-top:1px solid var(--line-inv);
-    box-shadow:0 -10px 28px -14px rgba(0,0,0,.6);
-  }
-  .mbar-item{
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    color:var(--fg-inv);text-decoration:none;font-size:13px;font-weight:600;line-height:1;border-bottom:0;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .mbar-item svg{width:22px;height:22px;flex:none}
-  .mbar-item:active{background:rgba(234,239,245,.12)}
-  .mbar-wa{background:#1FAD56;color:#fff}
-  .mbar-wa:active{background:#25C263}
-  .has-mbar{padding-bottom:calc(var(--mbar-h) + env(safe-area-inset-bottom,0px))}
-  .has-mbar .wa-float{display:none}
-  .has-mbar .consent{bottom:calc(var(--mbar-h) + 8px + env(safe-area-inset-bottom,0px))}
-}
-
 /* Telefon-Links */
 a[href^="tel:"]{color:inherit;text-decoration:none;border-bottom:1px solid transparent;transition:color .18s,border-color .18s}
 @media (hover:hover) and (pointer:fine){
@@ -480,3 +513,27 @@ a[href^="tel:"]{color:inherit;text-decoration:none;border-bottom:1px solid trans
 @media (hover:hover) and (pointer:fine){
   .legal-card a[href^="tel:"]:hover{color:var(--accent)}
 }
+
+/* ---------- Handy-Feinschliff ---------- */
+/* Bedienelemente: kein Textmarkieren, keine Link-Vorschau beim langen Drücken (Fließtext bleibt markierbar) */
+button,.btn,.nav-toggle,.nav-links a,.nav-call,.wa-float,.consent-btn,.copy-btn,.faq summary,.pu-check-close{
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+/* Rückmeldung beim Antippen (das graue Tap-Highlight ist global aus, also braucht jedes Element ein eigenes :active) */
+.nav-toggle:active{background:rgba(234,239,245,.12)}
+.faq summary:active{background:rgba(21,35,56,.06)}
+.pu-check-close:active{background:var(--stone)}
+.ref{transition:transform .16s cubic-bezier(.2,.7,.2,1)}
+.ref:active{transform:scale(.985)}
+/* Aufgeklapptes Menü: auf niedrigen Bildschirmen (Handy quer) scrollbar, sonst sind die unteren Punkte nicht erreichbar */
+@media (max-width:1160px){
+  .nav-links{
+    max-height:calc(100vh - 69px);max-height:calc(100dvh - 69px - env(safe-area-inset-top,0px));
+    overflow-y:auto;overscroll-behavior:contain;
+  }
+}
+/* Cookie-Hinweis scrollt für sich, nicht die Seite dahinter */
+.consent{overscroll-behavior:contain}
+/* Feste Elemente im Querformat: Abstand zu Notch und abgerundeten Ecken */
+.consent{left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px))}
+.wa-float{right:max(18px,env(safe-area-inset-right,0px))}

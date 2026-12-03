@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1726">
+<meta name="color-scheme" content="dark">
 <title>Fugenloser PU-Boden Köln — Handwerk Frobel</title>
 <meta name="description" content="Fugenlose PU-Bodenbeschichtung f&#252;r Wohn- und Objektbereiche in K&#246;ln - Sika ComfortFloor Systeme, auch auf alten Fliesen. Referenzen und Einsch&#228;tzung in 24 Std.">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
@@ -25,13 +27,44 @@
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 <style>
-  .pu-profile-detail { margin: 28px 0 0; }
-  .pu-profile-detail img { display: block; width: 100%; max-height: 620px; object-fit: cover; object-position: center 70%; border-radius: 16px; }
-  .pu-project-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 26px; }
-  .pu-project-steps figure { margin: 0; }
-  .pu-project-steps img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
-  .pu-project-steps figcaption, .pu-profile-detail figcaption { padding-top: 8px; }
-  @media (max-width: 680px) { .pu-project-steps { grid-template-columns: 1fr; } }
+  .pu-project-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px,2.8vw,32px); margin: clamp(24px,3.5vw,36px) 0; counter-reset: pstep; }
+  .pu-project-steps figure { position: relative; margin: 0; counter-increment: pstep; }
+  .pu-project-steps img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
+  .pu-project-steps figure::before {
+    content: counter(pstep);
+    position: absolute; bottom: 10px; left: 10px;
+    width: 26px; height: 26px;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: var(--ink-2);
+    color: var(--accent-bright);
+    font-family: var(--font-mono);
+    font-size: 12px; line-height: 1; font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);
+  }
+  @media (max-width: 680px) {
+    .pu-project-steps { grid-template-columns: 1fr; gap: 18px; }
+    .pu-project-steps img { aspect-ratio: 21 / 9; border-radius: 10px; }
+  }
+  .section-tight { padding-block: clamp(40px,6vw,64px); }
+  .more-fugenlos { max-width: 640px; }
+  .more-fugenlos .h2 { margin: 6px 0 12px; }
+  .more-fugenlos .lead { margin: 0 0 20px; }
+  .more-fugenlos-links { display: flex; flex-wrap: wrap; gap: 10px 14px; }
+  .lead-divider { border: 0; border-top: 1px solid rgba(255,255,255,.2); max-width: 64ch; margin: 18px 0; }
+  .lead-emph { font-weight: 700; font-size: 1.12em; letter-spacing: -.01em; color: var(--accent); padding: 0 .25em; }
+  .ref-outro-cta-lead { margin: clamp(28px, 4vw, 40px) 0 12px; font-size: clamp(17px, 2.8vw, 20px); font-weight: 600; color: var(--fg-inv); position: relative; }
+  .ref-outro-cta-lead::before { content: ""; display: block; width: 40px; height: 2px; background: var(--accent); margin-bottom: 16px; }
+  .lead-arrow { color: var(--accent-bright); font-weight: 700; margin-right: 10px; display: inline-block; }
+  .ref-outro-lead-big { margin-top: clamp(20px, 3.5vw, 36px); font-size: clamp(17px, 2.8vw, 20px); font-weight: 500; line-height: 1.55; }
+  .ref-outro-title-from { display: block; margin-bottom: 4px; }
+  .ref-outro-title-line1 { display: block; margin-bottom: 2px; }
+  .page-hero.on-dark .sub { color: var(--fg-inv); }
+  .ref-outro-lead-big .lead-emph { font-weight: 800; font-size: 1.08em; }
+  @media (max-width: 560px) {
+    .more-fugenlos-links { flex-direction: column; align-items: stretch; }
+    .more-fugenlos-links .btn { justify-content: space-between; }
+  }
 </style>
 </head>
 <body>
@@ -46,6 +79,7 @@
     <nav class="nav-links" aria-label="Hauptnavigation">
       <a href="index.html">Start</a>
       <a href="pu-boden.html" class="active">PU-Boden</a>
+      <a href="mikrozement-bad.html">Bad &amp; Mikrozement</a>
       <a href="trockenbau.html">Trockenbau</a>
       <a href="bodenverlegung.html">Bodenverlegung</a>
       <a href="designwand.html">Betonoptik &amp; mehr</a>
@@ -55,65 +89,81 @@
   </div>
 </header>
 
-<section class="page-hero on-dark">
+<section class="page-hero on-dark has-banner">
+  <figure class="page-hero-banner">
+    <img src="img/pu-lichtprofil-detail-website.webp" alt="Bodennahe Aufnahme des Lichtprofils im Teppich parallel zum fugenlosen PU-Boden">
+  </figure>
   <div class="container">
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
     <h1>Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20fugenloser%20PU-Boden%3A">Fotos senden &amp; Einschätzung erhalten</a>
-      <a class="btn btn-ghost" href="kontakt.html">Zum Anfrageformular</a>
-    </div>
-    <div class="hero-meta">
-      <span>Meisterbetrieb</span>
-      <span>Köln &amp; Umgebung</span>
-      <span>Rückmeldung i.&thinsp;d.&thinsp;R. &lt; 24 Std.</span>
-    </div>
   </div>
 </section>
 
-<section class="section on-light" id="dachgeschoss-lichtprofil" style="scroll-margin-top:88px">
+<section class="section on-light has-bleed" id="dachgeschoss-lichtprofil" style="scroll-margin-top:88px">
+  <figure class="ref-bleed">
+    <img src="img/dg-wohnraum.webp" alt="Fugenloser PU-Boden im Dachgeschoss mit Essbereich und Sitzecke unter sichtbarem Holzdachstuhl" loading="lazy">
+  </figure>
   <div class="container">
-    <div class="split">
-      <div>
-        <p class="eyebrow">Referenz</p>
-        <h2 class="h2">Fugenloser Boden als Gestaltungselement</h2>
-        <p class="ref-meta" style="margin-bottom:14px">Köln-Süd · ca. 25 m² · Dachgeschosswohnung</p>
-        <p class="lead" style="margin-bottom:24px">Fugenlose PU-Böden schaffen ruhige, großzügige Flächen. In diesem Wohnbereich trifft eine matte PU-Oberfläche auf Teppichboden, ein integriertes Lichtprofil und präzise ausgeführte Übergänge.</p>
-        <a class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20fugenloser%20PU-Boden%3A" rel="noopener">WhatsApp Anfrage</a>
+    <article class="ref-story">
+      <p class="eyebrow">Spachteloptik · Brown Beige</p>
+      <h2 class="h2 ref-story-title">Fugenlose Raumwirkung.</h2>
+      <div class="ref-story-body">
+        <p class="lead">Nicht einfach nur ein neuer Bodenbelag, sondern ein abgestimmtes System, das sich perfekt integriert. Verschiedene Kollektionen mit eigenen Farbwelten und Oberflächenstrukturen ermöglichen ein harmonisches Gesamtbild.</p>
       </div>
-      <img src="img/pu-dachgeschoss-galerie-website.webp" alt="Matter PU-Boden und Teppich im Dachgeschoss aus der Galerieperspektive">
-    </div>
-    <figure class="pu-profile-detail">
-      <img src="img/pu-lichtprofil-detail-website.webp" alt="Bodennahe Aufnahme des Lichtprofils im Teppich parallel zum fugenlosen PU-Boden" loading="lazy">
-      <figcaption>Das Lichtprofil liegt im Teppich und folgt der Kante zum fugenlosen PU-Boden.</figcaption>
-    </figure>
+    </article>
   </div>
 </section>
 
 <section class="section on-dark" id="fliesen-zu-pu" style="scroll-margin-top:88px">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Referenz</p>
-      <h2 class="h2">Von alten Fliesen zu fugenlosen Premium-Oberflächen</h2>
-      <p class="ref-meta" style="margin-bottom:14px">Köln-Süd · ca. 100 m² · Einfamilienhaus</p>
-      <p class="lead">Der vorhandene Fliesenbelag wurde angeschliffen, gereinigt und nivelliert. Darauf entstand ein mineralbeiger, seidenmatt versiegelter PU-Boden.</p>
+    <div class="ref-story ref-story-wide">
+      <p class="eyebrow">Köln-Süd · 100 m² · Einfamilienhaus</p>
+      <h2 class="h2 ref-story-title">Von alten Fliesen …</h2>
+      <div class="ref-story-body">
+        <p class="lead">Vorhandene Fliesen müssen nicht entfernt werden. Sind die Grundvoraussetzungen erfüllt, dienen sie als Untergrund. Nach systemgerechter Vorbereitung folgt die fugenlose Bodenbeschichtung in mehreren Lagen und abschließender Versiegelung.</p>
+      </div>
     </div>
     <div class="pu-project-steps">
       <figure>
         <img src="img/pu-4.jpg" alt="Alter Fliesenbelag während der Vorbereitung" loading="lazy">
-        <figcaption>Altfliesen vorbereiten</figcaption>
       </figure>
       <figure>
-        <img src="img/pu-9.jpg" alt="Nivelliermasse auf dem vorbereiteten Fliesenbelag" loading="lazy">
-        <figcaption>Untergrund nivellieren</figcaption>
+        <img src="img/pu-9.jpg" alt="Nivelliermasse auf dem vorbereiteten Fliesenbelag" style="object-position:center 72%" loading="lazy">
       </figure>
       <figure>
         <img src="img/pu-5.jpg" alt="Fertiger, seidenmatter PU-Boden im Einfamilienhaus" loading="lazy">
-        <figcaption>Fertiger PU-Boden</figcaption>
       </figure>
     </div>
-    <a class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20fugenloser%20PU-Boden%3A" rel="noopener">WhatsApp Anfrage</a>
+    <div class="ref-story ref-story-wide ref-story-outro" id="pu-check">
+      <p class="eyebrow">Fugenlos · Auf Fliesen · Ohne Abriss</p>
+      <h3 class="h2 ref-outro-title">Von Fliesen zum Traumboden.</h3>
+      <p class="ref-outro-cta-lead">Sie möchten wissen, ob es bei Ihnen möglich ist?</p>
+      <button type="button" class="btn btn-primary ref-outro-cta" id="pu-check-toggle" aria-expanded="false" aria-controls="pu-check-form">Eignung Ihrer Fliesen prüfen lassen <span class="arr">→</span></button>
+
+      <form id="pu-check-form" class="form-card pu-check-form" hidden>
+        <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
+        <div class="field">
+          <label for="pc-beschreibung">Kurzbeschreibung Ihres Projekts *</label>
+          <textarea id="pc-beschreibung" name="beschreibung" required placeholder="Räume (z. B. Wohnbereich, Küche), Altbau / Neubau, Untergrund (z. B. Fliesen), Besonderheiten"></textarea>
+        </div>
+        <div class="pu-check-row">
+          <div class="field">
+            <label for="pc-flaeche">Fläche ca. (m²)</label>
+            <input type="number" id="pc-flaeche" name="flaeche" min="1" placeholder="z. B. 60" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="pc-ort">Ort / Stadtteil *</label>
+            <input type="text" id="pc-ort" name="ort" required placeholder="z. B. Köln-Bayenthal">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-wa">Einschätzung per WhatsApp anfordern</button>
+          <button type="button" class="btn btn-ghost" id="pu-check-mail">Lieber per E-Mail</button>
+        </div>
+        <p class="form-note" id="pu-check-status">Kostenlos &amp; unverbindlich · Antwort i. d. R. innerhalb von 24 Std.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -121,21 +171,10 @@
   <div class="container">
     <div class="split">
       <div>
-        <p class="eyebrow">Referenz</p>
-        <h2 class="h2">Perfekt integrierte Übergänge</h2>
-        <p class="lead" style="margin-bottom:24px">Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
-        <a class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20fugenloser%20PU-Boden%3A" rel="noopener">WhatsApp Anfrage</a>
+        <h2 class="h2">Nahtlos integriert.</h2>
+        <p class="lead">Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
       </div>
-      <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang">
-    </div>
-    <div class="section-head" style="margin-top:clamp(40px,7vw,72px);margin-bottom:28px">
-      <p class="eyebrow">Projekte</p>
-      <h2 class="h2">Weitere Einblicke</h2>
-      <p class="lead">Eindrücke aus aktuellen PU-Projekten in Köln und Umgebung.</p>
-    </div>
-    <div class="gallery">
-      <img src="img/dg-5.jpg" alt="Küche des Dachgeschoss-Projekts mit PU-Boden im Sonnenlicht" loading="lazy">
-      <img src="img/pu-11.jpg" alt="Fugenloser Boden mit lebendiger, marmorierter Oberfläche in warmem Grau" loading="lazy">
+      <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
     </div>
   </div>
 </section>
@@ -143,75 +182,45 @@
 <section class="section on-dark">
   <div class="container">
     <div class="section-head">
-      <p class="eyebrow">Vorteile</p>
-      <h2 class="h2">Warum PU-Beschichtung?</h2>
+      <p class="eyebrow">Besonderheiten</p>
+      <h2 class="h2">Besonderheiten und Vorteile der PU-Beschichtung.</h2>
     </div>
-    <div class="check-cols">
-      <ul class="checklist">
-        <li>Fugenlose, ruhige Flächen — auch auf Altbestand wie Fliesen</li>
-        <li>Elastisch und fußwarm, angenehm im Alltag</li>
-        <li>Pflegeleicht: keine Fugen, in denen sich Schmutz sammelt</li>
-        <li>Individuell in Farbe, Glanzgrad und Struktur</li>
-      </ul>
-      <ul class="checklist">
-        <li>Premium-Systeme wie Sika ComfortFloor &amp; ComfortFloor Nature</li>
-        <li>Varianten mit Kork-Additiv für natürliche Haptik</li>
-        <li>Seidenmatte oder matte Versiegelung nach Wunsch</li>
-        <li>Saubere Übergänge zu Teppich, Parkett oder Profilen</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="section on-light-2">
-  <div class="container">
-    <div class="split">
-      <img src="img/pu-10.jpg" alt="Fugenloser Boden im Badezimmer vor einer dunklen Wandfläche">
-      <div>
-        <p class="eyebrow">Auch im Bad</p>
-        <h2 class="h2">Fugenlos bis in jede Ecke</h2>
-        <p class="lead" style="margin-bottom:24px">Fugenlose Böden sind feuchtigkeitsbeständig und somit auch im Badezimmer eine saubere Alternative zu Fliesen.</p>
-        <a class="btn btn-ghost" href="designwand.html">Passende Wände in Betonoptik ansehen <span class="arr">→</span></a>
+    <div class="features">
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13c1.5-2 3-2 4.5 0S10.5 15 12 13s3-2 4.5 0 3 2 4.5 0"/><path d="M3 8c1.5-2 3-2 4.5 0S10.5 10 12 8s3-2 4.5 0 3 2 4.5 0"/></svg></div>
+        <h3>Fußwarm &amp; gelenkschonend</h3>
+        <p>Elastischer Aufbau, angenehm im Alltag — und spürbar trittschallreduzierend.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16M4 14h16M4 10h16"/><path d="M4 6h16" stroke-opacity=".4"/></svg></div>
+        <h3>Geringe Aufbauhöhe</h3>
+        <p>Teils direkt auf den Altbelag — Renovierung ohne Rückbau, Türen und Übergänge bleiben wie sie sind.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M5 5l2 2M17 17l2 2M3 12h3M18 12h3M5 19l2-2M17 7l2-2"/></svg></div>
+        <h3>Pflegeleicht</h3>
+        <p>Keine Fugen, in denen sich Schmutz oder Wasser sammeln — wischen reicht im Alltag.</p>
+      </div>
+      <div class="feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19.2 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div>
+        <h3>Nachhaltige Systeme</h3>
+        <p>Je nach System mit Bio-Additiven und niedrigen Emissionen — langlebig statt Wegwerf.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section on-dark">
+<section class="section on-light-2 section-tight">
   <div class="container">
-    <div class="cta-band" id="pu-check">
-      <div>
-        <h2>Passt ein PU-Boden zu Ihrem Projekt?</h2>
-        <p>Untergrund, Bauzustand und Nutzung entscheiden. Anhand weniger Eckdaten prüfen wir Ihr Projekt — unverbindlich.</p>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn btn-primary" id="pu-check-toggle" aria-expanded="false" aria-controls="pu-check-form">Projekt prüfen lassen <span class="arr">→</span></button>
-        <a class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20fugenloser%20PU-Boden%3A">WhatsApp Anfrage</a>
+    <div class="more-fugenlos">
+      <p class="eyebrow">Mehr fugenlos</p>
+      <h2 class="h2">Nicht nur der Boden.</h2>
+      <p class="lead">Passend zum PU-Boden setzen wir auch andere fugenlose Oberflächen um — Wände in Betonoptik, Mikrozement im Bad, Spachteltechniken in Küche und Flur. Alles aus einer Hand.</p>
+      <div class="more-fugenlos-links">
+        <a class="btn btn-ghost" href="designwand.html">Betonoptik &amp; Designwand <span class="arr">→</span></a>
+        <a class="btn btn-ghost" href="https://wa.me/4915142814446?text=Anfrage%20zu%20einem%20fugenlosen%20Projekt%3A" rel="noopener">Anderes Projekt anfragen <span class="arr">→</span></a>
       </div>
     </div>
-
-    <form id="pu-check-form" class="form-card pu-check-form" hidden>
-      <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
-      <div class="field">
-        <label for="pc-beschreibung">Kurzbeschreibung Ihres Projekts *</label>
-        <textarea id="pc-beschreibung" name="beschreibung" required placeholder="Räume (z. B. Wohnbereich, Küche), Altbau / Neubau, Untergrund (z. B. Fliesen), Besonderheiten"></textarea>
-      </div>
-      <div class="pu-check-row">
-        <div class="field">
-          <label for="pc-flaeche">Fläche ca. (m²)</label>
-          <input type="number" id="pc-flaeche" name="flaeche" min="1" placeholder="z. B. 60" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="pc-ort">Ort / Stadtteil *</label>
-          <input type="text" id="pc-ort" name="ort" required placeholder="z. B. Köln-Bayenthal">
-        </div>
-      </div>
-      <div class="form-actions">
-        <button type="submit" class="btn btn-wa">Einschätzung per WhatsApp anfordern</button>
-        <button type="button" class="btn btn-ghost" id="pu-check-mail">Lieber per E-Mail</button>
-      </div>
-      <p class="form-note" id="pu-check-status">Kostenlos &amp; unverbindlich · Antwort i. d. R. innerhalb von 24 Std.</p>
-    </form>
   </div>
 </section>
 
@@ -226,6 +235,7 @@
         <h4>Leistungen</h4>
         <ul>
           <li><a href="pu-boden.html">Fugenloser PU-Boden</a></li>
+          <li><a href="mikrozement-bad.html">Bad &amp; Mikrozement</a></li>
           <li><a href="trockenbau.html">Trockenbau</a></li>
           <li><a href="bodenverlegung.html">Bodenverlegung</a></li>
           <li><a href="designwand.html">Betonoptik &amp; mehr</a></li>
