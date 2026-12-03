@@ -122,7 +122,14 @@
       border-top: 1px solid var(--line-inv);
       padding-block: 24px 36px;
     }
-    .pu-project-steps { margin-block: 20px 0; }
+    .pu-project-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-block: 20px 0;
+    }
+    .pu-project-steps figure:last-child { grid-column: 1 / -1; }
+    .pu-project-steps img { aspect-ratio: 4 / 3; }
+    .pu-project-steps figure:last-child img { aspect-ratio: 16 / 9; }
     .pu-screen .section-head { margin-bottom: 16px; }
     .pu-screen .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .pu-screen .feature { padding: 12px; overflow-wrap: anywhere; }
