@@ -341,32 +341,199 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     trackEvent('form_start', { form_id: 'anfrage-form' });
   });
 
+  // Schritt für Schritt: erst die Leistung, dann öffnet sich jeweils das nächste Feld
+  var stepEls = form.querySelectorAll('[data-step]');
+  // Detailfeld passend zur gewählten Leistung (Boden heute, Wand heute, Trockenbau, Belag)
+  var details = form.querySelectorAll('.svc-detail');
+  var detailPh = form.querySelector('.detail-ph');
+  function syncDetails() {
+    var any = false;
+    Array.prototype.forEach.call(details, function (d) {
+      var cb = form.querySelector('input[name="leistung"][value="' + d.getAttribute('data-svc') + '"]');
+      var on = !!(cb && cb.checked);
+      any = any || on;
+      d.style.display = on ? '' : 'none';
+      Array.prototype.forEach.call(d.querySelectorAll('input, select'), function (el) {
+        el.disabled = !on;
+        if (!on) el.value = '';
+      });
+    });
+    if (detailPh) detailPh.style.display = any ? 'none' : '';
+    // Bei mehreren Leistungen steht über jedem Block, wofür er gilt
+    var count = form.querySelectorAll('input[name="leistung"]:checked').length;
+    form.classList.toggle('multi-svc', count > 1);
+  }
+  function getOrder() {
+    return Array.prototype.filter.call(
+      form.querySelectorAll('.form-grid input:not([type=checkbox]), .form-grid select, .form-grid textarea'),
+      function (el) { return !el.disabled && el.id && el.offsetParent !== null; }
+    ).map(function (el) { return el.id; });
+  }
+  var maxStep = 1;
+  var bar = document.getElementById('form-progress-bar');
+  function setBar() { if (bar) bar.style.width = Math.round(((maxStep - 1) / 6) * 100) + '%'; }
+  function reveal(n) {
+    if (n <= maxStep) return;
+    maxStep = n;
+    setBar();
+    Array.prototype.forEach.call(stepEls, function (el) {
+      var s = +el.getAttribute('data-step');
+      if (s <= n && el.classList.contains('step-hidden')) {
+        el.classList.remove('step-hidden');
+        el.classList.add('step-in');
+      }
+    });
+  }
+  function stepOf(el) { var f = el && el.closest('[data-step]'); return f ? +f.getAttribute('data-step') : 0; }
+  function goNext(fromId) {
+    var order = getOrder();
+    var i = order.indexOf(fromId);
+    var nextId = i < 0 ? null : order[i + 1];
+    var next = nextId ? document.getElementById(nextId) : null;
+    if (next) {
+      reveal(stepOf(next));
+      setTimeout(function () { next.focus({ preventScroll: true }); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+    } else {
+      reveal(7);
+      setTimeout(function () { btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); btn.classList.add('step-pulse'); }, 60);
+    }
+  }
+  if (stepEls.length) {
+    form.classList.add('guided');
+    Array.prototype.forEach.call(stepEls, function (el) {
+      if (+el.getAttribute('data-step') > 1) el.classList.add('step-hidden');
+    });
+    syncDetails();
+    if (form.querySelector('input[name="leistung"]:checked')) reveal(2);
+    form.addEventListener('change', function (e) {
+      var t = e.target;
+      if (t.name === 'leistung') {
+        syncDetails();
+        if (t.checked) {
+          reveal(2);
+          var grp = form.querySelector('.svc-detail[data-svc="' + t.value + '"]');
+          var f = grp && grp.querySelector('input, select');
+          if (f) setTimeout(function () {
+            f.focus({ preventScroll: true });
+            grp.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 120);
+        }
+        return;
+      }
+      if (t.tagName === 'SELECT' && t.value) goNext(t.id);
+    });
+    form.addEventListener('keydown', function (e) {
+      var t = e.target;
+      if (e.key === 'Enter' && t.tagName === 'INPUT' && getOrder().indexOf(t.id) >= 0) { e.preventDefault(); goNext(t.id); }
+    });
+    form.addEventListener('focusin', function (e) {
+      var s = stepOf(e.target);
+      if (s > maxStep) reveal(s);
+    });
+    form.addEventListener('focusout', function (e) {
+      var t = e.target;
+      if (getOrder().indexOf(t.id) >= 0) reveal(stepOf(t) + 1);
+    });
+  }
+
+  var tileGrid = form.querySelector('.svc-list');
+  var tileErr = document.getElementById('leistung-err');
+  function showTileErr(on) {
+    if (!tileGrid || !tileErr) return;
+    tileErr.hidden = !on;
+    tileGrid.classList.toggle('is-err', on);
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target && e.target.name === 'leistung' && form.querySelector('input[name="leistung"]:checked')) showTileErr(false);
+  });
+
+  // Nach dem Absenden: die eingegebenen Angaben als Übersicht zeigen
+  function buildSummary() {
+    var groups = form.querySelectorAll('.form-group');
+    if (!groups.length) return null;
+    var box = document.createElement('div');
+    box.className = 'form-summary';
+    Array.prototype.forEach.call(groups, function (g) {
+      var rows = [];
+      var title = ((g.querySelector('.group-title') || {}).textContent || '').replace(/\s*\*\s*$/, '');
+      var picked = Array.prototype.map.call(g.querySelectorAll('input[name="leistung"]:checked'), function (c) {
+        return c.parentNode.textContent.trim();
+      });
+      if (picked.length) rows.push(['', picked.join(', ')]);
+      Array.prototype.forEach.call(g.querySelectorAll('input:not([type=checkbox]), select, textarea'), function (el) {
+        if (el.disabled || !el.value.trim()) return;
+        var lab = form.querySelector('label[for="' + el.id + '"]');
+        var name = lab ? lab.childNodes[0].textContent.replace(/\s*\*\s*$/, '').trim() : '';
+        var grp = el.closest('.svc-detail');
+        if (grp && form.classList.contains('multi-svc')) name = grp.getAttribute('data-svc') + ': ' + name;
+        rows.push([name, el.value.trim()]);
+      });
+      if (!rows.length) return;
+      var sec = document.createElement('section');
+      var h = document.createElement('h3');
+      h.textContent = title;
+      sec.appendChild(h);
+      var dl = document.createElement('dl');
+      rows.forEach(function (r) {
+        if (r[0]) { var dt = document.createElement('dt'); dt.textContent = r[0]; dl.appendChild(dt); }
+        var dd = document.createElement('dd'); dd.textContent = r[1]; dl.appendChild(dd);
+      });
+      sec.appendChild(dl);
+      box.appendChild(sec);
+    });
+    return box;
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = form.elements['message'];
-    var contact = form.elements['kontakt'];
-    if (!msg.value.trim() || !contact.value.trim()) {
-      say('Bitte tragen Sie Ihre Nachricht und eine Telefonnummer oder E-Mail-Adresse ein.', false);
+    var tel = form.elements['Telefon'];
+    var mail = form.elements['email'];
+    var hint = document.getElementById('kontakt-hint');
+    var checked = form.querySelectorAll('input[name="leistung"]:checked');
+    if (tileGrid && !checked.length) {
+      showTileErr(true);
+      tileGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    var leistungen = Array.prototype.map.call(
-      form.querySelectorAll('input[name="leistung"]:checked'), function (c) { return c.value; }
-    ).join(', ');
-    var data = new FormData(form);
-    data.delete('leistung');
+    if (tel && mail && !tel.value.trim() && !mail.value.trim()) {
+      if (hint) { hint.textContent = 'Bitte Telefon oder E-Mail eintragen, damit wir Sie erreichen.'; hint.classList.add('is-err'); hint.style.display = ''; }
+      tel.focus({ preventScroll: true });
+      tel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    if (hint) { hint.style.display = 'none'; }
+    var leistungen = Array.prototype.map.call(checked, function (c) { return c.value; }).join(', ');
+    var data = new FormData();
     data.append('Leistung', leistungen || '(keine Angabe)');
-    var em = /@/.test(contact.value) ? contact.value.trim() : '';
-    if (em) data.set('email', em);
+    new FormData(form).forEach(function (v, k) { if (k !== 'leistung') data.append(k, v); });
+    var kundeName = (form.elements['name'] && form.elements['name'].value.trim()) || '';
     btn.disabled = true;
     btn.textContent = 'Wird gesendet …';
     fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
       .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && j.success, j: j }; }); })
       .then(function (res) {
         if (res.ok) {
-          trackEvent('contact_form_submit', { form_id: 'anfrage-form', method: 'mail', transport_type: 'beacon' });
+          trackEvent('contact_form_submit', { form_id: 'anfrage-form', method: 'mail', herkunft: (form.elements['Gefunden über'] || {}).value || '', transport_type: 'beacon' });
+          var summary = buildSummary();
           form.reset();
-          say('Danke, Ihre Anfrage ist bei uns angekommen. Wir melden uns in der Regel innerhalb von 24 Stunden.', true);
+          say('Danke, Ihre Anfrage ist angekommen! Jetzt noch Fotos schicken, dann können wir Ihr Projekt schneller einschätzen.', true);
+          var waText = 'Hallo, ich habe gerade das Formular auf Ihrer Website ausgefüllt' +
+            (kundeName ? ' (' + kundeName + ')' : '') + '. Hier meine Fotos:';
+          var wa = document.createElement('a');
+          wa.className = 'btn btn-wa';
+          wa.id = 'wa-fotos';
+          wa.href = 'https://wa.me/4915142814446?text=' + encodeURIComponent(waText);
+          wa.rel = 'noopener';
+          wa.textContent = 'Fotos per WhatsApp senden';
+          status.appendChild(document.createElement('br'));
+          status.appendChild(wa);
           btn.textContent = 'Gesendet';
+          Array.prototype.forEach.call(form.querySelectorAll('.form-groups, .form-grid, .form-actions, .form-note:not(.form-status)'),
+            function (el) { el.style.display = 'none'; });
+          if (summary) status.insertAdjacentElement('afterend', summary);
+          if (bar) bar.style.width = '100%';
+          status.scrollIntoView({ behavior: 'smooth', block: 'center' });
         } else {
           throw new Error('send failed');
         }

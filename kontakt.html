@@ -22,8 +22,8 @@
 <meta name="twitter:description" content="Kontakt zu Handwerk Frobel K&#246;ln: Projektanfrage per Formular oder WhatsApp - R&#252;ckmeldung in der Regel innerhalb von 24 Stunden.">
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css?v=runde-buttons">
-<script src="site.js?v=pu-anfrage" defer></script>
+<link rel="stylesheet" href="styles.css?v=kontakt-neu">
+<script src="site.js?v=kontakt-neu" defer></script>
 </head>
 <body>
 
@@ -46,60 +46,174 @@
   </div>
 </header>
 
-<section class="page-hero on-dark">
-  <div class="container">
-    <p class="eyebrow">Beratung · Aufmaß · Angebot</p>
-    <h1>Kontakt, Angebot &amp; Termin</h1>
-    <p class="sub">Schreiben Sie uns per WhatsApp, rufen Sie an oder nutzen Sie das Formular. Wir melden uns in der Regel innerhalb von 24 Stunden.</p>
-  </div>
-</section>
-
-<section class="section on-dark" style="padding-top:clamp(32px,5vw,56px)">
+<section class="section on-dark kontakt-sec">
   <div class="container">
     <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(24px,4vw,48px);align-items:start" class="kontakt-grid">
 
-      <div class="form-card">
-        <h2 style="font-family:var(--font-display);font-size:20px;line-height:1.2;margin:0 0 6px;color:var(--ink)">Der schnellste Weg</h2>
-        <p class="form-note" style="margin:0 0 14px">Ein Klick, Ihr Projekt in einem Satz, Fotos gleich dazu.</p>
-        <div class="form-actions" style="margin:0 0 26px">
-          <a id="wa-quick" class="btn btn-wa" href="https://wa.me/4915142814446?text=Anfrage%20zu%20meinem%20Projekt%3A" rel="noopener">Per WhatsApp schreiben</a>
-          <a class="btn btn-ghost" href="tel:+4915142814446">Anrufen</a>
-        </div>
-
-        <h2 style="font-family:var(--font-display);font-size:20px;line-height:1.2;margin:0 0 6px;color:var(--ink)">Oder per Formular</h2>
-        <p class="form-note" style="margin:0 0 14px">Wir antworten in der Regel innerhalb von 24 Stunden.</p>
+      <div class="form-card form-light">
+        <h1 class="form-title">Kontakt</h1>
         <form id="anfrage-form" style="scroll-margin-top:88px" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
           <input type="hidden" name="subject" value="Neue Anfrage über handwerkfrobel.de">
           <input type="hidden" name="from_name" value="Website Handwerk Frobel">
           <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-          <div class="form-grid">
-            <div class="field fw">
-              <label>Worum geht es? <span class="hint">— optional</span></label>
-              <div class="choice-grid">
+          <div class="form-groups">
+            <fieldset class="form-group">
+              <legend class="group-title">Gewünschte Leistung *</legend>
+              <div class="form-grid">
+            <div data-step="1" class="field fw">
+                            <div class="choice-grid svc-list" role="group" aria-label="Gewünschte Leistung">
                 <label class="choice"><input type="checkbox" name="leistung" value="Fugenloser PU-Boden"> Fugenloser PU-Boden</label>
-                <label class="choice"><input type="checkbox" name="leistung" value="Betonoptik / Spachteltechnik"> Betonoptik / Spachteltechnik</label>
+                <label class="choice"><input type="checkbox" name="leistung" value="Betonoptik / Designwand"> Betonoptik / Designwand</label>
                 <label class="choice"><input type="checkbox" name="leistung" value="Trockenbau"> Trockenbau</label>
                 <label class="choice"><input type="checkbox" name="leistung" value="Bodenverlegung"> Bodenverlegung</label>
               </div>
+              <p class="tile-err" id="leistung-err" hidden>Bitte wählen Sie mindestens eine Leistung.</p>
             </div>
-            <div class="field fw">
-              <label for="message">Ihr Projekt in zwei Sätzen * <span class="hint">— Fotos können Sie uns danach per WhatsApp oder E-Mail schicken</span></label>
-              <textarea id="message" name="message" required placeholder="z. B. Bad, ca. 6 m², alte Fliesen sollen fugenlos werden"></textarea>
+            <div data-step="2" class="field fw svc-detail" data-svc="Fugenloser PU-Boden" style="display:none">
+              <div class="svc-group">
+                <p class="svc-group-title">Fugenloser PU-Boden</p>
+                <div class="field">
+                  <label for="flaeche-pu">Fläche ca. (m²)</label>
+                  <input type="number" id="flaeche-pu" name="PU: Fläche (m²)" enterkeyhint="next" min="1" inputmode="numeric" placeholder="z. B. 50" disabled>
+                </div>
+                <div class="field">
+                  <label for="boden">Boden heute</label>
+                  <select id="boden" name="PU: Boden heute" disabled>
+                    <option value="">Bitte wählen</option>
+                    <option>Fliesen</option>
+                    <option>Estrich</option>
+                    <option>Parkett / Laminat</option>
+                    <option>Vinyl / Teppich</option>
+                    <option>Sonstiges</option>
+                    <option>Weiß ich nicht</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="name">Ihr Name</label>
-              <input type="text" id="name" name="name" autocomplete="name">
+            <div data-step="2" class="field fw svc-detail" data-svc="Betonoptik / Designwand" style="display:none">
+              <div class="svc-group">
+                <p class="svc-group-title">Betonoptik / Designwand</p>
+                <div class="field">
+                  <label for="flaeche-wand">Fläche ca. (m²)</label>
+                  <input type="number" id="flaeche-wand" name="Wand: Fläche (m²)" enterkeyhint="next" min="1" inputmode="numeric" placeholder="z. B. 50" disabled>
+                </div>
+                <div class="field">
+                  <label for="wand">Wand heute</label>
+                  <select id="wand" name="Wand: Untergrund heute" disabled>
+                    <option value="">Bitte wählen</option>
+                    <option>Putz</option>
+                    <option>Tapete</option>
+                    <option>Fliesen</option>
+                    <option>Gipskarton</option>
+                    <option>Sonstiges</option>
+                    <option>Weiß ich nicht</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="field">
-              <label for="kontakt">Telefon oder E-Mail *</label>
-              <input type="text" id="kontakt" name="kontakt" required autocomplete="tel" placeholder="So erreichen wir Sie">
+            <div data-step="2" class="field fw svc-detail" data-svc="Trockenbau" style="display:none">
+              <div class="svc-group">
+                <p class="svc-group-title">Trockenbau</p>
+                <div class="field">
+                  <label for="flaeche-tb">Fläche ca. (m²)</label>
+                  <input type="number" id="flaeche-tb" name="Trockenbau: Fläche (m²)" enterkeyhint="next" min="1" inputmode="numeric" placeholder="z. B. 50" disabled>
+                </div>
+                <div class="field">
+                  <label for="tb">Was soll entstehen?</label>
+                  <select id="tb" name="Trockenbau: Was soll entstehen?" disabled>
+                    <option value="">Bitte wählen</option>
+                    <option>Leichtbauwand</option>
+                    <option>Vorsatzschale</option>
+                    <option>Akustiklösung</option>
+                    <option>Wandbündige Schiebetür</option>
+                    <option>Spachtelung Q2–Q4</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+              </div>
             </div>
+            <div data-step="2" class="field fw svc-detail" data-svc="Bodenverlegung" style="display:none">
+              <div class="svc-group">
+                <p class="svc-group-title">Bodenverlegung</p>
+                <div class="field">
+                  <label for="flaeche-bv">Fläche ca. (m²)</label>
+                  <input type="number" id="flaeche-bv" name="Bodenverlegung: Fläche (m²)" enterkeyhint="next" min="1" inputmode="numeric" placeholder="z. B. 50" disabled>
+                </div>
+                <div class="field">
+                  <label for="belag">Welcher Belag?</label>
+                  <select id="belag" name="Bodenverlegung: Belag" disabled>
+                    <option value="">Bitte wählen</option>
+                    <option>Parkett</option>
+                    <option>Vinyl / Designboden</option>
+                    <option>Laminat</option>
+                    <option>Noch offen</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group" data-step="3">
+              <legend class="group-title">Ihre Kontaktdaten</legend>
+              <div class="form-grid">
+                <div class="field fw">
+                  <label for="name">Name</label>
+                  <input type="text" id="name" name="name" enterkeyhint="next" autocomplete="name">
+                </div>
+                <div class="field fw">
+                  <label for="ort">Adresse des Projekts * <span class="hint">PLZ reicht</span></label>
+                  <input type="text" id="ort" name="Adresse / PLZ" enterkeyhint="next" required autocomplete="street-address" placeholder="z. B. 50968 Köln">
+                </div>
+                <div class="field fw">
+                  <label for="telefon">Telefon</label>
+                  <input type="tel" id="telefon" name="Telefon" enterkeyhint="next" autocomplete="tel" inputmode="tel" placeholder="z. B. 0151 …">
+                </div>
+                <div class="field fw">
+                  <label for="email">E-Mail</label>
+                  <input type="email" id="email" name="email" enterkeyhint="next" autocomplete="email" inputmode="email" placeholder="name@beispiel.de">
+                </div>
+                <p class="field fw group-note" id="kontakt-hint" style="display:none"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-group" data-step="4">
+              <legend class="group-title">Zum Projekt</legend>
+              <div class="form-grid">
+                <div class="field fw">
+                  <label for="start">Wann soll es losgehen?</label>
+                  <select id="start" name="Start">
+                    <option value="">Bitte wählen</option>
+                    <option>So bald wie möglich</option>
+                    <option>In 1 bis 3 Monaten</option>
+                    <option>Später</option>
+                    <option>Nur informieren</option>
+                  </select>
+                </div>
+                <div class="field fw">
+                  <label for="message">Was sollten wir noch wissen?</label>
+                  <textarea id="message" name="message" placeholder="z. B. welche Räume, Besonderheiten, Wünsche"></textarea>
+                </div>
+                <div class="field fw">
+                  <label for="gefunden">Wie haben Sie uns gefunden?</label>
+                  <select id="gefunden" name="Gefunden über">
+                    <option value="">Bitte wählen</option>
+                    <option>Google-Anzeige</option>
+                    <option>Google-Suche oder Google Maps</option>
+                    <option>Empfehlung</option>
+                    <option>Kleinanzeigen</option>
+                    <option>Instagram / Facebook</option>
+                    <option>Sonstiges</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
           </div>
-          <div class="form-actions">
+          <div data-step="7" class="form-actions">
             <button type="submit" class="btn btn-primary">Anfrage senden</button>
           </div>
-          <p class="form-note">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung der Anfrage verwenden. Der Versand läuft über den Dienst Web3Forms. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          <p data-step="7" class="form-note">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung der Anfrage verwenden. Der Versand läuft über den Dienst Web3Forms. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
           <p id="form-status" class="form-note form-status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
@@ -135,7 +249,6 @@
             <div class="val">i. d. R. innerhalb von 24 Std.</div>
           </div>
         </div>
-        <a class="btn btn-wa" style="justify-content:center" href="https://wa.me/4915142814446?text=Anfrage%20zu%20meinem%20Projekt%3A">Direkt per WhatsApp schreiben</a>
       </div>
 
     </div>
