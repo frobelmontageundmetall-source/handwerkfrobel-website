@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="Fugenlose PU-Bodenbeschichtung f&#252;r Wohn- und Objektbereiche in K&#246;ln - Sika ComfortFloor Systeme, auch auf alten Fliesen. Referenzen und Einsch&#228;tzung in 24 Std.">
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=runde-buttons">
 <script src="site.js" defer></script>
 <style>
   .page-hero-banner {
@@ -79,26 +79,12 @@
   .ref-outro-title-from { display: block; margin-bottom: 4px; }
   .ref-outro-title-line1 { display: block; margin-bottom: 2px; }
   .page-hero.on-dark .sub { color: var(--fg-inv); margin-bottom: 20px; }
-  .pu-hero-cta {
-    min-height: 44px;
-    max-width: 100%;
-    padding: 9px 18px;
-    border-radius: 999px;
-    background: #C46627;
-    color: var(--ink);
-    font-size: 15px;
-    line-height: 1.4;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .pu-hero-cta:hover { background: #CF7538; }
-  }
   .ref-outro-lead-big .lead-emph { font-weight: 800; font-size: 1.08em; }
   @media (max-width: 680px) and (orientation: portrait) {
     :root { --pu-screen-height: calc(100svh - 69px); }
     .page-hero.has-banner,
     .pu-screen,
-    .pu-project-overview,
-    #pu-check {
+    .pu-project-overview {
       min-block-size: var(--pu-screen-height);
     }
     .page-hero.has-banner {
@@ -125,26 +111,18 @@
     }
     .pu-screen .ref-bleed { margin-block-end: 18px; }
     #fliesen-zu-pu { padding-block: 0; }
-    .pu-project-overview, #pu-check {
+    .pu-project-overview {
       display: flex;
       flex-direction: column;
       justify-content: center;
       padding-block: 28px;
     }
     .pu-project-overview > .ref-story { width: 100%; }
-    #pu-check { border-top: 1px solid var(--line-inv); }
-    #pu-check .ref-outro-cta { max-width: 100%; }
-    #pu-check .ref-benefits { gap: 8px; }
-    #pu-check .ref-benefits li { padding-block: 8px; }
-    #pu-check .ref-benefits li::before { top: 12px; }
-    .pu-project-steps {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-block: 20px 0;
+    #pu-check {
+      border-top: 1px solid var(--line-inv);
+      padding-block: 24px 36px;
     }
-    .pu-project-steps figure:last-child { grid-column: 1 / -1; }
-    .pu-project-steps img { aspect-ratio: 4 / 3; }
-    .pu-project-steps figure:last-child img { aspect-ratio: 16 / 9; }
+    .pu-project-steps { margin-block: 20px 0; }
     .pu-screen .section-head { margin-bottom: 16px; }
     .pu-screen .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .pu-screen .feature { padding: 12px; overflow-wrap: anywhere; }
@@ -154,7 +132,7 @@
     .page-hero-banner { margin-block-end: 16px; }
   }
   @media (max-width: 560px) {
-    .more-fugenlos-links { flex-direction: column; align-items: stretch; }
+    .more-fugenlos-links { flex-direction: column; align-items: flex-start; }
     .more-fugenlos-links .btn { justify-content: space-between; }
   }
 </style>
@@ -188,7 +166,7 @@
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
     <h1>Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
-    <a class="btn pu-hero-cta" href="kontakt.html?leistung=pu#anfrage-form">PU-Projekt prüfen lassen</a>
+    <a class="btn btn-primary pu-hero-cta" href="kontakt.html?leistung=pu#anfrage-form">PU-Projekt prüfen lassen</a>
   </div>
 </section>
 
@@ -231,15 +209,9 @@
     </div>
     <div class="ref-story ref-story-wide ref-story-outro" id="pu-check">
       <p class="eyebrow">Fugenlos · Auf Fliesen · Ohne Abriss</p>
-      <h3 class="h2 ref-outro-title">Von Fliesen zum Traumboden.</h3>
+      <h3 class="h2 ref-outro-title">… zum Traumboden.</h3>
       <p class="lead ref-outro-lead">Der fugenlose PU-Boden wird direkt auf die vorhandenen Fliesen aufgebaut — der komplette Rückbau entfällt.</p>
-      <ul class="ref-benefits">
-        <li><strong>Keine Abbrucharbeiten, keine Abbruchkosten</strong> — die Fliesen bleiben als Untergrund</li>
-        <li><strong>Kein Bauschutt, keine Entsorgung</strong> — Container, Transport und Grobreinigung entfallen</li>
-        <li><strong>Kein Baulärm, kein Dreck</strong> — keine Stemm- oder Schlagarbeiten in Ihrer Wohnung</li>
-        <li><strong>Kürzere Bauzeit</strong> — die Rückbau- und Entsorgungsphase fällt komplett weg</li>
-      </ul>
-      <button type="button" class="btn btn-primary ref-outro-cta" id="pu-check-toggle" aria-expanded="false" aria-controls="pu-check-form">Eignung Ihrer Fliesen prüfen lassen <span class="arr">→</span></button>
+      <button type="button" class="btn btn-primary ref-outro-cta" id="pu-check-toggle" aria-expanded="false" aria-controls="pu-check-form">Fliesen prüfen lassen <span class="arr">→</span></button>
 
       <form id="pu-check-form" class="form-card pu-check-form" hidden>
         <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
