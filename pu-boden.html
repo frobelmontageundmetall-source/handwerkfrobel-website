@@ -27,6 +27,12 @@
 <link rel="stylesheet" href="styles.css">
 <script src="site.js" defer></script>
 <style>
+  .page-hero-banner img, .ref-bleed img {
+    height: auto;
+    max-height: min(72vh, 720px);
+    object-fit: contain;
+    object-position: center;
+  }
   .pu-project-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px,2.8vw,32px); margin: clamp(24px,3.5vw,36px) 0; counter-reset: pstep; }
   .pu-project-steps figure { position: relative; margin: 0; counter-increment: pstep; }
   .pu-project-steps img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 12px; }
@@ -90,7 +96,7 @@
 
 <section class="page-hero on-dark has-banner">
   <figure class="page-hero-banner">
-    <img src="img/pu-lichtprofil-detail-website.webp" alt="Bodennahe Aufnahme des Lichtprofils im Teppich parallel zum fugenlosen PU-Boden">
+    <img src="img/pu-lichtprofil-detail-website.webp" width="1440" height="1080" alt="Bodennahe Aufnahme des Lichtprofils im Teppich parallel zum fugenlosen PU-Boden">
   </figure>
   <div class="container">
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
@@ -101,7 +107,7 @@
 
 <section class="section on-light has-bleed" id="dachgeschoss-lichtprofil" style="scroll-margin-top:88px">
   <figure class="ref-bleed">
-    <img src="img/dg-wohnraum.webp" alt="Fugenloser PU-Boden im Dachgeschoss mit Essbereich und Sitzecke unter sichtbarem Holzdachstuhl" loading="lazy">
+    <img src="img/dg-wohnraum.webp" width="1536" height="1024" alt="Fugenloser PU-Boden im Dachgeschoss mit Essbereich und Sitzecke unter sichtbarem Holzdachstuhl" loading="lazy">
   </figure>
   <div class="container">
     <article class="ref-story">
