@@ -158,7 +158,7 @@
   .pu-cut-legend li.hl { background: rgba(194,105,31,.12); }
   .pu-cut-legend b { width: 22px; height: 22px; border-radius: 50%; background: var(--fg); color: #fff; display: grid; place-items: center; font: 700 11.5px var(--font-mono); margin-top: 1px; }
   .pu-cut-legend strong { display: block; color: var(--fg); font-size: 16px; }
-  .js-cut .pu-cut .lay, .js-cut .pu-cut .mk, .js-cut .pu-cut .dim, .js-cut .pu-cut-legend li { opacity: 0; }
+  .js-cut .pu-cut .lay, .js-cut .pu-cut .mk, .js-cut .pu-cut .dim { opacity: 0; }
   .js-cut .pu-cut .pc-shadow { opacity: 0; transition: opacity .6s; }
   .js-cut .is-in .pu-cut .pc-shadow { opacity: .28; }
   .js-cut .is-in .pu-cut .lay { animation: puLay .7s cubic-bezier(.22,.9,.25,1) both; animation-delay: calc(var(--i) * 420ms); }
@@ -410,7 +410,8 @@
 var f=w.querySelector('.pu-cut');document.documentElement.classList.add('js-cut');var t;
 function clearHl(){f.classList.remove('has-hl');w.querySelectorAll('.hl').forEach(function(e){e.classList.remove('hl');});}
 function play(){clearHl();w.classList.remove('is-in');void w.getBoundingClientRect();w.classList.add('is-in');}
-new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting&&x.intersectionRatio>=.5){if(!w.classList.contains('is-in'))play();}else if(!x.isIntersecting){w.classList.remove('is-in');clearHl();}});},{threshold:[0,.5]}).observe(f);
+new IntersectionObserver(function(e){if(e[0].isIntersecting&&e[0].intersectionRatio>=.5&&!w.classList.contains('is-in'))play();},{threshold:[.5]}).observe(f);
+new IntersectionObserver(function(e){if(!e[0].isIntersecting){w.classList.remove('is-in');clearHl();}},{threshold:[0]}).observe(w);
 f.addEventListener('click',play);
 w.querySelectorAll('.pu-cut-legend li').forEach(function(li){li.addEventListener('click',function(){var l=li.getAttribute('data-l');clearHl();
  w.classList.add('is-in');f.classList.add('has-hl');li.classList.add('hl');
