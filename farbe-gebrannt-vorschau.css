@@ -1,4 +1,0 @@
-/* Vorschau: Farbe Gebrannt fuer die ganze Website */
-:root { --accent: #B4521F; --accent-bright: #CE5E23; }
-.btn-primary, .nav-links .nav-cta { background: #B4521F; color: #fff; box-shadow: none; }
-.btn-primary:hover, .nav-links .nav-cta:hover, .btn-primary:active, .nav-links .nav-cta:active { background: #CA5C23; color: #fff; }
