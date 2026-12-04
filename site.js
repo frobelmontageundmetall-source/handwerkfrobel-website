@@ -606,3 +606,79 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     });
   }
 })();
+
+// Fußbereich: Social-Media-Zeile, Pflicht-Links immer sichtbar, am Handy Leistungen/Kontakt zum Aufklappen
+(function () {
+  var grid = document.querySelector('footer .foot-grid');
+  var bottom = document.querySelector('footer .foot-bottom');
+  if (!grid || !bottom || grid.children.length < 4) return;
+  var cols = grid.children;
+  var mehr = cols[3];
+
+  // Impressum, Datenschutz, Cookie-Einstellungen in die untere Zeile (Knoten werden verschoben, Klick-Funktionen bleiben)
+  var legal = document.createElement('nav');
+  legal.className = 'foot-legal';
+  legal.setAttribute('aria-label', 'Rechtliches');
+  Array.prototype.forEach.call(mehr.querySelectorAll('a'), function (a) {
+    if (/impressum|datenschutz/.test(a.getAttribute('href') || '')) legal.appendChild(a);
+  });
+  bottom.insertBefore(legal, bottom.children[1] || null);
+
+  // Social Media als Knöpfe
+  var tiktok = mehr.querySelector('a[href*="tiktok"]');
+  if (tiktok) {
+    var soc = document.createElement('div');
+    soc.className = 'foot-social';
+    var t = document.createElement('p');
+    t.className = 'foot-social-title';
+    t.textContent = 'Social Media';
+    soc.appendChild(t);
+    tiktok.className = 'soc soc-tiktok';
+    tiktok.setAttribute('aria-label', 'Handwerk Frobel auf TikTok');
+    tiktok.setAttribute('target', '_blank');
+    tiktok.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg><span>TikTok</span>';
+    var row = document.createElement('div');
+    row.className = 'foot-social-row';
+    row.appendChild(tiktok);
+    var fb = document.createElement('a');
+    fb.className = 'soc soc-facebook';
+    fb.href = 'https://www.facebook.com/profile.php?id=61594608973498';
+    fb.rel = 'noopener';
+    fb.target = '_blank';
+    fb.setAttribute('aria-label', 'Handwerk Frobel auf Facebook');
+    fb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#fff"/><path fill="#1877F2" d="M13.4 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.3-1.4 1.5-1.4h1.5V5.8c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5v7.4z"/></svg><span>Facebook</span>';
+    row.appendChild(fb);
+    var ig = document.createElement('a');
+    ig.className = 'soc soc-instagram';
+    ig.href = 'https://www.instagram.com/handwerk_frobel/';
+    ig.rel = 'noopener';
+    ig.target = '_blank';
+    ig.setAttribute('aria-label', 'Handwerk Frobel auf Instagram');
+    ig.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg><span>Instagram</span>';
+    row.appendChild(ig);
+    row.insertBefore(fb, tiktok); // Reihenfolge: Facebook, TikTok, Instagram
+    soc.appendChild(row);
+    grid.insertAdjacentElement('afterend', soc);
+  }
+
+  // Spalte „Mehr" ist danach leer bis auf „Angebot anfragen" (steht oben im Menü) und fällt weg
+  mehr.style.display = 'none';
+  grid.classList.add('foot-grid-3');
+
+  // Leistungen und Kontakt: Überschrift als Knopf zum Aufklappen (wirkt nur am Handy)
+  [cols[1], cols[2]].forEach(function (col) {
+    var h = col.querySelector('h4');
+    if (!h) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'foot-toggle';
+    b.setAttribute('aria-expanded', 'false');
+    b.textContent = h.textContent;
+    h.textContent = '';
+    h.appendChild(b);
+    b.addEventListener('click', function () {
+      var open = col.classList.toggle('is-open');
+      b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+})();

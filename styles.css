@@ -590,3 +590,71 @@ button,.btn,.nav-toggle,.nav-links a,.nav-call,.wa-float,.consent-btn,.copy-btn,
   .kontakt-sec{padding-top:0}
   .form-light{margin-inline:calc(-1 * clamp(16px,4vw,32px));padding:22px clamp(16px,4vw,32px) 24px}
 }
+
+/* Kontaktseite: Kontaktdaten kompakt in einem Kasten */
+.contact-compact{gap:0;background:var(--ink-2);border:1px solid var(--line-inv);border-radius:16px;padding:6px 16px}
+.contact-compact-title{margin:10px 0 4px;font-family:var(--font-display);font-weight:700;font-size:17px;color:var(--fg-inv)}
+.contact-compact .contact-row{background:none;border:0;border-top:1px solid var(--line-inv);border-radius:0;padding:12px 0;gap:12px;flex-wrap:nowrap}
+.contact-compact .contact-row:nth-of-type(1){border-top:0}
+.contact-compact .contact-row .ic{width:32px;height:32px;border-radius:8px}
+.contact-compact .contact-row .ic svg{width:16px;height:16px}
+.contact-compact .contact-row .lbl{font-family:var(--font-body);font-size:13.5px;letter-spacing:0;text-transform:none}
+.contact-compact .contact-row .val{font-size:16px;user-select:text}
+.contact-compact .contact-row .val a{color:inherit;text-decoration:none}
+.contact-compact .contact-row > div{flex:1 1 auto;min-width:0}
+
+/* ---------- Fußbereich: Social Media, Pflicht-Links, am Handy aufklappbar ---------- */
+.foot-grid.foot-grid-3{grid-template-columns:1.4fr 1fr 1fr}
+.foot-toggle{all:unset;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;cursor:default}
+.foot-social{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 26px}
+.foot-social-title{margin:0;font-family:var(--font-mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted-inv)}
+.foot-social-row{display:flex;flex-wrap:wrap;gap:10px}
+.foot-social .soc{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;
+  background:#000;color:#fff;border:1px solid rgba(255,255,255,.22);text-decoration:none;font-weight:600;font-size:15px}
+.foot-social .soc svg{width:20px;height:20px;flex:none}
+.foot-social .soc-tiktok svg{filter:drop-shadow(-1.2px -1px 0 #25F4EE) drop-shadow(1.2px 1px 0 #FE2C55)}
+@media (hover:hover) and (pointer:fine){ .foot-social .soc:hover{border-color:#fff} }
+.foot-legal{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot-legal a{color:var(--muted-inv);text-decoration:underline;text-underline-offset:3px}
+@media (hover:hover) and (pointer:fine){ .foot-legal a:hover{color:var(--fg-inv)} }
+
+@media (max-width:640px){
+  footer{padding-block:6px 16px}
+  .foot-grid,.foot-grid.foot-grid-3{display:flex;flex-direction:column;gap:0;margin-bottom:18px}
+  .foot-grid > :first-child{display:none}
+  .foot-grid > div{border-bottom:1px solid var(--line-inv)}
+  .foot-grid h4{margin:0}
+  .foot-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:50px;cursor:pointer;
+    font-size:12px;color:var(--fg-inv)}
+  .foot-toggle::after{content:"";width:9px;height:9px;border-right:2px solid var(--muted-inv);border-bottom:2px solid var(--muted-inv);
+    transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+  .is-open .foot-toggle::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .foot-grid > div > ul,.foot-grid > div > address{display:none}
+  .foot-grid > div.is-open > ul{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px 18px;padding:0 0 16px}
+  .foot-grid > div.is-open > address{display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 0 16px;line-height:1.5}
+  .foot-grid .plain br{display:none}
+  .foot-social{margin-bottom:18px}
+  .foot-bottom{padding-top:14px;flex-direction:column;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){ .foot-toggle::after{transition:none} }
+.foot-social .soc-facebook{background:#1877F2;border-color:#1877F2}
+@media (hover:hover) and (pointer:fine){ .foot-social .soc-facebook:hover{background:#166FE5;border-color:#fff} }
+.foot-social .soc-instagram{background:linear-gradient(45deg,#F58529 0%,#DD2A7B 45%,#8134AF 75%,#515BD4 100%);border-color:transparent}
+@media (hover:hover) and (pointer:fine){ .foot-social .soc-instagram:hover{border-color:#fff} }
+@media (max-width:640px){
+  .foot-social{display:block}
+  .foot-social-title{margin-bottom:10px}
+  .foot-social-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .foot-social .soc{justify-content:center;gap:6px;padding:0 6px;font-size:13.5px;min-height:44px}
+  .foot-social .soc svg{width:18px;height:18px}
+}
+/* Social-Knöpfe kleiner */
+.foot-social .soc{min-height:36px;padding:0 13px 0 10px;gap:7px;font-size:13.5px}
+.foot-social .soc svg{width:16px;height:16px}
+@media (max-width:640px){
+  .foot-social-row{display:flex;flex-wrap:nowrap;gap:8px}
+  .foot-social .soc{min-height:34px;padding:0 11px 0 9px;gap:6px;font-size:12.5px;justify-content:flex-start}
+  .foot-social .soc svg{width:15px;height:15px}
+}
+/* TikTok: hellerer Rand, damit sich der schwarze Knopf vom dunklen Hintergrund abhebt */
+.foot-social .soc-tiktok{border-color:rgba(255,255,255,.55)}
