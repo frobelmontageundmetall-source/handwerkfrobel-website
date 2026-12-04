@@ -10,8 +10,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
-<meta name="robots" content="noindex, nofollow">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://www.handwerkfrobel.de/pu-boden.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Handwerk Frobel">
@@ -158,6 +158,12 @@
   .pu-fl-list { list-style: none; margin: 4px 0 6px; padding: 0; display: grid; gap: 9px; max-width: 60ch; }
   .pu-fl-list li { position: relative; padding-left: 30px; font-size: clamp(16px, 2.2vw, 18px); line-height: 1.45; color: var(--fg-inv); }
   .pu-fl-list li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 16px; height: 9px; border-left: 2.5px solid var(--accent-bright); border-bottom: 2.5px solid var(--accent-bright); transform: rotate(-45deg); }
+  /* Überschriften am Handy nie umbrechen: Schrift wird nur so weit kleiner, dass die Zeile passt */
+  @media (max-width: 680px) {
+    .container :is(h1, h2, h3)[style*="--fit"] { white-space: nowrap; font-size: min(var(--fs-max, 1em), calc((100vw - 32px) / var(--fit))); }
+    h1[style*="--fit"] { --fs-max: 30px; }
+    h2[style*="--fit"], h3[style*="--fit"] { --fs-max: 28px; }
+  }
   .pu-vt { border-bottom: 1px solid var(--line-inv); }
   .pu-vt-row { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 48px); align-items: center; padding: clamp(20px, 3vw, 30px) 0; border-top: 1px solid var(--line-inv); }
   .pu-vt-row img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
@@ -237,7 +243,7 @@
   </figure>
   <div class="container">
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
-    <h1>Fugenloser PU-Boden</h1>
+    <h1 style="--fit:10.75">Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
     <a class="btn btn-primary pu-hero-cta" href="kontakt.html?leistung=pu#anfrage-form">PU-Projekt prüfen lassen</a>
   </div>
@@ -250,7 +256,7 @@
   <div class="container">
     <article class="ref-story">
       <p class="eyebrow">Spachteloptik · Brown Beige</p>
-      <h2 class="h2 ref-story-title">Fugenlose Raumwirkung.</h2>
+      <h2 class="h2 ref-story-title" style="--fit:12.55">Fugenlose Raumwirkung.</h2>
       <div class="ref-story-body">
         <p class="lead">Nicht einfach nur ein neuer Bodenbelag, sondern ein abgestimmtes System, das sich perfekt integriert. Verschiedene Kollektionen mit eigenen Farbwelten und Oberflächenstrukturen ermöglichen ein harmonisches Gesamtbild.</p>
       </div>
@@ -263,7 +269,7 @@
     <div class="pu-project-overview">
       <div class="ref-story ref-story-wide">
         <p class="eyebrow">Köln-Süd · 100 m² · Einfamilienhaus</p>
-        <h2 class="h2 ref-story-title">Von alten Fliesen …</h2>
+        <h2 class="h2 ref-story-title" style="--fit:9.49">Von alten Fliesen …</h2>
         <div class="ref-story-body">
           <p class="lead">Vorhandene Fliesen müssen nicht immer entfernt werden. Entsprechen sie bestimmten Prüfkriterien, werden sie selbst zum Untergrund für fugenlose PU-Böden.</p>
         </div>
@@ -281,7 +287,7 @@
       </div>
     </div>
     <div class="ref-story ref-story-wide ref-story-outro" id="pu-check">
-      <h3 class="h2 ref-outro-title">… zum Traumboden.</h3>
+      <h3 class="h2 ref-outro-title" style="--fit:9.97">… zum Traumboden.</h3>
       <ul class="pu-fl-list">
         <li>Kein vollständiger Rückbau des Altbelags notwendig</li>
         <li>Keine wochenlangen Abrissarbeiten</li>
@@ -320,7 +326,7 @@
   <div class="container">
     <div class="split">
       <div>
-        <h2 class="h2">Nahtlos integriert.</h2>
+        <h2 class="h2" style="--fit:8.88">Nahtlos integriert.</h2>
         <p class="lead">Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
       </div>
       <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
@@ -332,7 +338,7 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">Besonderheiten</p>
-      <h2 class="h2">Vorteile einer PU-Beschichtung.</h2>
+      <h2 class="h2" style="--fit:15.64">Vorteile einer PU-Beschichtung.</h2>
     </div>
     <div class="pu-vt">
       <div class="pu-vt-row">
@@ -356,7 +362,7 @@
     <div class="pu-aufbau">
       <div>
         <p class="eyebrow">Systemaufbau</p>
-        <h2 class="h2">Nur ca. 5–6 mm hoch.</h2>
+        <h2 class="h2" style="--fit:10.44">Nur ca. 5–6 mm hoch.</h2>
       </div>
       <div>
         <div class="pu-cut-wrap"><figure class="pu-cut" title="Antippen: Aufbau nochmal zeigen"><svg class="pu-cut-svg" viewBox="4 79 460 187" role="img" aria-label="Schnitt durch den Bodenaufbau in sechs Schichten"><defs><filter id="pcGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.05" result="d"/><feComposite in="d" in2="SourceGraphic" operator="in"/></filter><filter id="pcShadow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="pcSheen" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="pc_estrich_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDB8AF"/><stop offset="1" stop-color="#A9A49B"/></linearGradient><linearGradient id="pc_estrich_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B3AEA5"/><stop offset="1" stop-color="#97928A"/></linearGradient><linearGradient id="pc_estrich_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E8981"/><stop offset="1" stop-color="#77736C"/></linearGradient><linearGradient id="pc_fliese_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEE9E1"/><stop offset="1" stop-color="#DDD6CB"/></linearGradient><linearGradient id="pc_fliese_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4DED4"/><stop offset="1" stop-color="#CFC8BC"/></linearGradient><linearGradient id="pc_fliese_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C3BCB0"/><stop offset="1" stop-color="#ABA498"/></linearGradient><linearGradient id="pc_grund_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3B26C"/><stop offset="1" stop-color="#CC964B"/></linearGradient><linearGradient id="pc_grund_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D29A4F"/><stop offset="1" stop-color="#B47E37"/></linearGradient><linearGradient id="pc_grund_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A97535"/><stop offset="1" stop-color="#8E602A"/></linearGradient><linearGradient id="pc_niv_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4C5C1"/><stop offset="1" stop-color="#AFB0AB"/></linearGradient><linearGradient id="pc_niv_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9BAB5"/><stop offset="1" stop-color="#A0A19C"/></linearGradient><linearGradient id="pc_niv_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9A9B96"/><stop offset="1" stop-color="#83847F"/></linearGradient><linearGradient id="pc_epoxi_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9D2C2"/><stop offset="1" stop-color="#C5BDAB"/></linearGradient><linearGradient id="pc_epoxi_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFC7B5"/><stop offset="1" stop-color="#B6AE9C"/></linearGradient><linearGradient id="pc_epoxi_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9A290"/><stop offset="1" stop-color="#928B7A"/></linearGradient><linearGradient id="pc_pu_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6C4A7"/><stop offset="1" stop-color="#C2AE8E"/></linearGradient><linearGradient id="pc_pu_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBB898"/><stop offset="1" stop-color="#B09D7E"/></linearGradient><linearGradient id="pc_pu_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A6947A"/><stop offset="1" stop-color="#8C7C64"/></linearGradient><linearGradient id="pc_seal_t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFE6D8"/><stop offset="1" stop-color="#DCCFBC"/></linearGradient><linearGradient id="pc_seal_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2D7C6"/><stop offset="1" stop-color="#CDBFAA"/></linearGradient><linearGradient id="pc_seal_s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BEB19D"/><stop offset="1" stop-color="#A79A87"/></linearGradient><clipPath id="pcSealTop"><polygon points="298,166 350,166 420,125 368,125"/></clipPath></defs><polygon class="pc-shadow" points="18,256 364,256 436,213 80,213" fill="#1b1a17" opacity=".28" filter="url(#pcShadow)"/><g class="lay" data-l="0" style="--i:0"><polygon points="350,220 420,179 420,209 350,250" fill="url(#pc_estrich_s)"/><polygon points="10,220 350,220 350,250 10,250" fill="url(#pc_estrich_f)"/><polygon points="10,220 350,220 420,179 80,179" fill="url(#pc_estrich_t)"/><polygon points="10,220 350,220 420,179 80,179" fill="#000" opacity="0.2" filter="url(#pcGrain)"/><polygon points="10,220 350,220 350,250 10,250" fill="#000" opacity="0.2" filter="url(#pcGrain)"/><polygon points="350,220 420,179 420,209 350,250" fill="#000" opacity="0.2" filter="url(#pcGrain)"/><polyline points="10,220 350,220 420,179" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="0" style="--i:0"><polygon points="350,210 420,169 420,179 350,220" fill="url(#pc_fliese_s)"/><polygon points="10,210 350,210 350,220 10,220" fill="url(#pc_fliese_f)"/><polygon points="10,210 350,210 420,169 80,169" fill="url(#pc_fliese_t)"/><line x1="33.8" y1="196.1" x2="109.8" y2="196.1" stroke="#BDB5A8" stroke-width="1.1"/><line x1="57.6" y1="182.1" x2="133.6" y2="182.1" stroke="#BDB5A8" stroke-width="1.1"/><line x1="50" y1="210" x2="120" y2="169" stroke="#BDB5A8" stroke-width="1.1"/><line x1="50" y1="210" x2="50" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="90" y1="210" x2="160" y2="169" stroke="#BDB5A8" stroke-width="1.1"/><line x1="90" y1="210" x2="90" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="130" y1="210" x2="200" y2="169" stroke="#BDB5A8" stroke-width="1.1"/><line x1="130" y1="210" x2="130" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="170" y1="210" x2="170" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="210" y1="210" x2="210" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="250" y1="210" x2="250" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="290" y1="210" x2="290" y2="220" stroke="#B9B1A4" stroke-width="1"/><line x1="330" y1="210" x2="330" y2="220" stroke="#B9B1A4" stroke-width="1"/><polyline points="10,210 350,210 420,169" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="1" style="--i:1"><polygon points="350,207 420,166 420,169 350,210" fill="url(#pc_grund_s)"/><polygon points="86,207 350,207 350,210 86,210" fill="url(#pc_grund_f)"/><polygon points="86,207 350,207 420,166 156,166" fill="url(#pc_grund_t)"/><polyline points="86,207 350,207 420,166" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="2" style="--i:2"><polygon points="350,187 420,146 420,166 350,207" fill="url(#pc_niv_s)"/><polygon points="138,187 350,187 350,207 138,207" fill="url(#pc_niv_f)"/><polygon points="138,187 350,187 420,146 208,146" fill="url(#pc_niv_t)"/><polygon points="138,187 350,187 420,146 208,146" fill="#000" opacity="0.16" filter="url(#pcGrain)"/><polygon points="138,187 350,187 350,207 138,207" fill="#000" opacity="0.16" filter="url(#pcGrain)"/><polygon points="350,187 420,146 420,166 350,207" fill="#000" opacity="0.16" filter="url(#pcGrain)"/><polyline points="138,187 350,187 420,146" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="3" style="--i:3"><polygon points="350,183 420,142 420,146 350,187" fill="url(#pc_epoxi_s)"/><polygon points="198,183 350,183 350,187 198,187" fill="url(#pc_epoxi_f)"/><polygon points="198,183 350,183 420,142 268,142" fill="url(#pc_epoxi_t)"/><polygon points="198,183 350,183 420,142 268,142" fill="#000" opacity="0.22" filter="url(#pcGrain)"/><polygon points="198,183 350,183 350,187 198,187" fill="#000" opacity="0.22" filter="url(#pcGrain)"/><polygon points="350,183 420,142 420,146 350,187" fill="#000" opacity="0.22" filter="url(#pcGrain)"/><polyline points="198,183 350,183 420,142" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="4" style="--i:4"><polygon points="350,169 420,128 420,142 350,183" fill="url(#pc_pu_s)"/><polygon points="246,169 350,169 350,183 246,183" fill="url(#pc_pu_f)"/><polygon points="246,169 350,169 420,128 316,128" fill="url(#pc_pu_t)"/><polygon points="246,169 350,169 420,128 316,128" fill="#000" opacity="0.06" filter="url(#pcGrain)"/><polygon points="246,169 350,169 350,183 246,183" fill="#000" opacity="0.06" filter="url(#pcGrain)"/><polygon points="350,169 420,128 420,142 350,183" fill="#000" opacity="0.06" filter="url(#pcGrain)"/><polyline points="246,169 350,169 420,128" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="lay" data-l="5" style="--i:5"><polygon points="350,166 420,125 420,128 350,169" fill="url(#pc_seal_s)"/><polygon points="298,166 350,166 350,169 298,169" fill="url(#pc_seal_f)"/><polygon points="298,166 350,166 420,125 368,125" fill="url(#pc_seal_t)"/><g clip-path="url(#pcSealTop)"><rect class="pc-sheen" x="238" y="121" width="40" height="49" fill="url(#pcSheen)" transform="skewX(-30)"/></g><polyline points="298,166 350,166 420,125" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".9"/></g><g class="dim"><line x1="423" y1="125" x2="437" y2="125"/><line x1="423" y1="169" x2="437" y2="169"/><line x1="432" y1="125" x2="432" y2="169"/><line x1="428.5" y1="128.5" x2="435.5" y2="121.5"/><line x1="428.5" y1="172.5" x2="435.5" y2="165.5"/><text x="432" y="117">ca. 5–6 mm</text></g><g class="mk" data-l="0" style="--i:0"><line x1="79.5" y1="191.6" x2="79.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="79.5" cy="191.6" r="2.6" fill="#152338"/><circle cx="79.5" cy="95.0" r="11" fill="#152338"/><text x="79.5" y="99.0">1</text></g><g class="mk" data-l="1" style="--i:1"><line x1="143.5" y1="188.6" x2="143.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="143.5" cy="188.6" r="2.6" fill="#152338"/><circle cx="143.5" cy="95.0" r="11" fill="#152338"/><text x="143.5" y="99.0">2</text></g><g class="mk" data-l="2" style="--i:2"><line x1="199.5" y1="168.6" x2="199.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="199.5" cy="168.6" r="2.6" fill="#152338"/><circle cx="199.5" cy="95.0" r="11" fill="#152338"/><text x="199.5" y="99.0">3</text></g><g class="mk" data-l="3" style="--i:3"><line x1="253.5" y1="164.6" x2="253.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="253.5" cy="164.6" r="2.6" fill="#152338"/><circle cx="253.5" cy="95.0" r="11" fill="#152338"/><text x="253.5" y="99.0">4</text></g><g class="mk" data-l="4" style="--i:4"><line x1="303.5" y1="150.6" x2="303.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="303.5" cy="150.6" r="2.6" fill="#152338"/><circle cx="303.5" cy="95.0" r="11" fill="#152338"/><text x="303.5" y="99.0">5</text></g><g class="mk" data-l="5" style="--i:5"><line x1="355.5" y1="147.6" x2="355.5" y2="106.0" stroke="#152338" stroke-width="1"/><circle cx="355.5" cy="147.6" r="2.6" fill="#152338"/><circle cx="355.5" cy="95.0" r="11" fill="#152338"/><text x="355.5" y="99.0">6</text></g></svg><figcaption class="pu-cut-hint">Antippen zum Wiederholen</figcaption></figure>
@@ -377,7 +383,7 @@
   <div class="container">
     <div class="more-fugenlos">
       <p class="eyebrow">Mehr fugenlos</p>
-      <h2 class="h2">Nicht nur der Boden.</h2>
+      <h2 class="h2" style="--fit:9.93">Nicht nur der Boden.</h2>
       <p class="lead">Passend zum PU-Boden setzen wir auch andere fugenlose Oberflächen um — Wände in Betonoptik, Mikrozement im Bad, Spachteltechniken in Küche und Flur. Und für Schlafräume oder Nebenflächen verlegen wir passend Vinyl oder Parkett. Alles aus einer Hand.</p>
       <div class="more-fugenlos-links">
         <a class="btn btn-ghost" href="designwand.html">Betonoptik &amp; Designwand <span class="arr">→</span></a>
