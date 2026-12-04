@@ -183,10 +183,10 @@
     .mf-tile img { border-radius: 9px; }
     .mf-txt strong { font-size: 18px; }
   }
-  /* Probe: Orange in RAL 2004 Reinorange (Bildschirm-Näherung #F44611) */
-  :root { --accent: #F44611; --accent-bright: #F44611; }
-  .btn-primary, .nav-links .nav-cta { background: #F44611; box-shadow: 0 0 0 .75px #F7774D; }
-  .btn-primary:hover, .nav-links .nav-cta:hover, .btn-primary:active, .nav-links .nav-cta:active { background: #F65A2A; }
+  /* Probe: Zwischenton aus Webador-Orange #C46627 und RAL 2004 (#F44611) = #DC561C, einheitlich für Buttons und Schrift */
+  :root { --accent: #DC561C; --accent-bright: #DC561C; }
+  .btn-primary, .nav-links .nav-cta { background: #DC561C; box-shadow: 0 0 0 .75px #E8865C; }
+  .btn-primary:hover, .nav-links .nav-cta:hover, .btn-primary:active, .nav-links .nav-cta:active { background: #E2652F; }
   .pu-vt { border-bottom: 1px solid var(--line-inv); }
   .pu-vt-row { display: grid; grid-template-columns: minmax(180px, 280px) minmax(0, 1fr); gap: 18px clamp(24px, 4vw, 48px); align-items: center; padding: clamp(20px, 3vw, 30px) 0; border-top: 1px solid var(--line-inv); }
   .pu-vt-row img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
