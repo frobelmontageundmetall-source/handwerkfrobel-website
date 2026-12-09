@@ -658,3 +658,76 @@ button,.btn,.nav-toggle,.nav-links a,.nav-call,.wa-float,.consent-btn,.copy-btn,
 }
 /* TikTok: hellerer Rand, damit sich der schwarze Knopf vom dunklen Hintergrund abhebt */
 .foot-social .soc-tiktok{border-color:rgba(255,255,255,.55)}
+
+h1,h2,h3,.h2,.hero h1,.page-hero h1,.cta-band h2,.form-title,.consent h2{font-weight:600;letter-spacing:-.008em}
+.h2{font-size:clamp(23px,3vw,32px);font-weight:600;letter-spacing:-.008em}
+.page-hero h1{font-size:clamp(26px,3.6vw,40px);font-weight:600;letter-spacing:-.008em}
+.cta-band h2{font-size:clamp(21px,2.6vw,28px);font-weight:600;letter-spacing:-.008em}
+
+/* ========== Startseite: Hero mit Umschalter ========== */
+.home .wa-float{display:none}
+.hero-d{position:relative;height:82svh;min-height:620px;overflow:hidden;background:#111}
+.hero-d-media{position:absolute;inset:0}
+.hero-d-media img{width:100%;height:100%;object-fit:cover;object-position:50% 48%}
+.hero-d::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(10,10,8,.38),rgba(10,10,8,.18) 40%,rgba(10,10,8,.07) 72%,transparent 100%)}
+.hero-d-headline,.hero-d .hd-tab-label,.hero-d-more{text-shadow:0 1px 2px rgba(0,0,0,.65),0 0 6px rgba(0,0,0,.35),0 0 24px rgba(0,0,0,.45)}
+.hero-d-overlay{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;gap:14px;padding:24px 22px 22px;color:#fff}
+.hero-d .hero-d-headline{font-size:clamp(28px,7.8vw,48px);font-weight:600;line-height:1.2;letter-spacing:-.005em;color:#fff;margin:0 0 6px}
+.hero-d-headline .zeile{display:block}
+.hero-d-headline .fest{white-space:nowrap}
+.hero-d-headline .pkt{opacity:.55}
+.hero-d-switcher{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:480px}
+.hd-tab{background:transparent;border:0;padding:0;cursor:pointer;display:block;min-width:0;text-align:left;font:inherit;color:#fff}
+.hd-tab-img{display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;outline:1.5px solid rgba(255,255,255,.22);transition:outline-color .2s ease}
+.hd-tab-img img{width:100%;height:100%;object-fit:cover;opacity:.65;transition:opacity .2s ease}
+.hd-tab-label{display:block;margin-top:8px;font-size:11px;letter-spacing:.02em;line-height:1.2;opacity:.9}
+.hd-tab.is-active .hd-tab-img{outline:2px solid #fff}
+.hd-tab.is-active .hd-tab-img img{opacity:1}
+.hd-tab.is-active .hd-tab-label{opacity:1;font-weight:500}
+.hd-tab:focus-visible{outline:none}
+.hd-tab:focus-visible .hd-tab-img{outline:2px solid #25D366}
+.hero-d-wa{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;padding:22px;background:#25D366;color:#0E2A14;text-decoration:none;font-size:16.5px;font-weight:600;transition:background .15s ease}
+.hero-d-wa svg{width:24px;height:24px;flex:none;fill:currentColor}
+@media (hover:hover) and (pointer:fine){.hero-d-wa:hover{background:#1FAE54;color:#fff}}
+.hero-d-wa:active{background:#1FAE54}
+@media (min-width:760px){
+  .hero-d-overlay{padding:32px 36px 28px}
+  .hero-d .hero-d-headline{font-size:clamp(44px,4.6vw,58px)}
+}
+@media (max-width:400px){
+  .hero-d .hero-d-headline{font-size:clamp(25px,7.8vw,31px)}
+  .hd-tab-label{font-size:10.5px}
+  .hero-d-wa{font-size:15.5px;padding:20px 18px;gap:12px}
+  .hero-d-wa svg{width:22px;height:22px}
+}
+.form-strip{background:var(--stone);color:var(--fg);color-scheme:light;border-bottom:1px solid #C8C4BB}
+.form-strip-toggle{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:18px 22px;background:transparent;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--fg)}
+.form-strip-toggle .caret{width:10px;height:10px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);transition:transform .25s ease;opacity:.6}
+.form-strip-toggle[aria-expanded="true"] .caret{transform:rotate(-135deg) translate(-2px,-2px);opacity:1}
+.form-strip-inner{max-width:640px;margin:0 auto;padding:4px 22px 40px}
+.form-process{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--muted);margin:0 0 24px;padding-top:8px}
+.form-process .sep{opacity:.7}
+.form-fields{display:flex;flex-direction:column;gap:14px}
+.form-field label{display:block;font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:6px}
+.form-field input,.form-field textarea{width:100%;background:#fff;border:1px solid #C8C4BB;border-radius:2px;padding:12px 14px;font:inherit;font-size:16px;color:var(--fg)}
+.form-field input:focus,.form-field textarea:focus{outline:2px solid var(--ink);outline-offset:1px}
+.form-field textarea{min-height:92px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.form-row{grid-template-columns:1fr}}
+.form-submit{width:100%;margin-top:6px;padding:15px 20px;background:var(--ink);color:#fff;border:0;border-radius:2px;font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.form-submit:disabled{opacity:.6;cursor:default}
+.fs-note{font-size:12px;color:var(--muted);margin:0;text-align:center}
+.fs-status{margin:0;font-weight:600;font-size:15px;padding:12px 14px;border:1px solid #9fd5b1;background:#e7f6ec;color:#14532d}
+.fs-status.err{border-color:#f0b4b4;background:#fdecec;color:#7f1d1d}
+.fs-status[hidden]{display:none}
+.quote p{white-space:pre-line}
+.quotes-source{margin:18px 0 0;font-size:13.5px;color:var(--muted)}
+.hero-d-more{align-self:flex-start;display:inline-flex;align-items:center;min-height:40px;color:#fff;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:5px;margin:-4px 0 -8px}
+.hero-d-more:active{opacity:.7}
+/* Startseite: Cookie-Hinweis oben, damit der WhatsApp-Balken frei bleibt */
+body.home .consent{bottom:auto;top:calc(76px + env(safe-area-inset-top,0px))}
+body.home:has(.nav-links.open) .consent{visibility:hidden}
+@media (min-width:760px){
+  body.home .consent{left:auto;right:16px;top:calc(84px + env(safe-area-inset-top,0px));width:420px}
+}

@@ -196,7 +196,7 @@ function trackEvent(name, params) {
     if (el.id === 'wa-quick') return 'kontakt_schnellweg';
     if (el.closest('header')) return 'header';
     if (el.closest('footer')) return 'footer';
-    if (el.closest('.hero, .page-hero')) return 'hero';
+    if (el.closest('.hero, .page-hero, .hero-d, .hero-d-wa')) return 'hero';
     if (el.closest('.cta-band')) return 'cta_band';
     return 'content';
   }
@@ -680,5 +680,74 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
       var open = col.classList.toggle('is-open');
       b.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+  });
+})();
+
+// Startseite: Gewerk-Umschalter im Hero und aufklappbares Kurzformular
+(function () {
+  var img = document.getElementById('hero-d-img');
+  var tabs = document.querySelectorAll('.hd-tab');
+  Array.prototype.forEach.call(tabs, function (btn) {
+    btn.addEventListener('click', function () {
+      Array.prototype.forEach.call(tabs, function (b) {
+        b.classList.toggle('is-active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      img.src = btn.getAttribute('data-img');
+      img.alt = btn.getAttribute('data-alt');
+      var more = document.getElementById('hero-d-more');
+      more.setAttribute('href', btn.getAttribute('data-page'));
+      more.textContent = btn.querySelector('.hd-tab-label').textContent + ' ansehen →';
+    });
+  });
+
+  var toggle = document.getElementById('fs-toggle');
+  var panel = document.getElementById('fs-panel');
+  var form = document.getElementById('start-form');
+  if (!toggle || !panel || !form) return;
+
+  toggle.addEventListener('click', function () {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute('aria-expanded', panel.hidden ? 'false' : 'true');
+  });
+
+  var status = document.getElementById('fs-status');
+  var submit = form.querySelector('button[type="submit"]');
+  var label = submit.textContent;
+  var started = false;
+
+  form.addEventListener('input', function () {
+    if (started) return;
+    started = true;
+    trackEvent('form_start', { form_id: 'start-form' });
+  });
+
+  function say(msg, ok) {
+    status.textContent = msg;
+    status.className = 'fs-status' + (ok ? '' : ' err');
+    status.hidden = false;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    var contact = form.elements['kontakt'].value.trim();
+    if (/@/.test(contact)) data.set('email', contact);
+    submit.disabled = true;
+    submit.textContent = 'Wird gesendet …';
+    fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+      .then(function (ok) {
+        if (!ok) throw new Error('send failed');
+        trackEvent('contact_form_submit', { form_id: 'start-form', method: 'mail', transport_type: 'beacon' });
+        form.reset();
+        submit.textContent = 'Gesendet';
+        say('Danke, Ihre Anfrage ist angekommen. Wir melden uns in der Regel innerhalb von 24 Stunden.', true);
+      })
+      .catch(function () {
+        submit.disabled = false;
+        submit.textContent = label;
+        say('Das hat leider nicht geklappt. Bitte schreiben Sie uns per WhatsApp oder an info@handwerkfrobel.de.', false);
+      });
   });
 })();
