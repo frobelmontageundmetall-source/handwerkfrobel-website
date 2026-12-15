@@ -546,9 +546,22 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   });
 })();
 
+// PU-Projektcheck mobil: kompakter Einstieg am bestehenden Formularabschnitt.
+(function () {
+  var section = document.getElementById('pu-projektfrage');
+  var desktop = document.getElementById('pu-desktop-form');
+  if (!section || !desktop || !desktop.parentElement) return;
+  var styles = document.createElement('style');
+  styles.textContent = ".pu-check-preview{display:none}\n@media(max-width:680px){\n #pu-projektfrage.pu-mobile-ready #pu-desktop-form{display:none}\n #pu-projektfrage .pu-check-preview{display:block}\n\n#pu-projektfrage{background:var(--ink);padding-block:26px 34px;text-align:left}\n.pu-check-preview{max-width:470px;margin:0 auto}\n.pu-check-preview summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;min-height:48px;color:#B4521F;font-size:19px;font-weight:700;line-height:1.28;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}\n.pu-check-preview summary::-webkit-details-marker{display:none}\n.pu-check-preview summary::after{content:\"\";width:8px;height:8px;margin-right:2px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}\n.pu-check-preview[open] summary::after{transform:translateY(2px) rotate(225deg)}\n.project-panel{margin-top:10px;padding:15px;border:1px solid var(--line-inv);border-radius:14px;color:var(--fg-inv)}\n.project-panel [hidden]{display:none}\n.project-panel h3{margin:0;color:var(--fg-inv);font-size:17px}\n.project-panel p{margin:6px 0 12px;color:var(--muted-inv);font-size:15px;line-height:1.4}\n.project-panel textarea{min-height:72px;height:72px;display:block;width:100%;font-size:16px}\n.project-panel form label{font-size:14px}\n.project-panel .field{margin-bottom:10px}\n.project-panel input{min-height:44px}\n.project-panel .btn{min-height:44px;font-size:15px}\n.project-panel .green{color:#fff;background:#1C6849;border:1px solid #388364;gap:8px}\n.project-panel .back{border:0;background:none;color:var(--muted-inv);padding:0 0 9px;min-height:36px;font:inherit;font-size:14px;cursor:pointer}\n.project-panel .return-form{margin-top:12px}\n.project-panel .reply{margin-top:12px}\n.project-panel .or{display:flex;align-items:center;gap:11px;color:var(--muted-inv);font-size:13px;margin:10px 0 8px}\n.project-panel .or::before,.project-panel .or::after{content:\"\";height:1px;background:var(--line-inv);flex:1}\n.pu-vorteile:has(+ #pu-projektfrage){min-block-size:0;padding-bottom:14px}\n\n .pu-check-preview .form-actions{margin-top:8px}\n .pu-check-preview .form-status{margin:8px 0 0;padding:10px;border-radius:10px}\n .pu-check-preview .form-status.ok{color:#14532d}\n .pu-check-preview .form-status.err{color:#991b1b}\n}\n";
+  document.head.appendChild(styles);
+  desktop.insertAdjacentHTML('beforebegin', "<details class=\"pu-check-preview\">\n<summary>Passt ein fugenloser PU-Boden zu meinem Projekt?</summary>\n<div class=\"project-panel\">\n<div class=\"write-view\">\n<h3>Fragen oder Unklarheiten?</h3>\n<p>Ob Untergrund, Ablauf oder Kosten – Ersteinschätzung für Ihr Projekt erhalten.</p>\n<form id=\"pu-mobile-question-form\" method=\"POST\" aria-label=\"Frage zum PU-Boden\"><input type=\"hidden\" name=\"Anfrageweg\" value=\"PU-Projektcheck – Frage\"><input type=\"hidden\" name=\"subject\" value=\"Neue PU-Projektfrage – Handwerk Frobel\"><input type=\"checkbox\" name=\"botcheck\" tabindex=\"-1\" autocomplete=\"off\" hidden aria-hidden=\"true\">\n<div class=\"field\"><textarea id=\"preview-question\" name=\"Projektbeschreibung\" aria-label=\"Ihre Frage\" placeholder=\"Ihre Frage\" required></textarea></div>\n<div class=\"reply\" hidden><div class=\"field\"><label for=\"preview-contact\">Telefon oder E-Mail für die Antwort</label><input id=\"preview-contact\" name=\"Kontakt\" type=\"text\" autocomplete=\"on\" disabled required></div><div class=\"form-actions\"><button class=\"btn btn-primary\" type=\"submit\">Ersteinschätzung erhalten</button></div></div>\n<p class=\"form-status\" role=\"status\" aria-live=\"polite\" hidden></p></form>\n<div class=\"or\">Oder</div>\n<button type=\"button\" class=\"btn green open-call\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-2.9-8.6A2 2 0 0 1 4.3 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.3 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.4 1.9.6 2.9.7a2 2 0 0 1 1.4 2z\"/></svg>Rückruf vereinbaren</button>\n</div>\n<div class=\"call-view\" hidden>\n<button class=\"back\" type=\"button\">‹ Zurück zur Frage</button><h3>Rückruf vereinbaren</h3>\n<form id=\"pu-mobile-callback-form\" method=\"POST\" class=\"return-form\" aria-label=\"Rückruf\"><input type=\"hidden\" name=\"Anfrageweg\" value=\"PU-Projektcheck – Rückruf\"><input type=\"hidden\" name=\"subject\" value=\"Neue PU-Rückrufanfrage – Handwerk Frobel\"><input type=\"checkbox\" name=\"botcheck\" tabindex=\"-1\" autocomplete=\"off\" hidden aria-hidden=\"true\">\n<div class=\"field\"><label for=\"preview-name\">Ihr Name</label><input id=\"preview-name\" name=\"Name\" type=\"text\" autocomplete=\"name\" required></div>\n<div class=\"field\"><label for=\"preview-phone\">Ihre Telefonnummer</label><input id=\"preview-phone\" name=\"Kontakt\" type=\"tel\" autocomplete=\"tel\" required></div>\n<div class=\"field\"><label for=\"preview-time\">Wann erreichen wir Sie am besten?</label><input id=\"preview-time\" name=\"Bevorzugte Rückrufzeit\" type=\"text\" placeholder=\"z. B. werktags ab 16 Uhr\"></div>\n<div class=\"form-actions\"><button class=\"btn green\" type=\"submit\">Rückruf anfragen</button></div><p class=\"form-status\" role=\"status\" aria-live=\"polite\" hidden></p>\n</form>\n</div>\n</div></details>");
+  section.classList.add('pu-mobile-ready');
+})();
+
 // PU-Check: eigenständige Direktanfrage auf der PU-Seite; alte #pu-check-Links bleiben funktionsfähig.
 (function () {
-  function initProjectCheck(form, fixed) {
+  function initProjectCheck(form, fixed, options) {
+  options = options || {};
   var section = fixed ? form : document.getElementById('pu-quick-check');
   if (!form || !section) return;
   var triggers = fixed ? [] : document.querySelectorAll('.pu-check-trigger');
@@ -556,9 +569,10 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var contact = form.elements['Kontakt'];
   var status = form.querySelector('.form-status');
   var btn = form.querySelector('button[type="submit"]');
+  var initialButtonLabel = btn.textContent;
   var lastTrigger = null;
   var title = document.getElementById('pu-quick-title');
-  var entryPoint = fixed ? (form.id === 'pu-tile-form' ? 'fliesen' : 'projektfrage') : 'hero';
+  var entryPoint = fixed ? (form.id === 'pu-tile-form' ? 'fliesen' : (options.entryPoint || 'projektfrage')) : 'hero';
   var source = form.elements['Anfrageweg'];
   var started = false;
   var sending = false;
@@ -637,19 +651,27 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     if (sending || delivered) return;
     var value = contact.value.trim();
     var kind = contactKind(value);
-    if (!kind) {
-      contact.setCustomValidity('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse ein.');
+    if (!kind || (options.phoneOnly && kind !== 'Telefon')) {
+      contact.setCustomValidity(options.phoneOnly ? 'Bitte geben Sie eine gültige Telefonnummer ein.' : 'Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse ein.');
       contact.reportValidity();
       return;
     }
     contact.setCustomValidity('');
     var data = new FormData(form);
+    var delivery = options.useExistingDelivery ? document.getElementById('pu-desktop-form') : form;
+    if (!delivery) return;
+    if (delivery !== form) {
+      // Reuse the already configured recipient and sender of this page.
+      ['access_key', 'from_name', 'Leistung'].forEach(function (name) {
+        data.set(name, delivery.elements[name].value);
+      });
+    }
     data.set(kind, value);
     sending = true;
     btn.disabled = true;
     btn.textContent = 'Wird gesendet …';
     status.hidden = true;
-    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+    fetch(delivery.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
       .then(function (ok) {
         if (!ok) throw new Error('send failed');
@@ -658,13 +680,13 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         form.reset();
         btn.textContent = 'Anfrage gesendet';
         Array.prototype.forEach.call(form.querySelectorAll('.field, .pu-check-row, .form-actions, .form-note'), function (el) { el.hidden = true; });
-        say('Vielen Dank! Ihre Anfrage ist angekommen. Wir melden uns in der Regel innerhalb von 24 Stunden mit einer ersten Einschätzung oder zur Terminabstimmung.', true);
+        say(options.successMessage || 'Vielen Dank! Ihre Anfrage ist angekommen. Wir melden uns in der Regel innerhalb von 24 Stunden mit einer ersten Einschätzung oder zur Terminabstimmung.', true);
         status.scrollIntoView({ behavior: 'smooth', block: 'center' });
       })
       .catch(function () {
         sending = false;
         btn.disabled = false;
-        btn.textContent = 'Einschätzung anfordern';
+        btn.textContent = options.keepButtonLabel ? initialButtonLabel : 'Einschätzung anfordern';
         say('Die Anfrage konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder melden Sie sich direkt per WhatsApp oder Telefon.', false);
         status.scrollIntoView({ behavior: 'smooth', block: 'center' });
         trackEvent('pu_check_error', { form_id: 'pu-check-form', entry_point: entryPoint });
@@ -674,6 +696,18 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   initProjectCheck(document.getElementById('pu-check-form'), false);
   initProjectCheck(document.getElementById('pu-desktop-form'), true);
   initProjectCheck(document.getElementById('pu-tile-form'), true);
+  initProjectCheck(document.getElementById('pu-mobile-question-form'), true, {
+    keepButtonLabel: true,
+    useExistingDelivery: true
+  });
+  initProjectCheck(document.getElementById('pu-mobile-callback-form'), true, {
+    entryPoint: 'projektfrage-rueckruf',
+    phoneOnly: true,
+    useExistingDelivery: true,
+    keepButtonLabel: true,
+    successMessage: 'Vielen Dank! Ihre Rückrufanfrage ist angekommen. Wir melden uns zu Ihrer gewünschten Zeit, wenn es möglich ist.'
+  });
+
 })();
 
 // Fußbereich: Social-Media-Zeile, Pflicht-Links immer sichtbar, am Handy Leistungen/Kontakt zum Aufklappen
@@ -818,5 +852,33 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         submit.textContent = label;
         say('Das hat leider nicht geklappt. Bitte schreiben Sie uns per WhatsApp oder an info@handwerkfrobel.de.', false);
       });
+  });
+})();
+
+// PU-Projektcheck mobil: Schreib- und Rückrufweg im selben Kasten.
+(function () {
+  var check = document.querySelector('#pu-projektfrage .pu-check-preview');
+  if (!check) return;
+  var write = check.querySelector('.write-view');
+  var call = check.querySelector('.call-view');
+  var question = check.querySelector('#preview-question');
+  var reply = check.querySelector('.reply');
+  var contact = check.querySelector('#preview-contact');
+  var callButton = check.querySelector('.open-call');
+  var back = check.querySelector('.back');
+  question.addEventListener('input', function () {
+    if (!question.value.trim()) return;
+    reply.hidden = false;
+    contact.disabled = false;
+  });
+  callButton.addEventListener('click', function () {
+    write.hidden = true;
+    call.hidden = false;
+    back.focus({ preventScroll: true });
+  });
+  back.addEventListener('click', function () {
+    write.hidden = false;
+    call.hidden = true;
+    callButton.focus({ preventScroll: true });
   });
 })();
