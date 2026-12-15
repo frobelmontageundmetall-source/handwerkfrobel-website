@@ -415,6 +415,16 @@
     #pu-tile-form .pu-quick-heading{font-size:clamp(21px,5.8vw,26px)}
     #pu-tile-form .btn span{font-size:clamp(17px,5vw,20px);line-height:1.35}
   }
+  #pu-tile-form .tile-copy>p:first-child{margin:0 0 1.25em;color:var(--muted);line-height:1.55}
+  #pu-tile-form:has(.tile-fields:not([open])){
+    width:100%;max-width:462px;aspect-ratio:462/624;display:flex;flex-direction:column;
+    justify-content:space-between;gap:26px;padding:clamp(24px,6vw,42px) clamp(20px,5.5vw,36px);
+  }
+  #pu-tile-form:has(.tile-fields:not([open])) .pu-quick-heading{font-size:clamp(24px,6.6vw,35px);line-height:1.16;margin:0;text-wrap:pretty}
+  #pu-tile-form:has(.tile-fields:not([open])) .tile-copy{font-size:clamp(16px,4.2vw,19px)}
+  #pu-tile-form:has(.tile-fields:not([open])) .tile-question{font-size:clamp(17px,4.5vw,21px);line-height:1.4;margin:0}
+  #pu-tile-form .tile-copy{text-align:left}
+  #pu-tile-form summary.btn{padding-inline:10px}
 </style>
 </head>
 <body>
@@ -549,7 +559,10 @@
       <input type="hidden" name="Anfrageweg" value="Fliesen-Projektcheck">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <h2 class="pu-quick-heading" id="pu-tile-title">Sie möchten renovieren, ohne wochenlang im Bauschutt zu wohnen?</h2>
-      <p class="tile-question">Müssen die ganzen Fliesen raus&nbsp;oder</p>
+      <div class="tile-copy">
+        <p>Wir prüfen, ob Ihre Fliesen als Untergrund für einen fugenlosen PU-Boden geeignet sind.</p>
+        <p class="tile-question">Müssen die ganzen Fliesen raus,&nbsp;oder</p>
+      </div>
       <details class="tile-fields">
         <summary class="btn btn-primary pu-cta-large" aria-label="geht das auch bei mir?"><span>geht das auch bei mir?</span></summary>
       <div class="pu-check-row">
