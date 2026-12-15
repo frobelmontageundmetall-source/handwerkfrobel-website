@@ -251,7 +251,11 @@
     #mehr-fugenlos .section-head { margin-bottom: 20px; }
   }
   /* Anfragewege nur auf der PU-Landingpage. */
-  .pu-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+  .pu-cta-row{--pu-button-size:50px;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:10px;margin-top:22px}
+  .pu-cta-row .pu-check-trigger{box-sizing:border-box;display:inline-flex;flex:0 1 auto;width:auto;min-width:0;height:var(--pu-button-size);min-height:var(--pu-button-size);padding:0 20px;justify-content:center;white-space:nowrap;text-align:center;font-size:clamp(14px,2.5vw,17px);line-height:1.2}
+  .pu-cta-row .pu-wa-circle{box-sizing:border-box;display:inline-flex;flex:0 0 var(--pu-button-size);width:var(--pu-button-size);height:var(--pu-button-size);min-height:var(--pu-button-size);padding:0;border-radius:50%;justify-content:center;align-items:center;box-shadow:none}
+  .pu-wa-circle svg{display:block;flex:none;width:25px;height:25px}
+  .pu-wa-circle:focus-visible{outline:2px solid var(--accent-bright);outline-offset:3px}
   .pu-cta-large{min-height:50px;font-size:clamp(15px,2.7vw,18px);text-align:center;white-space:normal;padding:14px 24px;line-height:1.3}
   .pu-cta-note{font-size:14px;margin:12px 0 0;line-height:1.5;color:inherit}
   .pu-quick-section{scroll-margin-top:85px;padding-block:12px 18px;width:100%}
@@ -275,20 +279,14 @@
   .pu-quick-section [hidden]{display:none!important}
   .pu-quick-section .pu-check-close{color:var(--fg)}
   .pu-cta-panel{margin-top:24px;padding:22px 0 0;border-top:1px solid var(--line)}
-  .pu-hero-cta-row{display:block;margin-top:0;text-align:left}
-  .pu-hero-cta-row .btn{width:auto;max-width:100%}
-  .pu-fliesen-cta-row{margin-top:clamp(16px,3vw,24px);justify-content:flex-start}
-  .pu-fliesen-cta-row .btn{width:auto;max-width:100%}
+  .pu-hero-cta-row{margin-top:0}
+  .pu-fliesen-cta-row{margin-top:clamp(16px,3vw,24px)}
   @media (max-width:680px){
-    .pu-cta-row{flex-direction:column;align-items:stretch;gap:8px}
-    .pu-cta-row .btn{width:100%;justify-content:center}
-    .pu-hero-cta-row{margin-top:0;display:block;text-align:left}
-    .pu-hero-cta-row .btn{width:auto;max-width:100%}
-    .pu-fliesen-cta-row .btn{width:auto;max-width:100%;align-self:flex-start}
+    .pu-cta-row{gap:9px}
+    .pu-cta-row .pu-check-trigger{font-size:clamp(12px,3.75vw,16px);padding-inline:clamp(10px,4vw,18px)}
     .pu-cta-note{font-size:12.5px;margin-top:8px}
     .pu-quick-section .pu-check-form{padding:16px 14px}
     .pu-quick-section .pu-quick-heading{white-space:nowrap;text-wrap:nowrap;font-size:clamp(12px,3.3vw,20px)}
-    #nahtlos-integriert .pu-check-trigger{width:auto;max-width:100%;align-self:flex-start}
     .pu-cta-panel{margin-top:16px;padding-top:16px}
   }
 </style>
@@ -323,7 +321,8 @@
     <h1 style="--fit:10.75">Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
     <div class="pu-cta-row pu-hero-cta-row">
-      <a class="btn btn-wa pu-hero-cta" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden.%20Hier%20meine%20Projektfotos%3A" rel="noopener">Fotos per WhatsApp senden</a>
+      <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="hero">PU-Projekt prüfen lassen</a>
+      <a class="btn btn-wa pu-wa-circle" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden." rel="noopener" aria-label="Per WhatsApp anfragen" title="Per WhatsApp anfragen"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg></a>
     </div>
   </div>
 </section>
@@ -378,7 +377,7 @@
       <h2 class="h2 ref-story-title" style="--fit:12.55">Fugenlose Raumwirkung.</h2>
       <div class="ref-story-body">
         <p class="lead">Nicht einfach nur ein neuer Bodenbelag, sondern ein abgestimmtes System, das sich perfekt integriert. Verschiedene Kollektionen mit eigenen Farbwelten und Oberflächenstrukturen ermöglichen ein harmonisches Gesamtbild.</p>
-        <div class="pu-cta-row"><a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="raumwirkung">PU-Projekt prüfen lassen</a></div>
+        <div class="pu-cta-row"><a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="raumwirkung">Projekt anfragen</a><a class="btn btn-wa pu-wa-circle" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden." rel="noopener" aria-label="Per WhatsApp anfragen" title="Per WhatsApp anfragen"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg></a></div>
       </div>
     </article>
   </div>
@@ -416,6 +415,7 @@
       </ul>
       <div class="pu-cta-row pu-fliesen-cta-row">
         <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="fliesen" data-check-title="Kostenlose Ersteinschätzung erhalten">Funktioniert das auch bei mir?</a>
+        <a class="btn btn-wa pu-wa-circle" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20m%C3%B6chte%20fragen%2C%20ob%20eine%20fugenlose%20PU-Beschichtung%20auf%20meinem%20vorhandenen%20Boden%20m%C3%B6glich%20ist." rel="noopener" aria-label="Per WhatsApp anfragen" title="Per WhatsApp anfragen"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg></a>
       </div>
     </div>
   </div>
@@ -476,7 +476,8 @@
       <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
     </div>
     <div class="pu-cta-row">
-      <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="abschluss">Projekt kostenlos prüfen lassen</a>
+      <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="abschluss">Projekt anfragen</a>
+      <a class="btn btn-wa pu-wa-circle" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden." rel="noopener" aria-label="Per WhatsApp anfragen" title="Per WhatsApp anfragen"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg></a>
     </div>
   </div>
 </section>
@@ -541,7 +542,6 @@
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/4915142814446?text=Anfrage%20zu%20meinem%20Projekt%3A" rel="noopener" aria-label="Direkt per WhatsApp anfragen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.3 0-2.6-.3-3.7-.8L3 21l1.8-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
 <script>
 (function(){var w=document.querySelector('.pu-cut-wrap');if(!w||!('IntersectionObserver' in window))return;
 var f=w.querySelector('.pu-cut');document.documentElement.classList.add('js-cut');var t;
