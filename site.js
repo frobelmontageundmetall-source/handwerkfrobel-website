@@ -558,7 +558,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var btn = form.querySelector('button[type="submit"]');
   var lastTrigger = null;
   var title = document.getElementById('pu-quick-title');
-  var entryPoint = fixed ? 'projektfrage' : 'hero';
+  var entryPoint = fixed ? (form.id === 'pu-tile-form' ? 'fliesen' : 'projektfrage') : 'hero';
   var source = form.elements['Anfrageweg'];
   var started = false;
   var sending = false;
@@ -589,6 +589,11 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   }
   function checkHash() {
     if (location.hash === '#pu-check') {
+      var tileForm = document.getElementById('pu-tile-form');
+      if (tileForm && tileForm.offsetWidth) {
+        tileForm.scrollIntoView({block:'start'});
+        return;
+      }
       openAt(document.querySelector('.pu-check-trigger[data-check-context="fliesen"]') || triggers[0]);
     } else if (location.hash === '#pu-quick-check') {
       openAt(lastTrigger || triggers[0]);
@@ -668,6 +673,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   }
   initProjectCheck(document.getElementById('pu-check-form'), false);
   initProjectCheck(document.getElementById('pu-desktop-form'), true);
+  initProjectCheck(document.getElementById('pu-tile-form'), true);
 })();
 
 // Fußbereich: Social-Media-Zeile, Pflicht-Links immer sichtbar, am Handy Leistungen/Kontakt zum Aufklappen
