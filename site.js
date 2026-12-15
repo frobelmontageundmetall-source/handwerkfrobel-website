@@ -548,17 +548,17 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 
 // PU-Check: eigenständige Direktanfrage auf der PU-Seite; alte #pu-check-Links bleiben funktionsfähig.
 (function () {
-  var form = document.getElementById('pu-check-form');
-  var section = document.getElementById('pu-quick-check');
+  function initProjectCheck(form, fixed) {
+  var section = fixed ? form : document.getElementById('pu-quick-check');
   if (!form || !section) return;
-  var triggers = document.querySelectorAll('.pu-check-trigger');
+  var triggers = fixed ? [] : document.querySelectorAll('.pu-check-trigger');
   var close = form.querySelector('.pu-check-close');
   var contact = form.elements['Kontakt'];
-  var status = document.getElementById('pu-check-status');
+  var status = form.querySelector('.form-status');
   var btn = form.querySelector('button[type="submit"]');
   var lastTrigger = null;
   var title = document.getElementById('pu-quick-title');
-  var entryPoint = 'hero';
+  var entryPoint = fixed ? 'projektfrage' : 'hero';
   var source = form.elements['Anfrageweg'];
   var started = false;
   var sending = false;
@@ -606,8 +606,10 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
     });
   });
   if (close) close.addEventListener('click', function () { setOpen(false, false); });
-  checkHash();
-  window.addEventListener('hashchange', checkHash);
+  if (!fixed) {
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+  }
 
   function say(message, ok) {
     status.textContent = message;
@@ -663,6 +665,9 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         trackEvent('pu_check_error', { form_id: 'pu-check-form', entry_point: entryPoint });
       });
   });
+  }
+  initProjectCheck(document.getElementById('pu-check-form'), false);
+  initProjectCheck(document.getElementById('pu-desktop-form'), true);
 })();
 
 // Fußbereich: Social-Media-Zeile, Pflicht-Links immer sichtbar, am Handy Leistungen/Kontakt zum Aufklappen
