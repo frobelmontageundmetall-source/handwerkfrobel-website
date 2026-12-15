@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css?v=beton1">
 <link rel="stylesheet" href="styles.css?v=beton1">
-<script src="site.js?v=pucheck-20261215" defer></script>
+<script src="site.js?v=pucheck-compact-20261215" defer></script>
 <style>
   .page-hero-banner {
     /* Keep all 1440 columns and the bottom 1134 of the source image's 1296 rows (Boden nach unten gedehnt). */
@@ -240,11 +240,21 @@
   .pu-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
   .pu-cta-large{min-height:50px;font-size:clamp(15px,2.7vw,18px);text-align:center;white-space:normal;padding:14px 24px;line-height:1.3}
   .pu-cta-note{font-size:14px;margin:12px 0 0;line-height:1.5;color:inherit}
-  .pu-quick-section{scroll-margin-top:85px}
+  .pu-quick-section{scroll-margin-top:85px;padding-block:16px 24px}
+  .pu-quick-section .pu-quick-heading{margin:0 34px 5px 0;color:var(--fg);font-size:clamp(21px,4.8vw,25px);line-height:1.25;font-weight:650}
+  .pu-quick-section .pu-quick-intro{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .pu-quick-section .pu-check-form .field{margin-bottom:10px}
+  .pu-quick-section .pu-check-form .field label{font-size:13px;line-height:1.3;margin-bottom:5px}
+  .pu-quick-section .pu-check-form .field input,.pu-quick-section .pu-check-form .field textarea{font-size:16px;padding:10px 11px}
+  .pu-quick-section .pu-check-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}
+  .pu-quick-section .form-actions{margin-top:10px}
+  .pu-quick-section .form-note{font-size:12.5px;line-height:1.4;margin-top:6px;margin-bottom:0}
+  .pu-quick-section .pu-photo-link{display:inline-block;color:#137439;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+  .pu-check-trigger[aria-expanded="true"]{outline:2px solid var(--accent-bright);outline-offset:3px}
   .pu-quick-section[hidden]{display:none!important}
-  .pu-quick-section .pu-check-form{max-width:740px;margin:18px auto 0;text-align:left}
+  .pu-quick-section .pu-check-form{max-width:540px;margin:0 auto;text-align:left;padding:20px;border-radius:14px}
   .pu-quick-section .pu-check-form .form-actions .btn{width:100%;justify-content:center}
-  .pu-quick-section .pu-check-form .field textarea{min-height:94px;resize:vertical}
+  .pu-quick-section .pu-check-form .field textarea{min-height:54px;height:62px;resize:vertical}
   .pu-quick-section .form-note a{color:inherit;text-decoration:underline}
   .pu-quick-section [hidden]{display:none!important}
   .pu-quick-section .pu-check-close{color:var(--fg)}
@@ -255,7 +265,7 @@
     .pu-hero-cta-row{margin-top:8px}
     .pu-hero-cta-row .pu-cta-large{min-height:46px;padding:12px 16px}
     .pu-cta-note{font-size:12.5px;margin-top:8px}
-    .pu-quick-section .pu-check-form{padding:20px 16px}
+    .pu-quick-section .pu-check-form{padding:16px 14px}
     .pu-cta-panel{margin-top:16px;padding-top:16px}
   }
 </style>
@@ -299,11 +309,6 @@
 
 <section class="section on-dark pu-quick-section" id="pu-quick-check" aria-labelledby="pu-quick-title" hidden>
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Kostenlos &amp; unverbindlich</p>
-      <h2 id="pu-quick-title">Passt ein fugenloser PU-Boden zu Ihrem Projekt?</h2>
-      <p class="lead">Anhand weniger Eckdaten prüfen wir die Möglichkeiten. Wir melden uns in der Regel innerhalb von 24 Stunden mit einer ersten Einschätzung oder zur Terminabstimmung.</p>
-    </div>
     <form id="pu-check-form" class="form-card pu-check-form" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
       <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
@@ -311,29 +316,31 @@
       <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
-      <div class="field">
-        <label for="pc-beschreibung">Kurzbeschreibung Ihres Projekts (optional)</label>
-        <textarea id="pc-beschreibung" name="Projektbeschreibung" placeholder="z. B. Wohnbereich, alter Fliesenboden, gewünschte Optik"></textarea>
-      </div>
+      <h2 class="pu-quick-heading" id="pu-quick-title">Kurzer PU-Projektcheck</h2>
+      <p class="pu-quick-intro">Kostenlos &amp; unverbindlich · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
       <div class="pu-check-row">
         <div class="field">
-          <label for="pc-flaeche">Fläche ca. (m²) (optional)</label>
+          <label for="pc-flaeche">Fläche (m²), optional</label>
           <input type="number" id="pc-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
         </div>
         <div class="field">
           <label for="pc-ort">Ort / PLZ *</label>
-          <input type="text" id="pc-ort" name="Ort / PLZ" required placeholder="z. B. 50968 Köln" autocomplete="postal-code">
+          <input type="text" id="pc-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
         </div>
       </div>
       <div class="field">
         <label for="pc-kontakt">Telefon oder E-Mail *</label>
-        <input type="text" id="pc-kontakt" name="Kontakt" required placeholder="Telefonnummer oder E-Mail-Adresse" aria-describedby="pc-kontakt-hint">
-        <p class="form-note" id="pc-kontakt-hint">Eine der beiden Angaben reicht, damit wir Sie erreichen können.</p>
+        <input type="text" id="pc-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
+      </div>
+      <div class="field">
+        <label for="pc-beschreibung">Kurzbeschreibung (optional)</label>
+        <textarea id="pc-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
       </div>
       <div class="form-actions">
         <button type="submit" class="btn btn-primary pu-cta-large">Einschätzung anfordern</button>
       </div>
-      <p class="form-note">Kostenlos &amp; unverbindlich · Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
+      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
+      <p class="form-note">Haben Sie Fotos? <a class="pu-photo-link" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20m%C3%B6chte%20Fotos%20zu%20meinem%20PU-Projekt%20schicken." rel="noopener">Per WhatsApp senden</a></p>
       <p id="pu-check-status" class="form-status" role="status" aria-live="polite" hidden></p>
     </form>
     <noscript><a class="btn btn-primary" href="kontakt.html?leistung=pu#anfrage-form">Zum Kontaktformular</a></noscript>

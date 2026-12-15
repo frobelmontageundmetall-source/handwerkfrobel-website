@@ -575,6 +575,10 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   Array.prototype.forEach.call(triggers, function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
+      if (!section.hidden && lastTrigger === a) {
+        setOpen(false, false);
+        return;
+      }
       lastTrigger = a;
       setOpen(true, true);
       trackEvent('pu_check_open', { form_id: 'pu-check-form' });
