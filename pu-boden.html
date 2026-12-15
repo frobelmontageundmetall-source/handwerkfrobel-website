@@ -367,12 +367,15 @@
   }
   @media(min-width:681px){
     #pu-projektfrage{background:#193755;padding-block:46px;scroll-margin-top:80px;text-align:center}
-    #pu-projektfrage .pu-question-card{width:588px;max-width:100%;margin:auto;padding:40px 38px;background:var(--ink);color:var(--fg-inv);border:1px solid var(--line-inv);border-radius:20px;text-align:left}
-    #pu-projektfrage-titel{font-size:35px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:inherit;margin:0 0 22px;text-wrap:initial}
-    #pu-projektfrage .pu-form-intro{font-size:17px;line-height:1.55;text-align:left;margin:0;color:inherit}
+    #pu-projektfrage .pu-question-card{width:632px;max-width:100%;margin:auto;padding:44px 42px;background:var(--ink);color:var(--fg-inv);border:1px solid var(--line-inv);border-radius:20px;text-align:left}
+    #pu-projektfrage-titel{font-size:37px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:inherit;margin:0 0 22px;text-wrap:initial}
+    #pu-projektfrage .pu-form-intro{font-size:18px;line-height:1.55;text-align:left;margin:0;color:inherit}
     #pu-projektfrage .pu-cta-row{margin-top:26px}
     #pu-projektfrage .pu-cta-row .btn{width:100%;min-height:54px;font-size:18px;justify-content:center}
-    #pu-projektfrage .pu-cta-note{text-wrap:balance;font-size:14px;color:var(--fg-inv);text-align:center;margin:15px 0 0}
+    #pu-projektfrage .pu-cta-note{text-wrap:balance;font-size:10px;line-height:1.45;color:#bdcbdc;text-align:center;margin:10px 0 0}
+    #pu-projektfrage .pu-preview{display:block;margin-top:22px;font-size:15px;font-weight:600}
+    #pu-projektfrage .pu-preview textarea{display:block;width:100%;margin-top:7px;min-height:96px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:400 16px/1.45 var(--font-body);resize:vertical;color-scheme:light}
+    #pu-projektfrage:has(#pu-quick-check:not([hidden])) .pu-preview{display:none}
     #pu-projektfrage .pu-quick-section{padding:20px 0 0;background:transparent}
   }
   @media(max-width:680px){#pu-projektfrage{display:none}}
@@ -575,6 +578,9 @@
     <div class="pu-question-card">
       <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden<br>zu meinem Projekt?</h2>
       <p class="pu-form-intro">Sie sind sich unsicher, ob ein fugenloser PU-Boden für Ihr Vorhaben geeignet ist? Untergrund, Bauzustand und Nutzung spielen dabei eine entscheidende Rolle.<br>Anhand weniger Eckdaten prüfen wir Ihr Projekt.</p>
+      <label class="pu-preview">Kurzbeschreibung
+        <textarea id="pu-preview-text" rows="3" placeholder="z. B. alte Fliesen im Wohnzimmer"></textarea>
+      </label>
       <div class="pu-cta-row">
         <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="projektfrage" data-check-title="Kostenlose Ersteinschätzung erhalten">Projekt prüfen lassen</a>
       </div>
@@ -661,6 +667,18 @@ w.querySelectorAll('.pu-cut-legend li').forEach(function(li){li.addEventListener
  w.classList.add('is-in');f.classList.add('has-hl');li.classList.add('hl');
  f.querySelectorAll('[data-l="'+l+'"]').forEach(function(e){e.classList.add('hl');});
  clearTimeout(t);t=setTimeout(clearHl,2600);});});})();
+</script>
+<script>
+(function(){
+  const preview=document.getElementById('pu-preview-text');
+  const description=document.getElementById('pc-beschreibung');
+  preview.addEventListener('input',function(){
+    description.value=preview.value;
+    description.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+  description.addEventListener('input',function(){preview.value=description.value;});
+  description.form.addEventListener('reset',function(){preview.value='';});
+})();
 </script>
 </body>
 </html>
