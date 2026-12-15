@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css?v=beton1">
 <link rel="stylesheet" href="styles.css?v=beton1">
-<script src="site.js?v=pucheck-kontext-20261215" defer></script>
+<script src="site.js?v=9120f8ae" defer></script>
 <style>
   .page-hero-banner {
     /* Keep all 1440 columns and the bottom 1134 of the source image's 1296 rows (Boden nach unten gedehnt). */
@@ -366,15 +366,22 @@
     #systemaufbau .pu-cut-legend{max-width:680px;margin-inline:auto;width:100%}
   }
   @media(min-width:681px){
-    #pu-projektfrage{background:var(--ink-3);padding-block:40px;text-align:center;scroll-margin-top:88px}
+    #pu-projektfrage{background:#193755;padding-block:46px;scroll-margin-top:80px;text-align:center}
+    #pu-projektfrage .h2{font-size:clamp(32px,3.8vw,52px);margin:0 0 30px;color:var(--fg-inv)}
+    #pu-desktop-form{width:456px;max-width:100%;margin:auto;min-height:645px;padding:32px 36px;background:var(--ink);color:var(--fg-inv);border:1px solid var(--line-inv);border-radius:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
+    #pu-desktop-form h3{font-size:24px;line-height:1.2;font-weight:600;margin:0 0 3px;color:inherit}
+    #pu-desktop-form .pu-check-row{display:grid;grid-template-columns:1fr;gap:15px}
+    #pu-desktop-form .field,#pu-desktop-form .form-actions{margin:0}
+    #pu-desktop-form label{color:inherit;font-size:15px;line-height:1.35;margin-bottom:6px}
+    #pu-desktop-form .field input,#pu-desktop-form textarea{background:var(--card);color:var(--fg);padding:10px 13px;font-size:16px;min-height:44px}
+    #pu-desktop-form textarea{height:94px;display:block;resize:vertical}
+    #pu-desktop-form .btn{width:100%;justify-content:center}
+    #pu-desktop-form .form-note{font-size:13px;line-height:1.4;margin:0;text-align:center;color:#bdcbdc}
+    #pu-desktop-form .form-note a{color:inherit}
+    #pu-desktop-form .pu-check-promise{font-size:14px;color:var(--fg-inv)}
+    #pu-desktop-form .form-status{background:var(--card);padding:12px;border-radius:10px}
+    #pu-desktop-form [hidden]{display:none}
   }
-  #pu-projektfrage .pu-question-card{max-width:760px;margin:auto;padding:28px 24px;border-radius:20px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
-  #pu-projektfrage .h2{font-size:clamp(21px,2.6vw,28px);font-weight:600;letter-spacing:-.008em;color:var(--fg);margin:0 0 8px}
-  #pu-projektfrage .lead{max-width:55ch;margin:auto;font-size:17px;line-height:1.5;color:var(--muted)}
-  #pu-projektfrage .pu-cta-row{justify-content:center;margin-top:18px}
-  #pu-projektfrage .pu-cta-note{margin:12px 0 0;color:var(--muted);font-size:14px}
-  #pu-projektfrage .pu-quick-section{background:transparent;padding-bottom:0}
-  #pu-projektfrage .pu-check-form{background:white;border:1px solid var(--line)}
   @media(max-width:680px){#pu-projektfrage{display:none}}
 </style>
 </head>
@@ -572,14 +579,40 @@
 
 <section class="section on-dark" id="pu-projektfrage" aria-labelledby="pu-projektfrage-titel">
   <div class="container">
-    <div class="pu-question-card on-light">
-    <h2 class="h2" id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden zu meinem Projekt?</h2>
-    <p class="lead">Beschreiben Sie uns kurz den Untergrund und die geplante Nutzung. Wir schätzen ein, ob ein PU-Boden für Ihre Räume geeignet ist.</p>
-    <div class="pu-cta-row">
-      <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="projektfrage" data-check-title="Kostenlose Ersteinschätzung erhalten">Projekt prüfen lassen</a>
-    </div>
-    <p class="pu-cta-note">Meisterbetrieb · Köln &amp; Umgebung · Rückmeldung in der Regel innerhalb von 24 Stunden</p>
-    </div>
+    <h2 class="h2" id="pu-projektfrage-titel">Passt ein PU-Boden zu meinem Projekt?</h2>
+    <form id="pu-desktop-form" class="form-card pu-check-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
+      <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
+      <input type="hidden" name="from_name" value="Website Handwerk Frobel">
+      <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
+      <input type="hidden" name="Anfrageweg" value="PU-Projektcheck Desktop">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <h3>Ihre Projektdaten</h3>
+      <div class="pu-check-row">
+        <div class="field">
+          <label for="pf-flaeche">Fläche ca. (m²)</label>
+          <input type="number" id="pf-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="pf-ort">Ort / PLZ *</label>
+          <input type="text" id="pf-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pf-kontakt">Telefon oder E-Mail *</label>
+        <input type="text" id="pf-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
+      </div>
+      <div class="field">
+        <label for="pf-beschreibung">Kurzbeschreibung</label>
+        <textarea id="pf-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Einschätzung anfordern</button>
+      </div>
+      <p class="form-note pu-check-promise">Unverbindlich · Antwort i. d. R. binnen 24 Std.</p>
+      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
+      <p id="pu-desktop-status" class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
   </div>
 </section>
 <section class="section on-light-2 section-tight pu-screen" id="mehr-fugenlos">
