@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css?v=beton1">
 <link rel="stylesheet" href="styles.css?v=beton1">
-<script src="site.js?v=9120f8ae" defer></script>
+<script src="site.js?v=143d27a4" defer></script>
 <style>
   .page-hero-banner {
     /* Keep all 1440 columns and the bottom 1134 of the source image's 1296 rows (Boden nach unten gedehnt). */
@@ -385,24 +385,21 @@
   }
   @media(max-width:680px){#pu-projektfrage{display:none}}
   @media(min-width:681px){
-    #fliesen-zu-pu{padding-bottom:clamp(110px,11vw,160px)}
-    #pu-check .pu-fliesen-cta-row{margin-top:0;justify-content:center;gap:22px;position:relative;padding-top:104px}
-    #pu-check .pu-fliesen-cta-row::before{content:"";position:absolute;top:48px;left:50%;transform:translateX(-50%);width:min(42%,380px);height:1px;background:rgba(234,239,245,.5)}
-    #pu-check .pu-fl-question{font-size:clamp(18px,1.65vw,22px);line-height:1.45;color:var(--fg-inv)}
-    #pu-check .pu-fl-arrow{color:var(--fg-inv);flex:none}
-    #pu-check .pu-quick-section{padding:28px 0 0}
-    #pu-check .pu-check-form{max-width:632px;padding:32px}
-    #pu-check .pu-quick-heading{font-size:28px;margin-bottom:20px}
-    #pu-check .pu-check-form .field{margin-bottom:16px}
-    #pu-check .pu-check-form .field label{font-size:15px;margin-bottom:7px}
-    #pu-check .pu-check-form .field input,#pu-check .pu-check-form .field textarea{padding:12px 14px}
-    #pu-check .pu-check-form .field textarea{height:92px}
-    #pu-check .pu-check-row{gap:16px}
+    #fliesen-zu-pu{padding-bottom:84px}
+    #pu-check .pu-fliesen-cta-row{display:none}
+    #pu-check .pu-tile-panel{padding:0;margin:0}
+    #pu-check .pu-tile-panel::before{content:"";display:block;width:96%;height:1px;margin:42px auto 52px;background:linear-gradient(90deg,transparent,rgba(234,239,245,.32) 19% 81%,transparent)}
+    #pu-tile-form{max-width:680px;padding:36px 38px;scroll-margin-top:90px}
+    #pu-tile-form .pu-quick-heading{font-size:30px;margin:0 0 24px}
+    #pu-tile-form .field{margin-bottom:18px}
+    #pu-tile-form .field label{font-size:16px;margin-bottom:8px}
+    #pu-tile-form .field input,#pu-tile-form .field textarea{padding:13px 15px}
+    #pu-tile-form .field textarea{height:108px}
+    #pu-tile-form .pu-check-row{gap:18px}
+    #pu-tile-form [hidden]{display:none}
+    #pu-check > #pu-quick-check{display:none}
   }
-  @media(min-width:681px) and (max-width:1020px){
-    #pu-check .pu-fliesen-cta-row{flex-direction:column;gap:16px}
-    #pu-check .pu-fl-arrow{transform:rotate(90deg);margin:14px 0}
-  }
+  @media(max-width:680px){#pu-check .pu-tile-panel{display:none}}
 </style>
 </head>
 <body>
@@ -529,9 +526,42 @@
         <li>Sie sparen sich Kosten und Zeit des Rückbaus<span class="pu-desktop-only">.</span></li>
       </ul>
       <div class="pu-cta-row pu-fliesen-cta-row">
-        <span class="pu-desktop-only pu-fl-question">Sie haben Fliesen im Bestand und fragen sich …</span>
-        <svg class="pu-desktop-only pu-fl-arrow" aria-hidden="true" width="50" height="24" viewBox="0 0 50 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12H47M38 3l9 9-9 9"/></svg>
         <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="fliesen" data-check-title="Kostenlose Ersteinschätzung erhalten">Funktioniert das auch bei mir?</a>
+      </div>
+      <div class="pu-tile-panel pu-quick-section">
+        <form id="pu-tile-form" class="form-card pu-check-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
+      <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
+      <input type="hidden" name="from_name" value="Website Handwerk Frobel">
+      <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
+      <input type="hidden" name="Anfrageweg" value="Fliesen-Projektcheck">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <h2 class="pu-quick-heading" id="pu-tile-title">Kostenlose Ersteinschätzung erhalten</h2>
+      <div class="pu-check-row">
+        <div class="field">
+          <label for="ft-flaeche">Fläche ca. (m²)</label>
+          <input type="number" id="ft-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="ft-ort">Ort / PLZ *</label>
+          <input type="text" id="ft-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
+        </div>
+      </div>
+      <div class="field">
+        <label for="ft-kontakt">Telefon oder E-Mail *</label>
+        <input type="text" id="ft-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
+      </div>
+      <div class="field">
+        <label for="ft-beschreibung">Kurzbeschreibung</label>
+        <textarea id="ft-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary pu-cta-large">Einschätzung anfordern</button>
+      </div>
+      <p class="form-note pu-check-promise">Unverbindlich · Antwort i. d. R. binnen 24 Std.</p>
+      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
+      <p id="pu-tile-status" class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
       </div>
     </div>
   </div>
