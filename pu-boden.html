@@ -367,20 +367,13 @@
   }
   @media(min-width:681px){
     #pu-projektfrage{background:#193755;padding-block:46px;scroll-margin-top:80px;text-align:center}
-    #pu-desktop-form{width:588px;max-width:100%;margin:auto;min-height:692px;padding:36px 38px;background:var(--ink);color:var(--fg-inv);border:1px solid var(--line-inv);border-radius:20px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:15px}
-    #pu-desktop-form h2{font-size:29px;line-height:1.16;font-weight:600;margin:0;text-align:center;color:inherit}
-    #pu-desktop-form .pu-form-intro{font-size:16px;line-height:1.45;text-align:center;margin:0 0 4px;color:inherit;text-wrap:pretty}
-    #pu-desktop-form .pu-check-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
-    #pu-desktop-form .field,#pu-desktop-form .form-actions{margin:0}
-    #pu-desktop-form label{color:inherit;font-size:16px;line-height:1.35;margin-bottom:6px}
-    #pu-desktop-form .field input,#pu-desktop-form textarea{background:var(--card);color:var(--fg);padding:13px 15px;font-size:17px;min-height:52px}
-    #pu-desktop-form textarea{height:96px;display:block;resize:vertical}
-    #pu-desktop-form .btn{width:100%;min-height:54px;font-size:18px;justify-content:center}
-    #pu-desktop-form .form-note{font-size:13px;line-height:1.4;margin:0;text-align:center;color:#bdcbdc}
-    #pu-desktop-form .form-note a{color:inherit}
-    #pu-desktop-form .pu-check-promise{text-wrap:balance;font-size:14px;color:var(--fg-inv)}
-    #pu-desktop-form .form-status{background:var(--card);padding:12px;border-radius:10px}
-    #pu-desktop-form [hidden]{display:none}
+    #pu-projektfrage .pu-question-card{width:588px;max-width:100%;margin:auto;padding:40px 38px;background:var(--ink);color:var(--fg-inv);border:1px solid var(--line-inv);border-radius:20px;text-align:left}
+    #pu-projektfrage-titel{font-size:35px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:inherit;margin:0 0 22px;text-wrap:initial}
+    #pu-projektfrage .pu-form-intro{font-size:17px;line-height:1.55;text-align:left;margin:0;color:inherit}
+    #pu-projektfrage .pu-cta-row{margin-top:26px}
+    #pu-projektfrage .pu-cta-row .btn{width:100%;min-height:54px;font-size:18px;justify-content:center}
+    #pu-projektfrage .pu-cta-note{text-wrap:balance;font-size:14px;color:var(--fg-inv);text-align:center;margin:15px 0 0}
+    #pu-projektfrage .pu-quick-section{padding:20px 0 0;background:transparent}
   }
   @media(max-width:680px){#pu-projektfrage{display:none}}
 </style>
@@ -579,40 +572,14 @@
 
 <section class="section on-dark" id="pu-projektfrage" aria-labelledby="pu-projektfrage-titel">
   <div class="container">
-    <form id="pu-desktop-form" class="form-card pu-check-form" action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
-      <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
-      <input type="hidden" name="from_name" value="Website Handwerk Frobel">
-      <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
-      <input type="hidden" name="Anfrageweg" value="PU-Projektcheck Desktop">
-      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden zu meinem Projekt?</h2>
+    <div class="pu-question-card">
+      <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden<br>zu meinem Projekt?</h2>
       <p class="pu-form-intro">Sie sind sich unsicher, ob ein fugenloser PU-Boden für Ihr Vorhaben geeignet ist? Untergrund, Bauzustand und Nutzung spielen dabei eine entscheidende Rolle.<br>Anhand weniger Eckdaten prüfen wir Ihr Projekt.</p>
-      <div class="pu-check-row">
-        <div class="field">
-          <label for="pf-flaeche">Fläche ca. (m²)</label>
-          <input type="number" id="pf-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="pf-ort">Ort / PLZ *</label>
-          <input type="text" id="pf-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
-        </div>
+      <div class="pu-cta-row">
+        <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="projektfrage" data-check-title="Kostenlose Ersteinschätzung erhalten">Projekt prüfen lassen</a>
       </div>
-      <div class="field">
-        <label for="pf-kontakt">Telefon oder E-Mail *</label>
-        <input type="text" id="pf-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
-      </div>
-      <div class="field">
-        <label for="pf-beschreibung">Kurzbeschreibung</label>
-        <textarea id="pf-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
-      </div>
-      <div class="form-actions">
-        <button type="submit" class="btn btn-primary">Projekt prüfen lassen</button>
-      </div>
-      <p class="form-note pu-check-promise">Meisterbetrieb · Köln &amp; Umgebung · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
-      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
-      <p id="pu-desktop-status" class="form-status" role="status" aria-live="polite" hidden></p>
-    </form>
+      <p class="pu-cta-note">Meisterbetrieb · Köln &amp; Umgebung · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
+    </div>
   </div>
 </section>
 <section class="section on-light-2 section-tight pu-screen" id="mehr-fugenlos">
