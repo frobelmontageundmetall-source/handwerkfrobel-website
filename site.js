@@ -557,6 +557,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var status = document.getElementById('pu-check-status');
   var btn = form.querySelector('button[type="submit"]');
   var lastTrigger = null;
+  var title = document.getElementById('pu-quick-title');
   var started = false;
   var sending = false;
   var delivered = false;
@@ -564,13 +565,30 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   function setOpen(open, scroll) {
     section.hidden = !open;
     Array.prototype.forEach.call(triggers, function (a) {
-      a.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.setAttribute('aria-expanded', open && a === lastTrigger ? 'true' : 'false');
     });
     if (open && scroll) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
     if (!open && lastTrigger) lastTrigger.focus({ preventScroll: true });
   }
+  function openAt(trigger) {
+    if (trigger) {
+      lastTrigger = trigger;
+      var row = trigger.closest('.pu-cta-row');
+      if (row) {
+        var note = row.nextElementSibling;
+        var anchor = note && note.classList.contains('pu-cta-note') ? note : row;
+        if (anchor.nextElementSibling !== section) anchor.insertAdjacentElement('afterend', section);
+      }
+      if (title) title.textContent = trigger.getAttribute('data-check-title') || 'Kurzer PU-Projektcheck';
+    }
+    setOpen(true, true);
+  }
   function checkHash() {
-    if (location.hash === '#pu-check' || location.hash === '#pu-quick-check') setOpen(true, true);
+    if (location.hash === '#pu-check') {
+      openAt(document.querySelector('.pu-check-trigger[data-check-context="fliesen"]') || triggers[0]);
+    } else if (location.hash === '#pu-quick-check') {
+      openAt(lastTrigger || triggers[0]);
+    }
   }
   Array.prototype.forEach.call(triggers, function (a) {
     a.addEventListener('click', function (e) {
@@ -579,8 +597,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         setOpen(false, false);
         return;
       }
-      lastTrigger = a;
-      setOpen(true, true);
+      openAt(a);
       trackEvent('pu_check_open', { form_id: 'pu-check-form' });
     });
   });
