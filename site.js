@@ -559,6 +559,8 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
 
   // Referenzen erklären erst das Ergebnis, dann System und Vorteile.
   // Dieselben Abschnitte behalten ihre IDs und Formularverbindungen.
+  var roomEffect = document.getElementById('dachgeschoss-lichtprofil');
+  if (roomEffect) roomEffect.classList.replace('on-light', 'on-dark');
   var tileProject = document.getElementById('fliesen-zu-pu');
   var system = document.getElementById('systemaufbau');
   var benefits = document.querySelector('.pu-vorteile');
