@@ -401,7 +401,13 @@
   }
   #pu-tile-form .pu-quick-heading{white-space:normal;text-wrap:balance;margin:0 0 12px;line-height:1.2}
   #pu-tile-form .btn span{white-space:normal;text-wrap:balance}
-  #pu-tile-title.pu-quick-heading{margin-bottom:24px}
+  #pu-tile-form .tile-question{font-size:clamp(16px,1.5vw,19px);line-height:1.45;color:var(--fg);margin:0 0 24px}
+  #pu-tile-form summary.btn{display:flex;width:100%;justify-content:center;list-style:none;cursor:pointer}
+  #pu-tile-form summary::-webkit-details-marker{display:none}
+  #pu-tile-form details[open] summary.btn{position:absolute;top:8px;right:8px;width:32px;height:32px;min-height:0;padding:0;background:transparent;color:var(--fg);font-size:24px}
+  #pu-tile-form details[open] summary span{display:none}
+  #pu-tile-form details[open] summary::after{content:"×"}
+  #pu-tile-form:has(details[open]) .pu-quick-heading{padding-right:22px}
   @media(max-width:680px){
     #pu-check .pu-tile-panel{padding:0 0 24px;margin:0;min-width:0}
     #pu-check .pu-tile-panel::before{content:"";display:block;width:96%;height:1px;margin:32px auto 52px;background:linear-gradient(90deg,transparent,rgba(234,239,245,.32) 19% 81%,transparent)}
@@ -542,7 +548,10 @@
       <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
       <input type="hidden" name="Anfrageweg" value="Fliesen-Projektcheck">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <h2 class="pu-quick-heading" id="pu-tile-title">Müssen die ganzen Fliesen raus oder geht das auch bei mir?</h2>
+      <h2 class="pu-quick-heading" id="pu-tile-title">Sie möchten renovieren, ohne wochenlang im Bauschutt zu wohnen?</h2>
+      <p class="tile-question">Müssen die ganzen Fliesen raus oder geht das auch bei mir?</p>
+      <details class="tile-fields">
+        <summary class="btn btn-primary pu-cta-large" aria-label="Jetzt kostenlose Einschätzung anfordern und Möglichkeiten abklären"><span>Jetzt kostenlose Einschätzung anfordern und Möglichkeiten abklären</span></summary>
       <div class="pu-check-row">
         <div class="field">
           <label for="ft-flaeche">Fläche ca. (m²)</label>
@@ -562,11 +571,12 @@
         <textarea id="ft-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
       </div>
       <div class="form-actions">
-        <button type="submit" class="btn btn-primary pu-cta-large"><span>Jetzt kostenlose Einschätzung anfordern und Möglichkeiten abklären</span></button>
+        <button type="submit" class="btn btn-primary pu-cta-large">Anfrage absenden</button>
       </div>
       <p class="form-note pu-check-promise">Unverbindlich · Antwort i. d. R. binnen 24 Std.</p>
       <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
       <p id="pu-tile-status" class="form-status" role="status" aria-live="polite" hidden></p>
+      </details>
     </form>
       </div>
     </div>
@@ -747,5 +757,15 @@ w.querySelectorAll('.pu-cut-legend li').forEach(function(li){li.addEventListener
  clearTimeout(t);t=setTimeout(clearHl,2600);});});})();
 </script>
 
+<script>
+(function(){
+  const panel=document.querySelector('#pu-tile-form details');
+  const toggle=panel.querySelector('summary');
+  const label=toggle.getAttribute('aria-label');
+  panel.addEventListener('toggle',function(){
+    toggle.setAttribute('aria-label',panel.open?'Formular schließen':label);
+  });
+})();
+</script>
 </body>
 </html>
