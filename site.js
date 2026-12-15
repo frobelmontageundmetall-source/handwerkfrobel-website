@@ -558,6 +558,8 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   var btn = form.querySelector('button[type="submit"]');
   var lastTrigger = null;
   var title = document.getElementById('pu-quick-title');
+  var entryPoint = 'hero';
+  var source = form.elements['Anfrageweg'];
   var started = false;
   var sending = false;
   var delivered = false;
@@ -579,6 +581,8 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         var anchor = note && note.classList.contains('pu-cta-note') ? note : row;
         if (anchor.nextElementSibling !== section) anchor.insertAdjacentElement('afterend', section);
       }
+      entryPoint = trigger.getAttribute('data-check-context') || 'hero';
+      if (source) source.value = entryPoint === 'fliesen' ? 'Fliesen-Projektcheck' : 'PU-Projektcheck';
       if (title) title.textContent = trigger.getAttribute('data-check-title') || 'Kurzer PU-Projektcheck';
     }
     setOpen(true, true);
@@ -598,7 +602,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         return;
       }
       openAt(a);
-      trackEvent('pu_check_open', { form_id: 'pu-check-form' });
+      trackEvent('pu_check_open', { form_id: 'pu-check-form', entry_point: entryPoint });
     });
   });
   if (close) close.addEventListener('click', function () { setOpen(false, false); });
@@ -619,7 +623,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   form.addEventListener('input', function () {
     if (started) return;
     started = true;
-    trackEvent('form_start', { form_id: 'pu-check-form' });
+    trackEvent('form_start', { form_id: 'pu-check-form', entry_point: entryPoint });
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -643,7 +647,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
       .then(function (ok) {
         if (!ok) throw new Error('send failed');
         delivered = true;
-        trackEvent('contact_form_submit', { form_id: 'pu-check-form', method: 'mail', transport_type: 'beacon' });
+        trackEvent('contact_form_submit', { form_id: 'pu-check-form', method: 'mail', entry_point: entryPoint, transport_type: 'beacon' });
         form.reset();
         btn.textContent = 'Anfrage gesendet';
         Array.prototype.forEach.call(form.querySelectorAll('.field, .pu-check-row, .form-actions, .form-note'), function (el) { el.hidden = true; });
@@ -656,7 +660,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
         btn.textContent = 'Einschätzung anfordern';
         say('Die Anfrage konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder melden Sie sich direkt per WhatsApp oder Telefon.', false);
         status.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        trackEvent('pu_check_error', { form_id: 'pu-check-form' });
+        trackEvent('pu_check_error', { form_id: 'pu-check-form', entry_point: entryPoint });
       });
   });
 })();
