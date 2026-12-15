@@ -378,7 +378,25 @@
     #pu-desktop-form .form-status{background:var(--card);padding:12px;border-radius:10px}
     #pu-desktop-form [hidden]{display:none}
   }
-  @media(max-width:680px){#pu-projektfrage{display:none}}
+  @media(max-width:680px){
+    #pu-projektfrage{background:#193755;padding-block:36px 42px;scroll-margin-top:84px}
+    #pu-projektfrage .pu-question-card{
+      width:100%;max-width:540px;min-width:0;margin:0 auto;padding:24px clamp(16px,5vw,26px);
+      display:flex;flex-direction:column;gap:14px;background:var(--ink);color:var(--fg-inv);
+      border:1px solid #fff;border-radius:20px;text-align:left;
+    }
+    #pu-projektfrage-titel{font-size:clamp(23px,6.1vw,30px);line-height:1.16;font-weight:600;letter-spacing:-.02em;color:inherit;margin:0;text-wrap:pretty}
+    #pu-projektfrage-titel br{display:none}
+    #pu-projektfrage .pu-form-intro{font-size:16px;line-height:1.45;margin:0;color:inherit}
+    #pu-desktop-form .field,#pu-desktop-form .form-actions{margin:0}
+    #pu-desktop-form label{color:inherit;font-size:15px;margin-bottom:6px}
+    #pu-desktop-form .field input,#pu-desktop-form .field textarea{min-height:44px;background:var(--card);color:var(--fg);font-size:16px;padding:10px 12px}
+    #pu-desktop-form .field textarea{min-height:82px;height:82px}
+    #pu-desktop-form .btn{width:100%;min-height:48px;justify-content:center;text-align:center}
+    #pu-desktop-form .form-note{font-size:12px;line-height:1.4;margin:0;text-align:center;color:#bdcbdc}
+    #pu-desktop-form .form-status{padding:12px;border-radius:10px}
+    #pu-desktop-form [hidden]{display:none}
+  }
   @media(min-width:681px){
     #fliesen-zu-pu{padding-bottom:84px}
 
@@ -686,9 +704,9 @@
       <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
       <input type="hidden" name="from_name" value="Website Handwerk Frobel">
       <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
-      <input type="hidden" name="Anfrageweg" value="PU-Projektcheck Desktop">
+      <input type="hidden" name="Anfrageweg" value="PU-Projektcheck Allgemein">
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-      <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden<br>zu meinem Projekt?</h2>
+      <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden<br> zu meinem Projekt?</h2>
       <p class="pu-form-intro">Sie sind sich unsicher, ob ein fugenloser PU-Boden für Ihr Vorhaben geeignet ist? Untergrund, Bauzustand und Nutzung spielen dabei eine entscheidende Rolle.<br>Anhand weniger Eckdaten prüfen wir Ihr Projekt.</p>
       <div class="field">
         <label for="pf-beschreibung">Ihre Nachricht</label>
