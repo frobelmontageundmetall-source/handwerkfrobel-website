@@ -308,7 +308,7 @@
     .page-hero.has-banner{min-block-size:calc(var(--pu-screen-height) + 30px)}
   }
   /* Nur Desktop: Hero-Bild randlos, wie im mobilen Einstieg. */
-  .mf-detail{display:none}
+  .mf-detail{display:block}
   .pu-desktop-only{display:none}
   .pu-legend-group{display:contents}
   @media (min-width:681px){
@@ -360,7 +360,7 @@
   @media (min-width:681px) and (prefers-reduced-motion:reduce){
     .js-cut #systemaufbau .is-in .pu-cut::after{animation:none;opacity:.78}
   }
-  @media (min-width:681px) and (max-width:960px){
+  @media (min-width:681px) and (max-width:900px){
     #systemaufbau .pu-cut-wrap{grid-template-columns:minmax(0,1fr);gap:18px}
     #systemaufbau .pu-cut{width:min(100%,600px);margin-inline:auto}
     #systemaufbau .pu-cut-legend{max-width:680px;margin-inline:auto;width:100%}
@@ -415,13 +415,14 @@
     #pu-tile-form .pu-quick-heading{font-size:clamp(21px,5.8vw,26px)}
     #pu-tile-form .btn span{font-size:clamp(17px,5vw,20px);line-height:1.35}
   }
-  #pu-tile-form .tile-explanation{margin:0;color:var(--muted);font-size:clamp(15px,4vw,17px);line-height:1.5}
+  #pu-tile-form .tile-explanation{margin:0;color:var(--muted);font-size:clamp(15px,4vw,17px);line-height:1.5;order:4}
   #pu-tile-form .tile-fields[open]+.tile-explanation{display:none}
-  #pu-tile-form:has(.tile-fields:not([open])) .tile-copy{margin-top:auto;margin-bottom:-10px}
-  #pu-tile-form:has(.tile-fields:not([open])) .tile-explanation{margin-bottom:auto}
+  #pu-tile-form:has(.tile-fields:not([open])) .tile-copy{margin:0;order:2}
+  #pu-tile-form:has(.tile-fields:not([open])) .tile-fields{order:3}
+  #pu-tile-form:has(.tile-fields:not([open])) .pu-quick-heading{order:1}
   #pu-tile-form:has(.tile-fields:not([open])){
     width:100%;max-width:462px;aspect-ratio:462/624;display:flex;flex-direction:column;
-    justify-content:space-between;gap:26px;padding:clamp(24px,6vw,42px) clamp(20px,5.5vw,36px);
+    justify-content:center;gap:22px;padding:clamp(24px,6vw,42px) clamp(20px,5.5vw,36px);
   }
   #pu-tile-form:has(.tile-fields:not([open])) .pu-quick-heading{font-size:clamp(24px,6.6vw,35px);line-height:1.16;margin:0;text-wrap:pretty}
   #pu-tile-form:has(.tile-fields:not([open])) .tile-copy{font-size:clamp(16px,4.2vw,19px)}
@@ -444,6 +445,24 @@
   }
   @media(max-width:680px) and (prefers-reduced-motion:reduce){
     #systemaufbau .is-in .pu-cut-hint{animation:none;opacity:.78}
+  }
+
+  /* PU quality pass: shared destinations, ordered disclosure and light pointer feedback. */
+  #mehr-fugenlos > .container > .section-head{display:none}
+  #mehr-fugenlos summary{cursor:pointer;list-style:none}
+  #mehr-fugenlos summary::-webkit-details-marker{display:none}
+  #mehr-fugenlos .mf-detail p{margin:12px 0 0;line-height:1.55}
+  #mehr-fugenlos details[open] .arr{display:inline-block;transform:rotate(90deg)}
+  .pu-photo-frame{display:block;width:100%;min-width:0;overflow:hidden;border-radius:12px}
+  .pu-project-steps figure{overflow:hidden;border-radius:12px}
+  .pu-project-steps figure::before{z-index:1}
+  @media(max-width:680px){
+    .pu-photo-frame,.pu-project-steps figure{border-radius:10px}
+    #mehr-fugenlos .mf-detail summary{border-bottom:0}
+  }
+  @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+    .pu-photo-frame img,.pu-project-steps figure img{transition:transform 240ms cubic-bezier(.2,.65,.3,1)}
+    .pu-photo-frame:hover img,.pu-project-steps figure:hover img{transform:scale(1.035)}
   }
 </style>
 </head>
@@ -648,15 +667,15 @@
     </div>
     <div class="pu-vt">
       <div class="pu-vt-row">
-        <img src="img/pu-vorteil-elastisch.jpg" alt="Barfuß auf hellem, fugenlosem Boden im Wohnraum" loading="lazy" width="900" height="600">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-elastisch.jpg" alt="Barfuß auf hellem, fugenlosem Boden im Wohnraum" loading="lazy" width="900" height="600"></div>
         <div><h3>Angenehm elastisch &amp; komfortabel</h3><p>Elastische Oberfläche, fußwarm und trittschallreduzierend.</p></div>
       </div>
       <div class="pu-vt-row">
-        <img src="img/pu-vorteil-optik.jpg" alt="Sauberer Übergang vom fugenlosen Boden zum Holzboden" loading="lazy" width="900" height="600">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-optik.jpg" alt="Sauberer Übergang vom fugenlosen Boden zum Holzboden" loading="lazy" width="900" height="600"></div>
         <div><h3>Edle &amp; ruhige Optik</h3><p>Stilvolles Ambiente, saubere Übergänge, perfekte Details.</p></div>
       </div>
       <div class="pu-vt-row">
-        <img src="img/pu-vorteil-pflege.jpg" alt="Fugenloser Boden wird mit einem Flachmopp gewischt" loading="lazy" width="900" height="600">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-pflege.jpg" alt="Fugenloser Boden wird mit einem Flachmopp gewischt" loading="lazy" width="900" height="600"></div>
         <div><h3>Pflegeleicht &amp; hygienisch</h3><p>Keine Fugen, glatte Flächen, effiziente Reinigung.</p></div>
       </div>
     </div>
@@ -716,23 +735,20 @@
     </div>
     <div class="mf-grid">
       <a class="mf-tile" href="designwand.html">
-        <img src="img/dw-7.jpg" alt="Wand in Betonoptik neben einer Treppe" loading="lazy" width="1086" height="842">
-        <span class="mf-txt"><strong>Wände in Betonoptik</strong><span class="mf-go"><span class="pu-desktop-only">Mehr erfahren</span><span class="pu-mobile-only">Mehr ansehen</span> <span class="arr">→</span></span></span>
+        <span class="pu-photo-frame"><img src="img/dw-7.jpg" alt="Wand in Betonoptik neben einer Treppe" loading="lazy" width="1086" height="842"></span>
+        <span class="mf-txt"><strong>Wände in Betonoptik</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
       </a>
       <details class="mf-detail">
         <summary class="mf-tile">
-          <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
+          <span class="pu-photo-frame"><img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy"></span>
           <span class="mf-txt"><strong>Perfekt integriert.</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
         </summary>
         <p>Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
       </details>
-      <a class="mf-tile mf-micro" href="https://wa.me/4915142814446?text=Anfrage%20zu%20Mikrozement%20im%20Bad%3A" rel="noopener">
-        <img src="img/betonoptik-muster-detail.webp" alt="Detail einer Musterplatte in warmer Greige-Betonoptik mit sichtbaren Spachtelzügen" loading="lazy" width="1000" height="1000">
-        <span class="mf-txt"><strong>Mikrozement im Bad</strong><span class="mf-go">Per WhatsApp anfragen <span class="arr">→</span></span></span>
-      </a>
+
       <a class="mf-tile" href="bodenverlegung.html">
-        <img src="img/home-3.jpg" alt="Fertig verlegter Vinylboden in Holzoptik" loading="lazy" width="1200" height="600">
-        <span class="mf-txt"><strong>Vinyl &amp; Parkett</strong><span class="mf-sub">für Schlafräume und Nebenflächen</span><span class="mf-go"><span class="pu-desktop-only">Mehr erfahren</span><span class="pu-mobile-only">Mehr ansehen</span> <span class="arr">→</span></span></span>
+        <span class="pu-photo-frame"><img src="img/home-3.jpg" alt="Fertig verlegter Vinylboden in Holzoptik" loading="lazy" width="1200" height="600"></span>
+        <span class="mf-txt"><strong>Vinyl &amp; Parkett</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
       </a>
     </div>
   </div>
