@@ -384,6 +384,25 @@
     #pu-desktop-form [hidden]{display:none}
   }
   @media(max-width:680px){#pu-projektfrage{display:none}}
+  @media(min-width:681px){
+    #fliesen-zu-pu{padding-bottom:clamp(110px,11vw,160px)}
+    #pu-check .pu-fliesen-cta-row{margin-top:0;justify-content:center;gap:22px;position:relative;padding-top:104px}
+    #pu-check .pu-fliesen-cta-row::before{content:"";position:absolute;top:48px;left:50%;transform:translateX(-50%);width:min(42%,380px);height:1px;background:rgba(234,239,245,.5)}
+    #pu-check .pu-fl-question{font-size:clamp(18px,1.65vw,22px);line-height:1.45;color:var(--fg-inv)}
+    #pu-check .pu-fl-arrow{color:var(--fg-inv);flex:none}
+    #pu-check .pu-quick-section{padding:28px 0 0}
+    #pu-check .pu-check-form{max-width:632px;padding:32px}
+    #pu-check .pu-quick-heading{font-size:28px;margin-bottom:20px}
+    #pu-check .pu-check-form .field{margin-bottom:16px}
+    #pu-check .pu-check-form .field label{font-size:15px;margin-bottom:7px}
+    #pu-check .pu-check-form .field input,#pu-check .pu-check-form .field textarea{padding:12px 14px}
+    #pu-check .pu-check-form .field textarea{height:92px}
+    #pu-check .pu-check-row{gap:16px}
+  }
+  @media(min-width:681px) and (max-width:1020px){
+    #pu-check .pu-fliesen-cta-row{flex-direction:column;gap:16px}
+    #pu-check .pu-fl-arrow{transform:rotate(90deg);margin:14px 0}
+  }
 </style>
 </head>
 <body>
@@ -510,6 +529,8 @@
         <li>Sie sparen sich Kosten und Zeit des Rückbaus<span class="pu-desktop-only">.</span></li>
       </ul>
       <div class="pu-cta-row pu-fliesen-cta-row">
+        <span class="pu-desktop-only pu-fl-question">Sie haben Fliesen im Bestand und fragen sich …</span>
+        <svg class="pu-desktop-only pu-fl-arrow" aria-hidden="true" width="50" height="24" viewBox="0 0 50 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12H47M38 3l9 9-9 9"/></svg>
         <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="fliesen" data-check-title="Kostenlose Ersteinschätzung erhalten">Funktioniert das auch bei mir?</a>
       </div>
     </div>
