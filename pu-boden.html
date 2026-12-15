@@ -365,7 +365,10 @@
     #systemaufbau .pu-cut{width:min(100%,600px);margin-inline:auto}
     #systemaufbau .pu-cut-legend{max-width:680px;margin-inline:auto;width:100%}
   }
-  #pu-projektfrage{padding-block:32px;text-align:center}
+  @media(min-width:681px){
+    .pu-vorteile.section{padding-bottom:0}
+    #pu-projektfrage{background:var(--ink-3);padding-block:40px;text-align:center;scroll-margin-top:88px}
+  }
   #pu-projektfrage .pu-question-card{max-width:760px;margin:auto;padding:28px 24px;border-radius:20px;background:var(--card);color:var(--fg);border:1px solid var(--line)}
   #pu-projektfrage .h2{font-size:clamp(21px,2.6vw,28px);font-weight:600;letter-spacing:-.008em;color:var(--fg);margin:0 0 8px}
   #pu-projektfrage .lead{max-width:55ch;margin:auto;font-size:17px;line-height:1.5;color:var(--muted)}
