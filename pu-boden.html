@@ -330,16 +330,24 @@
     #fliesen-zu-pu .pu-project-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
     #fliesen-zu-pu .pu-project-steps figure:last-child{grid-column:1 / -1}
     #fliesen-zu-pu .pu-project-steps figure:last-child img{aspect-ratio:16 / 9}
-    #systemaufbau .pu-aufbau{grid-template-columns:minmax(0,1fr);gap:clamp(46px,5vw,68px)}
-    #systemaufbau .h2{font-size:clamp(30px,3.5vw,48px);margin-bottom:0}
-    #systemaufbau .pu-cut-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:center}
-    #systemaufbau .pu-cut{margin:0}
+    #systemaufbau .pu-aufbau{grid-template-columns:minmax(0,1fr);gap:clamp(50px,5.5vw,78px)}
+    #systemaufbau .h2{font-size:clamp(32px,3.8vw,52px);margin-bottom:0}
+    #systemaufbau .pu-cut-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+    #systemaufbau .pu-cut{margin:0;position:relative}
     #systemaufbau .pu-cut-hint{display:none}
+    #systemaufbau .pu-cut::after{content:"↻ Wiederholen";position:absolute;right:8px;bottom:4px;pointer-events:none;padding:5px 9px;border-radius:999px;background:rgba(239,237,231,.68);color:var(--muted);font-size:12px;line-height:1.2;opacity:.72}
+    .js-cut #systemaufbau .pu-cut::after{opacity:0}
+    .js-cut #systemaufbau .is-in .pu-cut::after{animation:puReplayHint .4s ease-out 4.5s both}
+    @keyframes puReplayHint{from{opacity:0}to{opacity:.78}}
     #systemaufbau .pu-legend-group{display:block}
     #systemaufbau .pu-legend-title{display:block;font-size:clamp(22px,2.1vw,28px);line-height:1.2;margin:0 0 14px;color:var(--fg);font-weight:600}
     #systemaufbau .pu-cut-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;margin:0}
-    #systemaufbau .pu-cut-legend li{margin:0;padding:8px 0;font-size:15px;line-height:1.4}
-    #systemaufbau .pu-cut-legend strong{font-size:17px}
+    #systemaufbau .pu-cut-legend li{margin:0;padding:6px 0;font-size:14.5px;line-height:1.4;grid-template-columns:20px minmax(0,1fr);gap:9px}
+    #systemaufbau .pu-cut-legend b{width:20px;height:20px;font-size:11px}
+    #systemaufbau .pu-cut-legend strong{font-size:16px}
+  }
+  @media (min-width:681px) and (prefers-reduced-motion:reduce){
+    .js-cut #systemaufbau .is-in .pu-cut::after{animation:none;opacity:.78}
   }
   @media (min-width:681px) and (max-width:960px){
     #systemaufbau .pu-cut-wrap{grid-template-columns:minmax(0,1fr);gap:18px}
