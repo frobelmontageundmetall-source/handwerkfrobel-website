@@ -546,65 +546,123 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   });
 })();
 
-// PU-Check (pu-boden.html): Kurzformular aufklappen, per #pu-check direkt geöffnet (QR-Code Broschüre)
+// PU-Check: eigenständige Direktanfrage auf der PU-Seite; alte #pu-check-Links bleiben funktionsfähig.
 (function () {
   var form = document.getElementById('pu-check-form');
-  var toggle = document.getElementById('pu-check-toggle');
-  if (!form || !toggle) return;
-  var desc = form.elements['beschreibung'];
-  var mailBtn = document.getElementById('pu-check-mail');
+  var section = document.getElementById('pu-quick-check');
+  if (!form || !section) return;
+  var triggers = document.querySelectorAll('.pu-check-trigger');
+  var close = form.querySelector('.pu-check-close');
+  var contact = form.elements['Kontakt'];
+  var status = document.getElementById('pu-check-status');
+  var btn = form.querySelector('button[type="submit"]');
+  var lastTrigger = null;
+  var title = document.getElementById('pu-quick-title');
+  var entryPoint = 'hero';
+  var source = form.elements['Anfrageweg'];
+  var started = false;
+  var sending = false;
+  var delivered = false;
 
   function setOpen(open, scroll) {
-    form.hidden = !open;
-    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) {
-      if (scroll) document.getElementById('pu-check').scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function () { desc.focus({ preventScroll: true }); }, 250);
+    section.hidden = !open;
+    Array.prototype.forEach.call(triggers, function (a) {
+      a.setAttribute('aria-expanded', open && a === lastTrigger ? 'true' : 'false');
+    });
+    if (open && scroll) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!open && lastTrigger) lastTrigger.focus({ preventScroll: true });
+  }
+  function openAt(trigger) {
+    if (trigger) {
+      lastTrigger = trigger;
+      var row = trigger.closest('.pu-cta-row');
+      if (row) {
+        var note = row.nextElementSibling;
+        var anchor = note && note.classList.contains('pu-cta-note') ? note : row;
+        if (anchor.nextElementSibling !== section) anchor.insertAdjacentElement('afterend', section);
+      }
+      entryPoint = trigger.getAttribute('data-check-context') || 'hero';
+      if (source) source.value = entryPoint === 'fliesen' ? 'Fliesen-Projektcheck' : 'PU-Projektcheck';
+      if (title) title.textContent = trigger.getAttribute('data-check-title') || 'Kurzer PU-Projektcheck';
+    }
+    setOpen(true, true);
+  }
+  function checkHash() {
+    if (location.hash === '#pu-check') {
+      openAt(document.querySelector('.pu-check-trigger[data-check-context="fliesen"]') || triggers[0]);
+    } else if (location.hash === '#pu-quick-check') {
+      openAt(lastTrigger || triggers[0]);
     }
   }
-
-  toggle.addEventListener('click', function () { setOpen(form.hidden, false); });
-  form.querySelector('.pu-check-close').addEventListener('click', function () {
-    setOpen(false);
-    toggle.focus();
+  Array.prototype.forEach.call(triggers, function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!section.hidden && lastTrigger === a) {
+        setOpen(false, false);
+        return;
+      }
+      openAt(a);
+      trackEvent('pu_check_open', { form_id: 'pu-check-form', entry_point: entryPoint });
+    });
   });
+  if (close) close.addEventListener('click', function () { setOpen(false, false); });
+  checkHash();
+  window.addEventListener('hashchange', checkHash);
 
-  if (location.hash === '#pu-check') setOpen(true, true);
-  window.addEventListener('hashchange', function () {
-    if (location.hash === '#pu-check') setOpen(true, true);
+  function say(message, ok) {
+    status.textContent = message;
+    status.className = 'form-status ' + (ok ? 'ok' : 'err');
+    status.hidden = false;
+  }
+  function contactKind(value) {
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'email';
+    if (/^[+\d\s()\-./]+$/.test(value) && value.replace(/\D/g, '').length >= 6) return 'Telefon';
+    return '';
+  }
+  contact.addEventListener('input', function () { contact.setCustomValidity(''); });
+  form.addEventListener('input', function () {
+    if (started) return;
+    started = true;
+    trackEvent('form_start', { form_id: 'pu-check-form', entry_point: entryPoint });
   });
-
-  function buildText() {
-    var get = function (name) {
-      var f = form.elements[name];
-      return f && f.value ? f.value.trim() : '';
-    };
-    var lines = ['Hallo Handwerkfrobel, passt ein fugenloser PU-Boden zu meinem Projekt?', ''];
-    lines.push('Leistung: Fugenlose Bodenbeschichtung (PU)');
-    if (get('flaeche')) lines.push('Fläche: ca. ' + get('flaeche') + ' m²');
-    lines.push('Ort/Stadtteil: ' + get('ort'));
-    lines.push('', 'Beschreibung: ' + get('beschreibung'));
-    return lines.join('\n');
-  }
-
-  function track(method) {
-    trackEvent('contact_form_submit', { form_id: 'pu-check-form', method: method, transport_type: 'beacon' });
-  }
-
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    track('whatsapp');
-    window.location.href = 'https://wa.me/4915142814446?text=' + encodeURIComponent(buildText());
+    if (sending || delivered) return;
+    var value = contact.value.trim();
+    var kind = contactKind(value);
+    if (!kind) {
+      contact.setCustomValidity('Bitte geben Sie eine gültige Telefonnummer oder E-Mail-Adresse ein.');
+      contact.reportValidity();
+      return;
+    }
+    contact.setCustomValidity('');
+    var data = new FormData(form);
+    data.set(kind, value);
+    sending = true;
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet …';
+    status.hidden = true;
+    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json().then(function (j) { return r.ok && j.success; }); })
+      .then(function (ok) {
+        if (!ok) throw new Error('send failed');
+        delivered = true;
+        trackEvent('contact_form_submit', { form_id: 'pu-check-form', method: 'mail', entry_point: entryPoint, transport_type: 'beacon' });
+        form.reset();
+        btn.textContent = 'Anfrage gesendet';
+        Array.prototype.forEach.call(form.querySelectorAll('.field, .pu-check-row, .form-actions, .form-note'), function (el) { el.hidden = true; });
+        say('Vielen Dank! Ihre Anfrage ist angekommen. Wir melden uns in der Regel innerhalb von 24 Stunden mit einer ersten Einschätzung oder zur Terminabstimmung.', true);
+        status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function () {
+        sending = false;
+        btn.disabled = false;
+        btn.textContent = 'Einschätzung anfordern';
+        say('Die Anfrage konnte nicht übermittelt werden. Bitte versuchen Sie es erneut oder melden Sie sich direkt per WhatsApp oder Telefon.', false);
+        status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        trackEvent('pu_check_error', { form_id: 'pu-check-form', entry_point: entryPoint });
+      });
   });
-
-  if (mailBtn) {
-    mailBtn.addEventListener('click', function () {
-      if (!form.reportValidity()) return;
-      track('email');
-      window.location.href = 'mailto:info@handwerkfrobel.de?subject=' +
-        encodeURIComponent('PU-Check: Anfrage über die Website') + '&body=' + encodeURIComponent(buildText());
-    });
-  }
 })();
 
 // Fußbereich: Social-Media-Zeile, Pflicht-Links immer sichtbar, am Handy Leistungen/Kontakt zum Aufklappen

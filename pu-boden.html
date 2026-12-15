@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css?v=beton1">
 <link rel="stylesheet" href="styles.css?v=beton1">
-<script src="site.js?v=beton1" defer></script>
+<script src="site.js?v=pucheck-kontext-20261215" defer></script>
 <style>
   .page-hero-banner {
     /* Keep all 1440 columns and the bottom 1134 of the source image's 1296 rows (Boden nach unten gedehnt). */
@@ -236,6 +236,45 @@
   @media (max-width: 680px) {
     .pu-aufbau { grid-template-columns: minmax(0, 1fr); }
   }
+  /* Anfragewege nur auf der PU-Landingpage. */
+  .pu-cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+  .pu-cta-large{min-height:50px;font-size:clamp(15px,2.7vw,18px);text-align:center;white-space:normal;padding:14px 24px;line-height:1.3}
+  .pu-cta-note{font-size:14px;margin:12px 0 0;line-height:1.5;color:inherit}
+  .pu-quick-section{scroll-margin-top:85px;padding-block:12px 18px;width:100%}
+  .pu-quick-section > .container{width:100%;max-width:none;padding:0;margin:0}
+  .pu-quick-section .pu-check-form .pu-check-promise{margin-top:7px;text-align:center;font-weight:600;color:var(--fg)}
+  .pu-quick-section .pu-quick-heading{margin:0 34px 5px 0;color:var(--fg);font-size:clamp(21px,4.8vw,25px);line-height:1.25;font-weight:650}
+  .pu-quick-section .pu-quick-intro{margin:0 0 14px;color:var(--muted);font-size:13.5px;line-height:1.4}
+  .pu-quick-section .pu-check-form .field{margin-bottom:10px}
+  .pu-quick-section .pu-check-form .field label{font-size:13px;line-height:1.3;margin-bottom:5px}
+  .pu-quick-section .pu-check-form .field input,.pu-quick-section .pu-check-form .field textarea{font-size:16px;padding:10px 11px}
+  .pu-quick-section .pu-check-row{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:10px}
+  .pu-quick-section .form-actions{margin-top:10px}
+  .pu-quick-section .form-note{font-size:12.5px;line-height:1.4;margin-top:6px;margin-bottom:0}
+  .pu-quick-section .pu-photo-link{display:inline-block;color:#137439;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+  .pu-check-trigger[aria-expanded="true"]{outline:2px solid var(--accent-bright);outline-offset:3px}
+  .pu-quick-section[hidden]{display:none!important}
+  .pu-quick-section .pu-check-form{max-width:540px;margin:0 auto;text-align:left;padding:20px;border-radius:14px}
+  .pu-quick-section .pu-check-form .form-actions .btn{width:100%;justify-content:center}
+  .pu-quick-section .pu-check-form .field textarea{min-height:54px;height:62px;resize:vertical}
+  .pu-quick-section .form-note a{color:inherit;text-decoration:underline}
+  .pu-quick-section [hidden]{display:none!important}
+  .pu-quick-section .pu-check-close{color:var(--fg)}
+  .pu-cta-panel{margin-top:24px;padding:22px 0 0;border-top:1px solid var(--line)}
+  .pu-fliesen-einstieg{max-width:850px;margin-top:clamp(26px,5vw,42px);padding-top:clamp(20px,3vw,28px);border-top:1px solid var(--line-inv)}
+  .pu-fliesen-einstieg h3{font-size:clamp(22px,3.7vw,29px);font-weight:650;line-height:1.28;margin:0 0 12px}
+  .pu-fliesen-einstieg p{max-width:68ch;line-height:1.55;margin:0 0 12px;color:var(--fg-inv);font-size:clamp(15px,2.6vw,17px)}
+  .pu-fliesen-einstieg p:last-child{margin-bottom:0}
+  .pu-fliesen-einstieg p.pu-fliesen-frage{margin-top:clamp(18px,3vw,26px);font-size:clamp(20px,3.1vw,24px);font-weight:650;line-height:1.3;color:var(--fg-inv)}
+  @media (max-width:680px){
+    .pu-cta-row{flex-direction:column;align-items:stretch;gap:8px}
+    .pu-cta-row .btn{width:100%;justify-content:center}
+    .pu-hero-cta-row{margin-top:8px}
+    .pu-hero-cta-row .pu-cta-large{min-height:46px;padding:12px 16px}
+    .pu-cta-note{font-size:12.5px;margin-top:8px}
+    .pu-quick-section .pu-check-form{padding:16px 14px}
+    .pu-cta-panel{margin-top:16px;padding-top:16px}
+  }
 </style>
 </head>
 <body>
@@ -267,7 +306,52 @@
     <p class="eyebrow">Stilvoll · Komfortabel · Zeitlos</p>
     <h1 style="--fit:10.75">Fugenloser PU-Boden</h1>
     <p class="sub">Hochwertige Bodenbeschichtungen für Wohn- und Objektbereiche — ruhige, großzügige Flächen, individuell abgestimmt auf Raum, Einrichtung und Nutzung.</p>
-    <a class="btn btn-primary pu-hero-cta" href="kontakt.html?leistung=pu#anfrage-form">PU-Projekt prüfen lassen</a>
+    <div class="pu-cta-row pu-hero-cta-row">
+      <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="hero">PU-Projekt kostenlos prüfen lassen</a>
+      <a class="btn btn-wa pu-cta-large" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden.%20Hier%20meine%20Projektfotos%3A" rel="noopener">Fotos per WhatsApp senden</a>
+    </div>
+    <p class="pu-cta-note">Kostenlos &amp; unverbindlich · Köln &amp; Umgebung · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
+  </div>
+</section>
+
+<section class="section on-dark pu-quick-section" id="pu-quick-check" aria-labelledby="pu-quick-title" hidden>
+  <div class="container">
+    <form id="pu-check-form" class="form-card pu-check-form" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
+      <input type="hidden" name="subject" value="Neue PU-Projektcheck-Anfrage – Handwerk Frobel">
+      <input type="hidden" name="from_name" value="Website Handwerk Frobel">
+      <input type="hidden" name="Leistung" value="Fugenloser PU-Boden">
+      <input type="hidden" name="Anfrageweg" value="PU-Projektcheck">
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+      <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
+      <h2 class="pu-quick-heading" id="pu-quick-title">Kurzer PU-Projektcheck</h2>
+      <div class="pu-check-row">
+        <div class="field">
+          <label for="pc-flaeche">Fläche ca. (m²)</label>
+          <input type="number" id="pc-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="pc-ort">Ort / PLZ *</label>
+          <input type="text" id="pc-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
+        </div>
+      </div>
+      <div class="field">
+        <label for="pc-kontakt">Telefon oder E-Mail *</label>
+        <input type="text" id="pc-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
+      </div>
+      <div class="field">
+        <label for="pc-beschreibung">Kurzbeschreibung</label>
+        <textarea id="pc-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen, Wohnzimmer"></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary pu-cta-large">Einschätzung anfordern</button>
+      </div>
+      <p class="form-note pu-check-promise">Kostenlos &amp; unverbindlich · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
+      <p class="form-note">Haben Sie Fotos? <a class="pu-photo-link" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20m%C3%B6chte%20Fotos%20zu%20meinem%20PU-Projekt%20schicken." rel="noopener">Schicken Sie uns gerne Ihre Projektbilder per WhatsApp.</a></p>
+      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
+      <p id="pu-check-status" class="form-status" role="status" aria-live="polite" hidden></p>
+    </form>
+    <noscript><a class="btn btn-primary" href="kontakt.html?leistung=pu#anfrage-form">Zum Kontaktformular</a></noscript>
   </div>
 </section>
 
@@ -281,6 +365,7 @@
       <h2 class="h2 ref-story-title" style="--fit:12.55">Fugenlose Raumwirkung.</h2>
       <div class="ref-story-body">
         <p class="lead">Nicht einfach nur ein neuer Bodenbelag, sondern ein abgestimmtes System, das sich perfekt integriert. Verschiedene Kollektionen mit eigenen Farbwelten und Oberflächenstrukturen ermöglichen ein harmonisches Gesamtbild.</p>
+        <div class="pu-cta-row"><a class="btn btn-wa pu-cta-large" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden.%20Hier%20meine%20Projektfotos%3A" rel="noopener">Fotos per WhatsApp senden</a></div>
       </div>
     </article>
   </div>
@@ -316,30 +401,17 @@
         <li>Kein Bauschutt und hartnäckiger Baustaub</li>
         <li>Sie sparen sich Kosten und Zeit des Rückbaus</li>
       </ul>
-      <button type="button" class="btn btn-primary ref-outro-cta" id="pu-check-toggle" aria-expanded="false" aria-controls="pu-check-form">Fliesen prüfen lassen <span class="arr">→</span></button>
-
-      <form id="pu-check-form" class="form-card pu-check-form" hidden>
-        <button type="button" class="pu-check-close" aria-label="Formular schließen">×</button>
-        <div class="field">
-          <label for="pc-beschreibung">Kurzbeschreibung Ihres Projekts *</label>
-          <textarea id="pc-beschreibung" name="beschreibung" required placeholder="Räume (z. B. Wohnbereich, Küche), Altbau / Neubau, Untergrund (z. B. Fliesen), Besonderheiten"></textarea>
-        </div>
-        <div class="pu-check-row">
-          <div class="field">
-            <label for="pc-flaeche">Fläche ca. (m²)</label>
-            <input type="number" id="pc-flaeche" name="flaeche" min="1" placeholder="z. B. 60" inputmode="numeric">
-          </div>
-          <div class="field">
-            <label for="pc-ort">Ort / Stadtteil *</label>
-            <input type="text" id="pc-ort" name="ort" required placeholder="z. B. Köln-Bayenthal">
-          </div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-wa">Einschätzung per WhatsApp anfordern</button>
-          <button type="button" class="btn btn-ghost" id="pu-check-mail">Lieber per E-Mail</button>
-        </div>
-        <p class="form-note" id="pu-check-status">Kostenlos &amp; unverbindlich · Antwort i. d. R. innerhalb von 24 Std.</p>
-      </form>
+      <div class="pu-fliesen-einstieg">
+        <h3>Ein neuer Boden – ohne wochenlange Abrissarbeiten?</h3>
+        <p>Sie wünschen sich schon lange einen neuen Boden? Doch der Gedanke an Staub, Rückbau und eine wochenlange Baustelle in den eigenen vier Wänden trübt die Vorfreude.</p>
+        <p>Bei geeignetem Untergrund lassen sich vorhandene Fliesen direkt mit einer hochwertigen, fugenlosen PU-Oberfläche beschichten – ohne den kompletten Altbelag entfernen zu müssen.</p>
+        <p class="pu-fliesen-frage">Funktioniert das auch bei mir?</p>
+      </div>
+      <div class="pu-cta-row">
+        <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="fliesen" data-check-title="Kostenlose Ersteinschätzung erhalten">Kostenlose Ersteinschätzung erhalten</a>
+        <a class="btn btn-wa pu-cta-large" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden.%20Hier%20meine%20Projektfotos%3A" rel="noopener">Fotos per WhatsApp senden</a>
+      </div>
+      <p class="pu-cta-note">Kostenlos &amp; unverbindlich · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
     </div>
   </div>
 </section>
@@ -398,6 +470,18 @@
       </div>
       <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
     </div>
+  </div>
+</section>
+
+<section class="section on-dark" aria-labelledby="pu-cta-end-title">
+  <div class="container">
+    <h2 id="pu-cta-end-title">Lassen Sie Ihr PU-Projekt prüfen.</h2>
+    <p class="lead">Wir beraten Sie zu Untergrund, Optik und Ausführung in Köln &amp; Umgebung.</p>
+    <div class="pu-cta-row">
+      <a class="btn btn-primary pu-cta-large pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="abschluss">Projekt kostenlos prüfen lassen</a>
+      <a class="btn btn-wa pu-cta-large" href="https://wa.me/4915142814446?text=Hallo%20Handwerk%20Frobel%2C%20ich%20interessiere%20mich%20f%C3%BCr%20einen%20fugenlosen%20PU-Boden.%20Hier%20meine%20Projektfotos%3A" rel="noopener">Fotos per WhatsApp senden</a>
+    </div>
+    <p class="pu-cta-note">Kostenlos &amp; unverbindlich · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
   </div>
 </section>
 
