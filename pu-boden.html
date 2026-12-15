@@ -367,14 +367,15 @@
   }
   @media(min-width:681px){
     #pu-projektfrage{background:#193755;padding-block:72px;scroll-margin-top:80px;text-align:center}
-    #pu-projektfrage .pu-question-card{width:632px;max-width:100%;margin:auto;min-height:750px;padding:42px;background:var(--ink);color:var(--fg-inv);display:flex;flex-direction:column;justify-content:space-between;gap:15px;border:1px solid #e48a48;border-radius:20px;text-align:left}
+    #pu-projektfrage .pu-question-card{width:632px;max-width:100%;margin:auto;min-height:750px;padding:42px;background:var(--ink);color:var(--fg-inv);display:flex;flex-direction:column;justify-content:space-between;gap:15px;border:1px solid #fff;border-radius:20px;text-align:left}
     #pu-projektfrage-titel{font-size:37px;line-height:1.16;font-weight:600;letter-spacing:-.02em;color:inherit;margin:0 0 5px;text-wrap:initial}
     #pu-projektfrage .pu-form-intro{font-size:18px;line-height:1.55;text-align:left;margin:0;color:inherit}
-    #pu-desktop-form .pu-check-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px}
-    #pu-desktop-form .field,#pu-desktop-form .form-actions{margin:0}
+    #pu-desktop-form .field{margin:0}
+    #pu-desktop-form .pu-form-intro + .field{margin-top:20px}
+    #pu-desktop-form .form-actions{margin:20px 0 0}
     #pu-desktop-form label{color:inherit;font-size:16px;line-height:1.35;margin-bottom:6px}
     #pu-desktop-form .field input,#pu-desktop-form textarea{background:var(--card);color:var(--fg);padding:10px 13px;font-size:16px;min-height:46px}
-    #pu-desktop-form textarea{min-height:96px;height:96px;display:block;resize:vertical}
+    #pu-desktop-form textarea{min-height:108px;height:108px;display:block;resize:vertical}
     #pu-desktop-form .btn{width:100%;min-height:54px;font-size:18px;justify-content:center}
     #pu-desktop-form .form-note{font-size:13px;line-height:1.4;margin:0;text-align:center;color:#bdcbdc}
     #pu-desktop-form .form-note a{color:inherit}
@@ -588,29 +589,22 @@
       <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
       <h2 id="pu-projektfrage-titel">Passt ein fugenloser PU-Boden<br>zu meinem Projekt?</h2>
       <p class="pu-form-intro">Sie sind sich unsicher, ob ein fugenloser PU-Boden für Ihr Vorhaben geeignet ist? Untergrund, Bauzustand und Nutzung spielen dabei eine entscheidende Rolle.<br>Anhand weniger Eckdaten prüfen wir Ihr Projekt.</p>
-      <div class="pu-check-row">
-        <div class="field">
-          <label for="pf-flaeche">Fläche ca. (m²)</label>
-          <input type="number" id="pf-flaeche" name="Flaeche (m2)" min="1" placeholder="z. B. 60" inputmode="numeric">
-        </div>
-        <div class="field">
-          <label for="pf-ort">Ort / PLZ *</label>
-          <input type="text" id="pf-ort" name="Ort / PLZ" required placeholder="z. B. 50968" autocomplete="postal-code">
-        </div>
+      <div class="field">
+        <label for="pf-beschreibung">Ihre Nachricht</label>
+        <textarea id="pf-beschreibung" name="Projektbeschreibung" rows="4" placeholder="z. B. Küche und Wohnzimmer, 35 m², 50667 Köln. Aktuell liegen dort Fliesen. Können die bleiben?"></textarea>
+      </div>
+      <div class="field">
+        <label for="pf-name">Name</label>
+        <input type="text" id="pf-name" name="Name" autocomplete="name">
       </div>
       <div class="field">
         <label for="pf-kontakt">Telefon oder E-Mail *</label>
         <input type="text" id="pf-kontakt" name="Kontakt" required placeholder="Eine Angabe reicht">
       </div>
-      <div class="field">
-        <label for="pf-beschreibung">Kurzbeschreibung</label>
-        <textarea id="pf-beschreibung" name="Projektbeschreibung" rows="2" placeholder="z. B. alte Fliesen im Wohnzimmer"></textarea>
-      </div>
       <div class="form-actions">
         <button type="submit" class="btn btn-primary">Projekt prüfen lassen</button>
       </div>
       <p class="form-note pu-check-promise">Meisterbetrieb · Köln &amp; Umgebung · Rückmeldung i. d. R. innerhalb von 24 Std.</p>
-      <p class="form-note">Mit dem Absenden stimmen Sie der Bearbeitung Ihrer Anfrage zu. <a href="datenschutz.html">Datenschutz</a></p>
       <p id="pu-desktop-status" class="form-status" role="status" aria-live="polite" hidden></p>
     </form>
   </div>
