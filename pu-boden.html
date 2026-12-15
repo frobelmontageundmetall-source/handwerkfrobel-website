@@ -244,9 +244,6 @@
     .pu-cut-legend li { grid-template-columns: 18px minmax(0,1fr); gap: 6px; padding: 4px 0; margin: 0; font-size: 12px; line-height: 1.3; }
     .pu-cut-legend b { width: 18px; height: 18px; font-size: 10px; margin-top: 0; }
     .pu-cut-legend strong { font-size: clamp(11px,3.25vw,14px); line-height: 1.25; white-space: nowrap; text-wrap: nowrap; }
-    #nahtlos-integriert { padding-block: 32px; }
-    #nahtlos-integriert .split { gap: 16px; }
-    #nahtlos-integriert .pu-cta-row { margin-top: 18px; }
     #mehr-fugenlos { padding-block: 36px; }
     #mehr-fugenlos .section-head { margin-bottom: 20px; }
   }
@@ -288,7 +285,6 @@
     .pu-cta-note{font-size:12.5px;margin-top:8px}
     .pu-quick-section .pu-check-form{padding:16px 14px}
     .pu-quick-section .pu-quick-heading{white-space:nowrap;text-wrap:nowrap;font-size:clamp(12px,3.3vw,20px)}
-    #nahtlos-integriert .pu-check-trigger{width:auto;max-width:100%;align-self:flex-start}
     .pu-cta-panel{margin-top:16px;padding-top:16px}
   }
   /* Nur der erste PU-Abschnitt: Mobildarstellung, ursprüngliche CTA-Maße beibehalten. */
@@ -333,7 +329,6 @@
     #fliesen-zu-pu .pu-project-steps figure:last-child img{aspect-ratio:16 / 9}
     #systemaufbau{padding-top:calc(clamp(56px,9vw,104px) - 45px);padding-bottom:calc(clamp(56px,9vw,104px) + 43px)}
     .pu-vorteile .section-head .h2{font-size:clamp(32px,3.8vw,52px)}
-    #nahtlos-integriert{display:none}
     #mehr-fugenlos > .container > .section-head{display:none}
     #mehr-fugenlos .mf-sub,#mehr-fugenlos .mf-micro{display:none}
     #mehr-fugenlos .mf-detail{display:block}
@@ -409,7 +404,8 @@
   #pu-tile-form details[open] summary::after{content:"×"}
   #pu-tile-form:has(details[open]) .pu-quick-heading{padding-right:22px}
   @media(max-width:680px){
-    #pu-check .pu-tile-panel{padding:0 0 24px;margin:0;min-width:0}
+    #pu-check{padding-bottom:28px}
+    #pu-check .pu-tile-panel{padding:0;margin:0;min-width:0}
     #pu-check .pu-tile-panel::before{content:"";display:block;width:96%;height:1px;margin:32px auto 52px;background:linear-gradient(90deg,transparent,rgba(234,239,245,.32) 19% 81%,transparent)}
     #pu-tile-form{scroll-margin-top:84px;padding:22px 16px}
     #pu-tile-form .pu-quick-heading{font-size:clamp(21px,5.8vw,26px)}
@@ -431,7 +427,7 @@
   #pu-tile-form .tile-copy{text-align:left}
   #pu-tile-form summary.btn{padding-inline:10px}
   @media(max-width:680px){
-    #systemaufbau{padding-top:52px}
+    #systemaufbau{padding-top:30px;align-content:start}
     #systemaufbau .eyebrow{margin-bottom:14px}
     #systemaufbau .pu-mobile-only{display:none}
     #systemaufbau .pu-desktop-only{display:inline}
@@ -679,21 +675,6 @@
         <div class="pu-photo-frame"><img src="img/pu-vorteil-pflege.jpg" alt="Fugenloser Boden wird mit einem Flachmopp gewischt" loading="lazy" width="900" height="600"></div>
         <div><h3>Pflegeleicht &amp; hygienisch</h3><p>Keine Fugen, glatte Flächen, effiziente Reinigung.</p></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="section on-light" id="nahtlos-integriert">
-  <div class="container">
-    <div class="split">
-      <div>
-        <h2 class="h2" style="--fit:8.88">Nahtlos integriert.</h2>
-        <p class="lead">Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
-      </div>
-      <img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy">
-    </div>
-    <div class="pu-cta-row">
-      <a class="btn btn-primary pu-check-trigger" href="#pu-quick-check" aria-controls="pu-quick-check" aria-expanded="false" data-check-context="abschluss">Projekt kostenlos prüfen lassen</a>
     </div>
   </div>
 </section>
