@@ -480,6 +480,14 @@
     .pu-photo-frame:hover img,.pu-project-steps figure:hover img{transform:scale(1.035)}
   }
 </style>
+<style>
+  #systemaufbau.pu-screen{min-block-size:0;padding-bottom:clamp(26px,4vw,48px)}
+  #systemaufbau + #pu-projektfrage{background:var(--stone);color:var(--fg);padding-block:0 clamp(30px,5vw,56px)}
+  #pu-projektfrage .pu-check-preview{border-top:1px solid var(--line);padding-top:20px;--fg-inv:var(--fg);--muted-inv:var(--muted);--line-inv:var(--line)}
+  #pu-projektfrage .pu-check-preview summary{color:#a34818}
+  #pu-projektfrage .project-panel{background:#fff}
+  #pu-projektfrage + .pu-vorteile{min-block-size:0}
+</style>
 </head>
 <body>
 
@@ -673,30 +681,7 @@
   </div>
 </section>
 
-<section class="section on-dark pu-screen pu-vorteile">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Besonderheiten</p>
-      <h2 class="h2" style="--fit:11.95">Vorteile des PU-Bodens.</h2>
-    </div>
-    <div class="pu-vt">
-      <div class="pu-vt-row">
-        <div class="pu-photo-frame"><img src="img/pu-vorteil-elastisch.jpg" alt="Barfuß auf hellem, fugenlosem Boden im Wohnraum" loading="lazy" width="900" height="600"></div>
-        <div><h3>Angenehm elastisch &amp; komfortabel</h3><p>Elastische Oberfläche, fußwarm und trittschallreduzierend.</p></div>
-      </div>
-      <div class="pu-vt-row">
-        <div class="pu-photo-frame"><img src="img/pu-vorteil-optik.jpg" alt="Sauberer Übergang vom fugenlosen Boden zum Holzboden" loading="lazy" width="900" height="600"></div>
-        <div><h3>Edle &amp; ruhige Optik</h3><p>Stilvolles Ambiente, saubere Übergänge, perfekte Details.</p></div>
-      </div>
-      <div class="pu-vt-row">
-        <div class="pu-photo-frame"><img src="img/pu-vorteil-pflege.jpg" alt="Fugenloser Boden wird mit einem Flachmopp gewischt" loading="lazy" width="900" height="600"></div>
-        <div><h3>Pflegeleicht &amp; hygienisch</h3><p>Keine Fugen, glatte Flächen, effiziente Reinigung.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section on-dark" id="pu-projektfrage" aria-labelledby="pu-projektfrage-titel">
+<section class="section on-light" id="pu-projektfrage" aria-labelledby="pu-projektfrage-titel">
   <div class="container">
     <form id="pu-desktop-form" class="form-card pu-check-form pu-question-card" action="https://api.web3forms.com/submit" method="POST">
       <input type="hidden" name="access_key" value="782ab164-5df0-4936-ac47-3d411521baf6">
@@ -727,6 +712,30 @@
     </form>
   </div>
 </section>
+
+<section class="section on-dark pu-screen pu-vorteile">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">Besonderheiten</p>
+      <h2 class="h2" style="--fit:11.95">Vorteile des PU-Bodens.</h2>
+    </div>
+    <div class="pu-vt">
+      <div class="pu-vt-row">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-elastisch.jpg" alt="Barfuß auf hellem, fugenlosem Boden im Wohnraum" loading="lazy" width="900" height="600"></div>
+        <div><h3>Angenehm elastisch &amp; komfortabel</h3><p>Elastische Oberfläche, fußwarm und trittschallreduzierend.</p></div>
+      </div>
+      <div class="pu-vt-row">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-optik.jpg" alt="Sauberer Übergang vom fugenlosen Boden zum Holzboden" loading="lazy" width="900" height="600"></div>
+        <div><h3>Edle &amp; ruhige Optik</h3><p>Stilvolles Ambiente, saubere Übergänge, perfekte Details.</p></div>
+      </div>
+      <div class="pu-vt-row">
+        <div class="pu-photo-frame"><img src="img/pu-vorteil-pflege.jpg" alt="Fugenloser Boden wird mit einem Flachmopp gewischt" loading="lazy" width="900" height="600"></div>
+        <div><h3>Pflegeleicht &amp; hygienisch</h3><p>Keine Fugen, glatte Flächen, effiziente Reinigung.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section on-light-2 section-tight pu-screen" id="mehr-fugenlos">
   <div class="container">
     <div class="section-head">
