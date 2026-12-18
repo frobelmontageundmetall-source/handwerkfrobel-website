@@ -121,7 +121,7 @@ function trackEvent(name, params) {
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', 'Datenschutz-Einstellungen');
     el.innerHTML =
-      '<p>Cookies &amp; Google-Dienste (Analytics, Ads) zur Erfolgsmessung. ' +
+      '<p>Cookies für Google Analytics &amp; Ads. ' +
       '<a href="datenschutz.html#statistik">Datenschutz</a></p>' +
       '<div class="consent-opts" hidden>' +
       '<label class="consent-opt"><input type="checkbox" data-opt="stat">' +
@@ -174,10 +174,25 @@ function trackEvent(name, params) {
     }
   }
 
+  // Hinweis erst zeigen, wenn weiter unten gelesen wird – so bleiben die Anfrage-Knöpfe oben frei
+  function showBannerLater() {
+    function check() {
+      if (readConsent()) { window.removeEventListener('scroll', check); return; }
+      var open = banner && banner.classList.contains('consent-open');
+      // Oben bei den Anfrage-Knöpfen und beim offenen Formular bleibt der Hinweis weg
+      if (window.scrollY < window.innerHeight * 0.6 || document.querySelector('#pu-quick-check:not([hidden])')) {
+        if (banner && !open) banner.hidden = true;
+      } else if (window.scrollY >= window.innerHeight * 1.4) {
+        showBanner(false);
+      }
+    }
+    window.addEventListener('scroll', check, { passive: true });
+  }
+
   function init() {
     var consent = readConsent();
     if (consent) applyConsent(consent);
-    else showBanner(false);
+    else showBannerLater();
 
     document.querySelectorAll('[data-cookie-settings]').forEach(function (a) {
       a.addEventListener('click', function (e) {
