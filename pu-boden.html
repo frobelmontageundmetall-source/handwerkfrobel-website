@@ -300,9 +300,7 @@
   @media (max-width:340px){
     .pu-hero-cta-row .pu-check-trigger{padding-inline:10px}
   }
-  @media (max-width:680px) and (orientation:portrait){
-    .page-hero.has-banner{min-block-size:calc(var(--pu-screen-height) + 30px)}
-  }
+
   /* Nur Desktop: Hero-Bild randlos, wie im mobilen Einstieg. */
   .mf-detail{display:block}
   .pu-desktop-only{display:none}
@@ -487,6 +485,23 @@
   #pu-projektfrage .pu-check-preview summary{color:#a34818}
   #pu-projektfrage .project-panel{background:#fff}
   #pu-projektfrage + .pu-vorteile{min-block-size:0}
+</style>
+<style>
+@media (max-width:680px) and (orientation:portrait){
+  .page-hero.has-banner, #dachgeschoss-lichtprofil{
+    display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
+    min-block-size:var(--pu-screen-height);padding-block:0 clamp(36px,6svh,64px);
+  }
+  .page-hero.has-banner .page-hero-banner, #dachgeschoss-lichtprofil .ref-bleed{
+    position:relative;flex:1 0 min(74vw,36svh);width:100%;max-width:none;
+    aspect-ratio:auto;margin:0 0 clamp(24px,4svh,40px);overflow:hidden;
+  }
+  .page-hero.has-banner .page-hero-banner img, #dachgeschoss-lichtprofil .ref-bleed img{
+    position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:cover;object-position:center;
+  }
+  .page-hero.has-banner > .container, #dachgeschoss-lichtprofil > .container{flex:none}
+  #mehr-fugenlos.pu-screen{min-block-size:0;padding-block:clamp(36px,6svh,60px)}
+}
 </style>
 </head>
 <body>
