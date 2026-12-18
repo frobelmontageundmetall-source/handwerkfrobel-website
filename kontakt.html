@@ -23,6 +23,17 @@
 <meta name="twitter:image" content="https://www.handwerkfrobel.de/img/og-image.jpg">
 <link rel="stylesheet" href="fonts.css?v=beton1">
 <link rel="stylesheet" href="styles.css?v=beton1">
+<script>
+if (new URLSearchParams(location.search).get('leistung') === 'bodenverlegung') {
+  document.addEventListener('DOMContentLoaded', function () {
+    const floor = document.querySelector('#anfrage-form input[name="leistung"][value="Bodenverlegung"]');
+    if (floor && !floor.checked) {
+      floor.checked = true;
+      floor.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
+}
+</script>
 <script src="site.js?v=beton1" defer></script>
 </head>
 <body>
