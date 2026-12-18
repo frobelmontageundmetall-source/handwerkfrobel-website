@@ -531,6 +531,15 @@
 .pu-end-actions .btn-primary{font-size:clamp(14px,4vw,18px);padding:12px clamp(10px,4vw,26px);white-space:normal;line-height:1.25}
 .pu-end-actions .pu-end-wa{padding:0;border-radius:50%;width:48px;height:48px;flex:0 0 48px}
 </style>
+<style>
+.pu-wand{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(28px,5vw,76px);color:var(--fg);text-decoration:none}
+.pu-wand img{display:block;width:100%;height:auto}
+.pu-wand h2{margin:12px 0 0;font-family:Archivo,sans-serif;font-size:clamp(27px,3vw,44px);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.pu-wand p{margin:16px 0;max-width:42ch;line-height:1.55;text-wrap:pretty}
+#pu-wand-link{display:inline-block;padding-block:10px;font-weight:650;color:#963e10}
+.pu-wand:hover #pu-wand-link,.pu-wand:focus-visible #pu-wand-link{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.pu-wand{grid-template-columns:1fr;gap:24px}.pu-wand h2{font-size:clamp(26px,7vw,34px)}}
+</style>
 </head>
 <body>
 
@@ -779,29 +788,17 @@
   </div>
 </section>
 
-<section class="section on-light-2 section-tight pu-screen" id="mehr-fugenlos">
+<section class="section on-light-2 section-tight pu-screen" id="mehr-fugenlos" aria-labelledby="pu-wand-title">
   <div class="container">
-    <div class="section-head">
-      <h2 class="h2" style="--fit:9.93">Nicht nur der Boden.</h2>
-    </div>
-    <div class="mf-grid">
-      <a class="mf-tile" href="designwand.html">
-        <span class="pu-photo-frame"><img src="img/dw-7.jpg" alt="Wand in Betonoptik neben einer Treppe" loading="lazy" width="1086" height="842"></span>
-        <span class="mf-txt"><strong>Wände in Betonoptik</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
-      </a>
-      <details class="mf-detail">
-        <summary class="mf-tile">
-          <span class="pu-photo-frame"><img src="img/pu-8.jpg" alt="Fugenloser Boden in Naturgrau mit sauberem Übergang" loading="lazy"></span>
-          <span class="mf-txt"><strong>Perfekt integriert.</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
-        </summary>
-        <p>Minimalistische Übergänge zu angrenzenden Bauteilen und Belägen ergänzen die zeitlose, klare Optik.</p>
-      </details>
-
-      <a class="mf-tile" href="bodenverlegung.html">
-        <span class="pu-photo-frame"><img src="img/home-3.jpg" alt="Fertig verlegter Vinylboden in Holzoptik" loading="lazy" width="1200" height="600"></span>
-        <span class="mf-txt"><strong>Vinyl &amp; Parkett</strong><span class="mf-go">Mehr erfahren <span class="arr">→</span></span></span>
-      </a>
-    </div>
+    <a class="pu-wand" href="designwand.html" aria-labelledby="pu-wand-title pu-wand-link">
+      <span class="pu-photo-frame"><img src="img/dw-7.jpg" alt="Wand in Betonoptik neben einer Treppe" loading="lazy" width="1086" height="842"></span>
+      <div>
+        <span class="eyebrow">Passend dazu.</span>
+        <h2 id="pu-wand-title">Fugenlose Wände in Betonoptik</h2>
+        <p>Ein harmonisches Zusammenspiel von Boden und Wand – für ein durchgängiges Raumkonzept.</p>
+        <span id="pu-wand-link">Mehr über Betonoptik erfahren <span aria-hidden="true">→</span></span>
+      </div>
+    </a>
   </div>
 </section>
 
