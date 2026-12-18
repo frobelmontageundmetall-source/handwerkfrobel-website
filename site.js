@@ -3,7 +3,8 @@ var GA_MEASUREMENT_ID = 'G-8TN4KR48EF';
 var ADS_ID = 'AW-17775235346';
 // Conversion-Label der Google-Ads-Conversion (aus dem Ereignis-Snippet: send_to 'AW-17775235346/LABEL').
 // Solange das Label leer ist, wird keine Ads-Conversion gesendet.
-var ADS_CONVERSION_LABEL = 'mh6tCPvr4rsdEJKi8ptC';
+var ADS_FORM_LABEL = 'CvcnCMfjn-0bEJKi8ptC';
+var ADS_WHATSAPP_LABEL = 'mh6tCPvr4rsdEJKi8ptC';
 var CONSENT_KEY = 'frobel_consent_v2';
 
 // Aktuelle Auswahl der Besucher (Standard: nichts erlaubt)
@@ -18,10 +19,11 @@ function trackEvent(name, params) {
       window.gtag('event', name, Object.assign({ send_to: GA_MEASUREMENT_ID }, params || {}));
     }
     // Google-Ads-Conversion: nur mit Werbe-Einwilligung, nur bei WhatsApp-Klick und Anfrage
-    if (frobelConsent.ads && ADS_CONVERSION_LABEL &&
-        (name === 'whatsapp_click' || name === 'contact_form_submit')) {
+    var label = name === 'contact_form_submit' ? ADS_FORM_LABEL :
+      name === 'whatsapp_click' ? ADS_WHATSAPP_LABEL : '';
+    if (frobelConsent.ads && label) {
       window.gtag('event', 'conversion', {
-        send_to: ADS_ID + '/' + ADS_CONVERSION_LABEL,
+        send_to: ADS_ID + '/' + label,
         transport_type: 'beacon'
       });
     }
