@@ -42,6 +42,27 @@ section .btn.btn-primary{white-space:normal;text-align:center;line-height:1.3;pa
 }
 </style>
 <style>.hero-ctas.bv-step-actions{margin-top:clamp(28px,4vw,40px);justify-content:center}</style>
+<style>
+.bv-hero{position:relative;height:calc(100svh - 69px);min-height:600px;overflow:hidden}
+.bv-hero .bv-cover{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center top}
+.bv-hero .page-hero{position:absolute;inset:0;min-height:0;display:flex;align-items:flex-end;padding:0 0 clamp(24px,3.5svh,44px);text-align:center;background:none}
+.bv-hero .page-hero::before,.bv-hero .page-hero::after{display:none}
+.bv-hero .page-hero .container{width:100%}
+.bv-hero h1,.bv-hero .sub{margin-left:auto;margin-right:auto;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.85),0 0 30px rgba(0,0,0,.6)}
+.bv-hero .page-hero h1{font-size:clamp(38px,9.4vw,96px);line-height:1.04}
+.bv-hero .page-hero .sub{color:#fff;font-size:clamp(17px,2.4vw,24px);font-weight:600;max-width:none}
+.bv-hero .hero-ctas{justify-content:center}
+@media(min-width:1100px){.bv-hero .bv-cover{object-position:center 12%}}
+@media(max-width:600px){.bv-hero .bv-cover{object-position:22% top}.bv-hero .page-hero{padding-bottom:17svh}.bv-hero .page-hero .sub{font-size:3.2vw;white-space:nowrap;margin-top:10px;margin-bottom:20px}.bv-hero .page-hero h1{font-size:11.9vw}.bv-hero .hero-ctas .btn-primary{font-size:min(16.5px,4.3vw);white-space:nowrap;min-height:48px;padding:11px 18px}.bv-hero .hero-ctas .btn-wa{width:48px;height:48px;min-height:48px}}
+</style>
+<style>
+.bv-hero .page-hero .hero-ctas{flex-direction:column;align-items:center;gap:10px}
+.bv-hero .page-hero .hero-ctas .btn{width:min(310px,100%);height:42px;min-height:42px;padding:6px 12px;border-radius:999px;justify-content:center;gap:7px;font-size:14px;white-space:nowrap}
+@media(max-width:600px){.bv-hero .page-hero .hero-ctas .btn{font-size:min(13.5px,3.7vw);min-height:42px;width:min(300px,100%)}}
+.bv-hero .hero-ctas .btn-wa svg{flex:none;width:18px;height:18px}
+.bv-hero .page-hero .hero-ctas a.btn.bv-wa{flex:none;height:42px!important;min-height:42px!important;box-sizing:border-box}
+</style>
+<style>@media(max-width:600px){.bv-hero .page-hero .sub{font-size:4.8vw;margin-top:14px}}</style>
 </head>
 <body>
 
@@ -64,18 +85,19 @@ section .btn.btn-primary{white-space:normal;text-align:center;line-height:1.3;pa
   </div>
 </header>
 
-<img class="bv-cover" src="img/boden-rundbogen.webp" width="1638" height="2048" fetchpriority="high" alt="Fertig verlegter Vinylboden in Holzoptik mit weißen Sockelleisten am Rundbogen">
+<div class="bv-hero on-dark">
+<img class="bv-cover" src="img/boden-neubau-hero.webp" width="941" height="1338" fetchpriority="high" alt="Verklebter Vinylboden in Holzoptik in einem großen Wohnraum im Neubau">
 <section class="page-hero on-dark">
   <div class="container">
-    <p class="eyebrow">Parkett · Vinyl · Designboden</p>
-    <h1>Bodenverlegung in Köln</h1>
-    <p class="sub">Ein sauber verlegter Boden beginnt mit der richtigen Vorbereitung. Wir kombinieren präzise Handwerksarbeit mit moderner Technik — für ein langlebiges, optisch perfektes Ergebnis.</p>
+    <h1>Bodenverlegung in Köln</h1><p class="sub">Rückbau · Untergrund · Verlegung</p>
+    
     <div class="hero-ctas">
       <a class="btn btn-primary" href="kontakt.html?leistung=bodenverlegung#anfrage-form">Kostenloses Angebot anfragen</a>
-      <a class="btn btn-wa bv-wa" href="https://wa.me/4915142814446?text=Anfrage%20Bodenverlegung%3A" rel="noopener" aria-label="Per WhatsApp anfragen" title="Per WhatsApp anfragen"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg></a>
+      <a class="btn btn-wa bv-wa" href="https://wa.me/4915142814446?text=Anfrage%20Bodenverlegung%3A" rel="noopener"><svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor" aria-hidden="true"><path d="M12 2a9.83 9.83 0 0 0-8.5 14.77L2 22l5.33-1.4A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.2 15.25l-.3-.18-3 .79.8-2.92-.19-.31A8.2 8.2 0 0 1 12 3.8z"/><path d="M9.2 7.2c-.25-.58-.5-.6-.8-.6h-.65c-.24 0-.63.1-.96.46-.33.36-1.26 1.23-1.26 3 0 1.76 1.29 3.47 1.47 3.71.18.24 2.52 3.85 6.1 5.4.85.37 1.52.6 2.04.76.85.27 1.63.23 2.24.14.68-.1 2.1-.86 2.4-1.69.3-.83.3-1.54.21-1.69-.09-.15-.33-.24-.69-.42l-2.44-1.15c-.35-.13-.62-.18-.87.18-.26.36-1 1.23-1.23 1.48-.21.24-.42.27-.78.09-.36-.18-1.52-.56-2.9-1.79-1.07-.95-1.8-2.13-2.01-2.49-.21-.36-.02-.55.16-.73l.52-.62c.18-.21.24-.36.36-.6.12-.24.06-.45-.03-.63l-.88-2.21z" transform="translate(2 1.9) scale(.82)"/></svg><span>Unverbindlich per WhatsApp</span></a>
     </div>
   </div>
 </section>
+</div>
 
 <section class="section on-light">
   <div class="container">
