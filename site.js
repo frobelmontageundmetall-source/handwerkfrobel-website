@@ -223,6 +223,14 @@ function trackEvent(name, params) {
     if (!a) return;
     var href = a.getAttribute('href') || '';
 
+    // Jobseite: Bewerber zählen nicht als Kundenanfrage (keine Ads-Conversion)
+    if (document.body.getAttribute('data-page') === 'jobs') {
+      if (/^(tel:|https?:\/\/wa\.me)/i.test(href)) {
+        trackEvent('bewerbung_click', { link_url: href.split('?')[0], transport_type: 'beacon' });
+      }
+      return;
+    }
+
     if (/^tel:/i.test(href)) {
       trackEvent('phone_click', {
         link_url: href,
@@ -740,7 +748,7 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   legal.className = 'foot-legal';
   legal.setAttribute('aria-label', 'Rechtliches');
   Array.prototype.forEach.call(mehr.querySelectorAll('a'), function (a) {
-    if (/impressum|datenschutz/.test(a.getAttribute('href') || '')) legal.appendChild(a);
+    if (/jobs|impressum|datenschutz/.test(a.getAttribute('href') || '')) legal.appendChild(a);
   });
   bottom.insertBefore(legal, bottom.children[1] || null);
 
