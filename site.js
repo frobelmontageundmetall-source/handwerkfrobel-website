@@ -5,6 +5,8 @@ var ADS_ID = 'AW-17775235346';
 // Solange das Label leer ist, wird keine Ads-Conversion gesendet.
 var ADS_FORM_LABEL = 'CvcnCMfjn-0bEJKi8ptC';
 var ADS_WHATSAPP_LABEL = 'mh6tCPvr4rsdEJKi8ptC';
+// Anruf-Klicks: Label der eigenen Conversion-Aktion eintragen. Solange es leer ist, wird nichts an Ads gemeldet.
+var ADS_PHONE_LABEL = '7DcNCKXiwNYdEJKi8ptC';
 var CONSENT_KEY = 'frobel_consent_v2';
 
 // Aktuelle Auswahl der Besucher (Standard: nichts erlaubt)
@@ -18,9 +20,10 @@ function trackEvent(name, params) {
       // send_to: Ereignisse nur an GA4 senden, nicht an weitere mit dem Google-Tag verbundene Ziele
       window.gtag('event', name, Object.assign({ send_to: GA_MEASUREMENT_ID }, params || {}));
     }
-    // Google-Ads-Conversion: nur mit Werbe-Einwilligung, nur bei WhatsApp-Klick und Anfrage
+    // Google-Ads-Conversion: nur mit Werbe-Einwilligung, nur bei WhatsApp-Klick, Anruf-Klick und Anfrage
     var label = name === 'contact_form_submit' ? ADS_FORM_LABEL :
-      name === 'whatsapp_click' ? ADS_WHATSAPP_LABEL : '';
+      name === 'whatsapp_click' ? ADS_WHATSAPP_LABEL :
+      name === 'phone_click' ? ADS_PHONE_LABEL : '';
     if (frobelConsent.ads && label) {
       window.gtag('event', 'conversion', {
         send_to: ADS_ID + '/' + label,
@@ -174,25 +177,22 @@ function trackEvent(name, params) {
     }
   }
 
-  // Hinweis erst zeigen, wenn weiter unten gelesen wird – so bleiben die Anfrage-Knöpfe oben frei
-  function showBannerLater() {
-    function check() {
-      if (readConsent()) { window.removeEventListener('scroll', check); return; }
-      var open = banner && banner.classList.contains('consent-open');
-      // Oben bei den Anfrage-Knöpfen und beim offenen Formular bleibt der Hinweis weg
-      if (window.scrollY < window.innerHeight * 0.6 || document.querySelector('#pu-quick-check:not([hidden])')) {
-        if (banner && !open) banner.hidden = true;
-      } else if (window.scrollY >= window.innerHeight * 1.4) {
-        showBanner(false);
-      }
-    }
-    window.addEventListener('scroll', check, { passive: true });
+  // Hinweis beim ersten Besuch sofort zeigen (oben unter der Kopfzeile, siehe styles.css).
+  // Nur solange das PU-Kurzformular offen ist, bleibt er ausgeblendet.
+  function showBannerNow() {
+    showBanner(false);
+    var quick = document.getElementById('pu-quick-check');
+    if (!quick || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (readConsent()) return;
+      if (!banner.classList.contains('consent-open')) banner.hidden = !quick.hidden;
+    }).observe(quick, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   function init() {
     var consent = readConsent();
     if (consent) applyConsent(consent);
-    else showBannerLater();
+    else showBannerNow();
 
     document.querySelectorAll('[data-cookie-settings]').forEach(function (a) {
       a.addEventListener('click', function (e) {
@@ -204,6 +204,25 @@ function trackEvent(name, params) {
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+
+// Kommt der Besuch über eine Google-Anzeige, steht das im vorbereiteten WhatsApp-Text.
+// Gelesen wird nur die Adresse der aktuellen Seite; es wird nichts gespeichert oder an Google gesendet.
+(function () {
+  if (!/[?&](gclid|gbraid|wbraid)=/i.test(window.location.search)) return;
+  if (document.body && document.body.getAttribute('data-page') === 'jobs') return;
+  var HINWEIS = '(über Google-Anzeige)';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+    if (!a) return;
+    try {
+      var url = new URL(a.href);
+      var text = url.searchParams.get('text') || '';
+      if (text.indexOf(HINWEIS) !== -1) return;
+      text = /:\s*$/.test(text) ? text.replace(/:\s*$/, ' ' + HINWEIS + ':') : (text + ' ' + HINWEIS).trim();
+      a.href = url.origin + url.pathname + '?text=' + encodeURIComponent(text);
+    } catch (err) { /* Link bleibt unverändert */ }
+  }, true);
 })();
 
 // Klicks auf Telefon- und WhatsApp-Links
