@@ -6,7 +6,7 @@ var ADS_ID = 'AW-17775235346';
 var ADS_FORM_LABEL = 'CvcnCMfjn-0bEJKi8ptC';
 var ADS_WHATSAPP_LABEL = 'mh6tCPvr4rsdEJKi8ptC';
 // Anruf-Klicks: Label der eigenen Conversion-Aktion eintragen. Solange es leer ist, wird nichts an Ads gemeldet.
-var ADS_PHONE_LABEL = '';
+var ADS_PHONE_LABEL = '7DcNCKXiwNYdEJKi8ptC';
 var CONSENT_KEY = 'frobel_consent_v2';
 
 // Aktuelle Auswahl der Besucher (Standard: nichts erlaubt)
