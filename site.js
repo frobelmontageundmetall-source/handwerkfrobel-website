@@ -11,10 +11,19 @@ var CONSENT_KEY = 'frobel_consent_v2';
 
 // Aktuelle Auswahl der Besucher (Standard: nichts erlaubt)
 var frobelConsent = { stat: false, ads: false };
+var frobelDecided = false;    // haben die Besucher schon gewählt?
+var frobelPending = null;     // Anfrage, die vor der Wahl abgeschickt wurde (nur im Speicher dieser Seite)
+var frobelAskConsent = null;  // zeigt den Hinweis (wird unten gesetzt)
 
 // Ereignis senden. Tut nichts, solange gtag nicht geladen ist (also ohne Einwilligung).
 function trackEvent(name, params) {
   try {
+    // Anfrage ohne Auswahl: merken, Hinweis zeigen und erst nach Zustimmung melden
+    if (name === 'contact_form_submit' && !frobelDecided) {
+      frobelPending = { name: name, params: params };
+      if (frobelAskConsent) frobelAskConsent();
+      return;
+    }
     if (typeof window.gtag !== 'function') return;
     if (frobelConsent.stat) {
       // send_to: Ereignisse nur an GA4 senden, nicht an weitere mit dem Google-Tag verbundene Ziele
@@ -116,6 +125,12 @@ function trackEvent(name, params) {
       });
     }
     if (!c.stat || !c.ads) removeCookies(c);
+    frobelDecided = true;
+    if (frobelPending) {
+      var p = frobelPending;
+      frobelPending = null;
+      trackEvent(p.name, p.params); // bei Ablehnung passiert hier nichts
+    }
   }
 
   function buildBanner() {
@@ -184,12 +199,13 @@ function trackEvent(name, params) {
     var quick = document.getElementById('pu-quick-check');
     if (!quick || !window.MutationObserver) return;
     new MutationObserver(function () {
-      if (readConsent()) return;
+      if (readConsent() || frobelPending) return;
       if (!banner.classList.contains('consent-open')) banner.hidden = !quick.hidden;
     }).observe(quick, { attributes: true, attributeFilter: ['hidden'] });
   }
 
   function init() {
+    frobelAskConsent = function () { showBanner(false); };
     var consent = readConsent();
     if (consent) applyConsent(consent);
     else showBannerNow();
